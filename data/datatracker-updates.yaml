@@ -1,0 +1,7 @@
+# Each time update_chair_history applied the datatracker's recorded changes: changes dated on or
+# after `since`, read from a database whose newest group record is `through`.
+updates:
+- since: '2026-12-18'
+  through: '2026-12-18T18:48:48+00:00'
+  applied: '2026-12-21'
+  changes: 0
