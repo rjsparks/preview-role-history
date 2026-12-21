@@ -68,6 +68,7 @@ chairs:
       url: https://www.ietf.org/proceedings/98/t2trg.html
   - kind: shepherded
     documents:
+    - draft-irtf-t2trg-rest-iot
     - draft-irtf-t2trg-security-setup-iot-devices
 - person: 108990
   name: Ari Keränen
@@ -86,8 +87,8 @@ chairs:
     url: https://datatracker.ietf.org/group/t2trg/history/
   - kind: chair activity
     first: '2016-10-10'
-    last: '2026-10-22'
-    messages: 19
+    last: '2026-12-07'
+    messages: 20
     examples:
     - date: '2016-10-10'
       subject: '[T2TRG] T2TRG agenda for Ludwigsburg meeting'
@@ -119,5 +120,6 @@ chairs:
       url: https://www.ietf.org/proceedings/98/t2trg.html
   - kind: shepherded
     documents:
+    - draft-irtf-t2trg-amplification-attacks
     - draft-irtf-t2trg-iot-edge
     - draft-irtf-t2trg-taxonomy-manufacturer-anchors

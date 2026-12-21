@@ -45,12 +45,16 @@ chairs:
   - start:
       certainty: between
       not_before: '2004-10-01'
-      not_after: '2004-11-07'
+      not_after: '2004-10-28'
     end:
       certainty: ongoing
     notes:
-    - 'Start: listed as chair in meeting minutes (2004-11-07)'
+    - 'Start: listed as chair in a proceedings charter snapshot (2004-10-28)'
   evidence:
+  - kind: WG Action
+    date: '2005-02-25'
+    subject: 'WG Action: Network Time Protocol (ntp)'
+    url: https://mailarchive.ietf.org/arch/msg/ietf-announce/wAhuTa88_hSKk3Y9EEbmf41YbuM/
   - kind: WG Review
     date: '2021-11-02'
     subject: 'WG Review: Network Time Protocol (ntp)'
@@ -62,7 +66,7 @@ chairs:
   - kind: chair activity
     first: '2011-07-14'
     last: '2026-09-17'
-    messages: 89
+    messages: 82
     examples:
     - date: '2011-07-14'
       subject: '[ntpwg] draft agenda for ietf81 tictoc meeting'
@@ -80,7 +84,7 @@ chairs:
       subject: '[ntpwg] WGLC on draft-mizrahi-ntp-checksum-trailer-02.txt'
       url: https://mailarchive.ietf.org/arch/msg/ntp/plLkE82fboNXPASB-eH779LU8d8/
   - kind: minutes
-    listed_in: 13
+    listed_in: 10
     first: '2004-11-07'
     last: '2020-11-16'
     examples:
@@ -94,16 +98,16 @@ chairs:
       subject: '[Ntp] Minutes from NTP WG session of IETF 109'
       url: https://mailarchive.ietf.org/arch/msg/ntp/TGOqwGdNNFtUPFZb6nHxgrNLKhw/
   - kind: proceedings
-    listed_in: 27
-    first: '2005-06-29'
+    listed_in: 29
+    first: '2004-10-28'
     last: '2017-04-12'
     examples:
-    - date: '2005-06-29'
-      subject: IETF 63 proceedings charter, as last modified
-      url: https://www.ietf.org/proceedings/63/ntp.html
-    - date: '2005-09-27'
-      subject: IETF 64 proceedings charter, as last modified
-      url: https://www.ietf.org/proceedings/64/ntp.html
+    - date: '2004-10-28'
+      subject: IETF 61 proceedings charter, as last modified
+      url: https://www.ietf.org/proceedings/61/ntp.html
+    - date: '2005-03-01'
+      subject: IETF 62 proceedings charter, as last modified
+      url: https://www.ietf.org/proceedings/62/ntp.html
     - date: '2017-04-12'
       subject: IETF 98 proceedings charter, as the datatracker generated it by 2017-04-12
       url: https://www.ietf.org/proceedings/98/ntp.html
@@ -120,43 +124,6 @@ chairs:
     - draft-ietf-ntp-port-randomization
     - draft-ietf-ntp-roughtime
     - draft-ietf-ntp-using-nts-for-ntp
-- person: 100525
-  name: Karen Donoghue
-  status: unconfirmed
-  periods:
-  - start:
-      certainty: between
-      not_before: '2004-10-01'
-      not_after: '2004-10-28'
-    end:
-      certainty: between
-      not_before: '2005-02-25'
-      not_after: '2005-03-06'
-    notes:
-    - 'Start: the group''s record began (2004-10-01)'
-    - 'Start: listed as chair in a proceedings charter snapshot (2004-10-28)'
-    - 'End: named as chair in the WG Action announcement (2005-02-25)'
-    - 'End: not listed among the chairs in meeting minutes (2005-03-06)'
-  evidence:
-  - kind: WG Action
-    date: '2005-02-25'
-    subject: 'WG Action: Network Time Protocol (ntp)'
-    url: https://mailarchive.ietf.org/arch/msg/ietf-announce/wAhuTa88_hSKk3Y9EEbmf41YbuM/
-  - kind: proceedings
-    listed_in: 2
-    first: '2004-10-28'
-    last: '2005-03-01'
-    examples:
-    - date: '2004-10-28'
-      subject: IETF 61 proceedings charter, as last modified
-      url: https://www.ietf.org/proceedings/61/ntp.html
-    - date: '2005-03-01'
-      subject: IETF 62 proceedings charter, as last modified
-      url: https://www.ietf.org/proceedings/62/ntp.html
-  - kind: minutes without them
-    date: '2005-03-06'
-    subject: IETF 62 minutes in the proceedings
-    url: https://www.ietf.org/proceedings/62/minutes/ntp.html
 - person: 100664
   name: Brian Haberman
   status: confirmed
@@ -242,18 +209,18 @@ chairs:
       not_after: '2014-03-02'
     end:
       certainty: between
-      not_before: '2016-11-13'
+      not_before: '2014-07-20'
       not_after: '2018-11-03'
     notes:
     - 'Start: not listed among the chairs in meeting minutes (2005-07-31)'
     - 'Start: listed as chair in meeting minutes (2014-03-02)'
-    - 'End: listed as chair in meeting minutes (2016-11-13)'
+    - 'End: listed as chair in meeting minutes (2014-07-20)'
     - 'End: not listed among the chairs in meeting minutes (2018-11-03)'
   evidence:
   - kind: minutes
-    listed_in: 3
+    listed_in: 2
     first: '2014-03-02'
-    last: '2016-11-13'
+    last: '2014-07-20'
     examples:
     - date: '2014-03-02'
       subject: IETF 89 minutes in the proceedings
@@ -261,9 +228,6 @@ chairs:
     - date: '2014-07-20'
       subject: IETF 90 minutes in the proceedings
       url: https://www.ietf.org/proceedings/90/minutes/minutes-90-ntp.txt
-    - date: '2016-11-13'
-      subject: '[ntpwg] IETF 97 NTPWG/TICTOC minutes'
-      url: https://mailarchive.ietf.org/arch/msg/ntp/0M119MBMlz16z0b0_YbLXDFUkRU/
   - kind: minutes without them
     date: '2005-07-31'
     subject: IETF 63 minutes in the proceedings
@@ -297,29 +261,29 @@ chairs:
     url: https://mailarchive.ietf.org/arch/msg/ietf-announce/S2hQl90In8u-q0Af_SySFBHlXRY/
   - kind: chair activity
     first: '2016-11-08'
-    last: '2026-08-17'
-    messages: 32
+    last: '2026-12-09'
+    messages: 26
     examples:
     - date: '2016-11-08'
       subject: '[ntpwg] WG: Minutes from NTP WG Interim meeting Fri Oct 14, 2016'
       url: https://mailarchive.ietf.org/arch/msg/ntp/gDnm2hpuieQGc23OTaxp3BzEDMM/
-    - date: '2016-11-17'
-      subject: '[ntpwg] IETF 97 NTPWG/TICTOC minutes'
-      url: https://mailarchive.ietf.org/arch/msg/ntp/0M119MBMlz16z0b0_YbLXDFUkRU/
+    - date: '2017-06-18'
+      subject: '[ntpwg] Minutes from last NTP WG Interim Meeting'
+      url: https://mailarchive.ietf.org/arch/msg/ntp/jlti8uzjjmIuvyz2vfaW7HsSk_c/
     - date: '2022-01-20'
       subject: '[Ntp] WGLC: draft-ietf-ntp-update-registries'
       url: https://mailarchive.ietf.org/arch/msg/ntp/DtFV_XDRDUC0xm9Bq7KVvo1q9W8/
   - kind: minutes
-    listed_in: 10
+    listed_in: 7
     first: '2016-11-08'
     last: '2020-11-16'
     examples:
     - date: '2016-11-08'
       subject: '[ntpwg] WG: Minutes from NTP WG Interim meeting Fri Oct 14, 2016'
       url: https://mailarchive.ietf.org/arch/msg/ntp/gDnm2hpuieQGc23OTaxp3BzEDMM/
-    - date: '2016-11-13'
-      subject: '[ntpwg] IETF 97 NTPWG/TICTOC minutes'
-      url: https://mailarchive.ietf.org/arch/msg/ntp/0M119MBMlz16z0b0_YbLXDFUkRU/
+    - date: '2018-11-03'
+      subject: '[Ntp] Minutes from NTP session at IETF 103'
+      url: https://mailarchive.ietf.org/arch/msg/ntp/ysJ368E4pcUKuEs07R_G0nvvRnE/
     - date: '2020-11-16'
       subject: '[Ntp] Minutes from NTP WG session of IETF 109'
       url: https://mailarchive.ietf.org/arch/msg/ntp/TGOqwGdNNFtUPFZb6nHxgrNLKhw/

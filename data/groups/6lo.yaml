@@ -278,8 +278,8 @@ chairs:
     url: https://mailarchive.ietf.org/arch/msg/ietf-announce/ah8aVw7XLo3tdo3fi0sgPM_j01U/
   - kind: chair activity
     first: '2019-03-13'
-    last: '2026-10-14'
-    messages: 67
+    last: '2026-12-04'
+    messages: 68
     examples:
     - date: '2019-03-13'
       subject: '[6lo] Preliminary agenda for 6lo at IETF 104'
@@ -399,12 +399,18 @@ chairs:
       certainty: exact
       date: '2019-01-29'
     end:
-      certainty: ongoing
+      certainty: exact
+      date: '2026-11-18'
   evidence:
   - kind: datatracker record
     date: '2019-01-29'
     says: start
     text: Chairs changed to Carles Gomez, Shwetha Bhandari from Samita Chakrabarti, Gabriel Montenegro
+    url: https://datatracker.ietf.org/group/6lo/history/
+  - kind: datatracker record
+    date: '2026-11-18'
+    says: end
+    text: Chair changed to Carles Gomez, Laurent Toutain from Carles Gomez, Laurent Toutain, Shwetha Bhandari
     url: https://datatracker.ietf.org/group/6lo/history/
   - kind: WG Action
     date: '2024-12-19'

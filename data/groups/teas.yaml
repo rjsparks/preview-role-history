@@ -70,11 +70,11 @@ chairs:
     messages: 35
     examples:
     - date: '2014-12-09'
-      subject: '[Teas] WG Milestones'
-      url: https://mailarchive.ietf.org/arch/msg/teas/oLfkXBdme_fV0BlvwzUXGMk44xU/
-    - date: '2014-12-09'
       subject: '[Teas] Call for virtual interim meeting agenda items'
       url: https://mailarchive.ietf.org/arch/msg/teas/vahtaEczCV1UySvY4rd1ipX4kc8/
+    - date: '2014-12-09'
+      subject: '[Teas] WG Milestones'
+      url: https://mailarchive.ietf.org/arch/msg/teas/oLfkXBdme_fV0BlvwzUXGMk44xU/
     - date: '2015-06-15'
       subject: '[Teas] WG Last Call on draft-ietf-teas-te-express-path-02'
       url: https://mailarchive.ietf.org/arch/msg/teas/CJ3TU9k36Mt8ELqQ0rYgsbQ-LIw/
@@ -102,7 +102,6 @@ chairs:
     - draft-ietf-teas-lsp-diversity
     - draft-ietf-teas-native-ip-scenarios
     - draft-ietf-teas-network-assigned-upstream-label
-    - draft-ietf-teas-nrp-scalability
     - draft-ietf-teas-pce-native-ip
     - draft-ietf-teas-rsvp-te-li-lb
     - draft-ietf-teas-rsvp-te-scaling-rec
@@ -198,6 +197,7 @@ chairs:
     - draft-gcdrb-teas-5g-network-slice-application
     - draft-ietf-teas-5g-network-slice-application
     - draft-ietf-teas-actn-pm-telemetry-autonomics
+    - draft-ietf-teas-nrp-scalability
     - draft-ietf-teas-ns-ip-mpls
     - draft-ietf-teas-rfc8776-update
 - person: 114351

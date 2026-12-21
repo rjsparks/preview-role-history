@@ -5,10 +5,10 @@ parent: sec
 areas:
 - area: sec
   first: '2021-09-01'
-  last: null
-state: active
+  last: '2026-11-23'
+state: conclude
 started: '2021-09-01'
-closed: null
+closed: '2026-11-23'
 bof: false
 never_chartered: false
 chartered: '2021-09-24'
@@ -75,7 +75,8 @@ chairs:
       certainty: exact
       date: '2021-09-02'
     end:
-      certainty: ongoing
+      certainty: group-closed
+      date: '2026-11-23'
   evidence:
   - kind: datatracker record
     date: '2021-09-02'
@@ -121,7 +122,8 @@ chairs:
       certainty: exact
       date: '2022-03-02'
     end:
-      certainty: ongoing
+      certainty: group-closed
+      date: '2026-11-23'
   evidence:
   - kind: datatracker record
     date: '2022-03-02'

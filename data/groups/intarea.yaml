@@ -220,16 +220,20 @@ chairs:
       certainty: exact
       date: '2016-02-18'
     end:
-      certainty: announced
-      date: '2026-11-12'
-    notes:
-    - 'End: announced on the group''s list (2026-11-12)'
+      certainty: exact
+      date: '2026-12-07'
   evidence:
   - kind: datatracker record
     date: '2016-02-18'
     says: start
     text: Chairs changed to Juan-Carlos Zúñiga, Suresh Krishnan, Wassim Haddad from Suresh Krishnan, Juan-Carlos
       Zúñiga
+    url: https://datatracker.ietf.org/group/intarea/history/
+  - kind: datatracker record
+    date: '2026-12-07'
+    says: end
+    text: Chair changed to Carlos Jesús Bernardos, Timothy Winters from Carlos Jesús Bernardos, Timothy
+      Winters, Wassim Haddad
     url: https://datatracker.ietf.org/group/intarea/history/
   - kind: list message
     date: '2026-11-12'
@@ -382,8 +386,8 @@ chairs:
     url: https://datatracker.ietf.org/group/intarea/history/
   - kind: chair activity
     first: '2026-06-29'
-    last: '2026-07-31'
-    messages: 2
+    last: '2026-12-03'
+    messages: 4
     examples:
     - date: '2026-06-29'
       subject: '[Int-area] Draft agenda for IETF 126 posted'
@@ -391,6 +395,9 @@ chairs:
     - date: '2026-07-31'
       subject: '[Int-area] INTAREA WG minutes from IETF 126 published'
       url: https://mailarchive.ietf.org/arch/msg/int-area/KsKRz0-sEOX-Zw8-UiaFW5EQZGw/
+    - date: '2026-12-03'
+      subject: '[Int-area] WGLC for draft-ietf-intarea-legacy-registries'
+      url: https://mailarchive.ietf.org/arch/msg/int-area/WADfdNMqcfJQR80zKekR5YWGfb4/
   - kind: shepherded
     documents:
     - draft-ietf-intarea-gre-ipv6
@@ -410,7 +417,7 @@ chairs:
     notes:
     - 'Start: the group''s record began (2009-10-22)'
     - 'Start: listed as chair in meeting minutes (2010-03-21)'
-    - 'End: started a last call or adoption call on the group''s list (2010-11-11)'
+    - 'End: posted an agenda, minutes or interim notice to the group''s list (2010-11-11)'
     - 'End: not listed among the chairs in meeting minutes (2011-11-13)'
   evidence:
   - kind: WG Action
@@ -495,11 +502,11 @@ chairs:
       subject: '[Int-area] IETF95 minutes'
       url: https://mailarchive.ietf.org/arch/msg/int-area/LTbFUxlt-54WFYrV5BsX6R9sGY8/
     - date: '2016-05-16'
-      subject: '[Int-area] WGLC for draft-ietf-intarea-adhoc-wireless-com-01'
-      url: https://mailarchive.ietf.org/arch/msg/int-area/IhRsauJKGhYssNo-X4uyR6PVTYM/
-    - date: '2016-05-16'
       subject: '[Int-area] WGLC for draft-ietf-intarea-hostname-practice-02'
       url: https://mailarchive.ietf.org/arch/msg/int-area/gDU4Jc7ee1Tei-mJ2cxpz2Fzuu0/
+    - date: '2016-05-16'
+      subject: '[Int-area] WGLC for draft-ietf-intarea-adhoc-wireless-com-01'
+      url: https://mailarchive.ietf.org/arch/msg/int-area/IhRsauJKGhYssNo-X4uyR6PVTYM/
   - kind: minutes
     listed_in: 5
     first: '2014-11-09'

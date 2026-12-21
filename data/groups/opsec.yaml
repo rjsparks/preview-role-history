@@ -5,10 +5,10 @@ parent: ops
 areas:
 - area: ops
   first: '2004-10-14'
-  last: '2024-08-05'
-state: conclude
+  last: null
+state: proposed
 started: '2003-06-01'
-closed: '2024-08-05'
+closed: null
 bof: true
 never_chartered: false
 chartered: '2004-09-27'
@@ -228,14 +228,19 @@ chairs:
       certainty: exact
       date: '2018-03-05'
     end:
-      certainty: group-closed
-      date: '2024-08-05'
+      certainty: exact
+      date: '2026-12-05'
   evidence:
   - kind: datatracker record
     date: '2018-03-05'
     says: start
     text: Chairs changed to Éric Vyncke, Gunter Van de Velde, Ron Bonica from Gunter Van de Velde, Éric
       Vyncke
+    url: https://datatracker.ietf.org/group/opsec/history/
+  - kind: datatracker record
+    date: '2026-12-05'
+    says: end
+    text: Chair changed to from Jen Linkova, Ron Bonica
     url: https://datatracker.ietf.org/group/opsec/history/
   - kind: IESG minutes
     date: '2007-09-20'
@@ -596,13 +601,18 @@ chairs:
       certainty: exact
       date: '2019-04-05'
     end:
-      certainty: group-closed
-      date: '2024-08-05'
+      certainty: exact
+      date: '2026-12-05'
   evidence:
   - kind: datatracker record
     date: '2019-04-05'
     says: start
     text: Chairs changed to Jen Linkova, Ron Bonica from Ron Bonica, Éric Vyncke
+    url: https://datatracker.ietf.org/group/opsec/history/
+  - kind: datatracker record
+    date: '2026-12-05'
+    says: end
+    text: Chair changed to from Jen Linkova, Ron Bonica
     url: https://datatracker.ietf.org/group/opsec/history/
   - kind: chair activity
     first: '2019-09-23'
@@ -622,8 +632,8 @@ chairs:
       subject: '[OPSEC] Agenda for OpSec@IETF114'
       url: https://mailarchive.ietf.org/arch/msg/opsec/BTtRXdU1RDFkseDq9FOCBy0KA6o/
     - date: '2022-07-27'
-      subject: '[OPSEC] Adoption call for draft-vyncke-opsec-probe-attribution'
-      url: https://mailarchive.ietf.org/arch/msg/opsec/eFTofqiAB413O8od3ecgd8B_P0U/
+      subject: '[OPSEC] WGLC: draft-ietf-opsec-indicators-of-compromise'
+      url: https://mailarchive.ietf.org/arch/msg/opsec/Wf-RETx7usSggcxbuQGssvqEcw4/
   - kind: shepherded
     documents:
     - draft-ietf-opsec-indicators-of-compromise

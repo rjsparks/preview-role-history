@@ -5,10 +5,10 @@ parent: int
 areas:
 - area: int
   first: '2023-02-16'
-  last: null
-state: active
+  last: '2026-12-08'
+state: conclude
 started: '2023-02-01'
-closed: null
+closed: '2026-12-08'
 bof: true
 never_chartered: false
 chartered: '2023-06-23'
@@ -40,7 +40,8 @@ chairs:
       certainty: exact
       date: '2023-02-22'
     end:
-      certainty: ongoing
+      certainty: group-closed
+      date: '2026-12-08'
   evidence:
   - kind: datatracker record
     date: '2023-02-22'
@@ -95,7 +96,8 @@ chairs:
       certainty: exact
       date: '2023-05-12'
     end:
-      certainty: ongoing
+      certainty: group-closed
+      date: '2026-12-08'
   evidence:
   - kind: datatracker record
     date: '2023-05-12'

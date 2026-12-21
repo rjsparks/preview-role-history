@@ -339,14 +339,14 @@ chairs:
       subject: '[OPSAWG]Draft meeting minutes from IETF 123 in Madrid'
       url: https://mailarchive.ietf.org/arch/msg/opsawg/6ooj-vJZlwhgjZRlRmJ1L66hqWM/
     - date: '2025-09-04'
-      subject: '[OPSAWG]CALL FOR ADOPTION: Export of Gigabit Passive Optical Network Encapsulation Mode
-        in IP Flow Information Export (IPFIX) , draft-netana-opsawg-ipfix-gpon-gem-01'
-      url: https://mailarchive.ietf.org/arch/msg/opsawg/Zh-mHlzCGQDHa4pfHR0xJU-SGnw/
+      subject: '[OPSAWG]CALL FOR ADOPTION: Export of SRv6 Path Segment Identifier Information in IPFIX,draft-liu-opsawg-ipfix-path-segment-03'
+      url: https://mailarchive.ietf.org/arch/msg/opsawg/Pk1vQVjQu_oC4Yxt5oElIFpTPJw/
     - date: '2026-08-06'
       subject: '[OPSAWG]Preliminary OPSAWG meeting minutes posted'
       url: https://mailarchive.ietf.org/arch/msg/opsawg/v5LXVCTeRncJ6SUswl2a75QLOU4/
   - kind: shepherded
     documents:
+    - draft-ietf-opsawg-ipfix-alt-mark
     - draft-ietf-opsawg-ipfix-gtpu
     - draft-ietf-opsawg-oam-characterization
 - person: 107991
@@ -508,8 +508,8 @@ chairs:
     excerpt: Joe Clarke introduced himself as a new co-chair.
   - kind: chair activity
     first: '2017-07-27'
-    last: '2026-09-12'
-    messages: 63
+    last: '2026-11-16'
+    messages: 64
     examples:
     - date: '2017-07-27'
       subject: '[OPSAWG] WG adoption poll for draft-sivakumar-yang-nat-07'
@@ -575,7 +575,7 @@ chairs:
   - kind: chair activity
     first: '2016-03-01'
     last: '2023-06-06'
-    messages: 26
+    messages: 27
     examples:
     - date: '2016-03-01'
       subject: '[OPSAWG] Call for Agenda Items for Buenos Aires'
@@ -586,12 +586,12 @@ chairs:
     - date: '2016-12-07'
       subject: '[OPSAWG] WG adoption poll for In-Situ OAM drafts'
       url: https://mailarchive.ietf.org/arch/msg/opsawg/Px5VUJpqZFSR9Krc4AtUpd7ij8E/
+    - date: '2017-02-13'
+      subject: '[OPSAWG] WG adoption poll for draft-li-opsawg-ipfix-bgp-community-02'
+      url: https://mailarchive.ietf.org/arch/msg/opsawg/chBHHhhuUDdtOJI81SKtnGptgHw/
     - date: '2017-02-27'
       subject: '[OPSAWG] draft agenda released --- OPSAWG 13:00-15:00 Thursday'
       url: https://mailarchive.ietf.org/arch/msg/opsawg/X3Tk-F2o7ktuABcXKvyimXYKQSw/
-    - date: '2017-06-05'
-      subject: '[OPSAWG] WG adoption poll for draft-wu-opsawg-service-model-explained-06'
-      url: https://mailarchive.ietf.org/arch/msg/opsawg/Xz5zWvq9xu9_fypX4GESvQJOpNU/
   - kind: minutes
     listed_in: 1
     first: '2016-04-03'

@@ -55,11 +55,11 @@ chairs:
     messages: 29
     examples:
     - date: '2020-12-10'
-      subject: '[httpapi] Call for adoption on deprecation header'
-      url: https://mailarchive.ietf.org/arch/msg/httpapi/3AQlZk3jUiOTj3SEFrk4Xtj8CJo/
-    - date: '2020-12-10'
       subject: '[httpapi] Call for adoption of rate limit headers'
       url: https://mailarchive.ietf.org/arch/msg/httpapi/4ifeSRJm4q9YG-gwyx5BhNRoNN0/
+    - date: '2020-12-10'
+      subject: '[httpapi] Call for adoption on deprecation header'
+      url: https://mailarchive.ietf.org/arch/msg/httpapi/3AQlZk3jUiOTj3SEFrk4Xtj8CJo/
     - date: '2021-03-12'
       subject: '[httpapi] Draft minutes'
       url: https://mailarchive.ietf.org/arch/msg/httpapi/dULLC1c974Ppp3eY1PgkYWLnFAI/
@@ -83,6 +83,21 @@ chairs:
     - draft-ietf-httpapi-digest-fields-problem-types
     - draft-ietf-httpapi-link-template
     - draft-ietf-httpapi-linkset
+- person: 121166
+  name: Kazuho Oku
+  status: confirmed
+  periods:
+  - start:
+      certainty: exact
+      date: '2026-11-20'
+    end:
+      certainty: ongoing
+  evidence:
+  - kind: datatracker record
+    date: '2026-11-20'
+    says: start
+    text: Chair changed to Darrel Miller, Kazuho Oku, Rich Salz from Darrel Miller, Rich Salz
+    url: https://datatracker.ietf.org/group/httpapi/history/
 - person: 126874
   name: Darrel Miller
   status: confirmed
@@ -91,12 +106,18 @@ chairs:
       certainty: exact
       date: '2020-09-01'
     end:
-      certainty: ongoing
+      certainty: exact
+      date: '2026-11-21'
   evidence:
   - kind: datatracker record
     date: '2020-09-01'
     says: start
     text: Chair changed to Darrel Miller, Rich Salz
+    url: https://datatracker.ietf.org/group/httpapi/history/
+  - kind: datatracker record
+    date: '2026-11-21'
+    says: end
+    text: Chair changed to Kazuho Oku, Rich Salz from Darrel Miller, Kazuho Oku, Rich Salz
     url: https://datatracker.ietf.org/group/httpapi/history/
   - kind: WG Review
     date: '2020-09-30'

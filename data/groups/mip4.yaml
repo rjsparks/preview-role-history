@@ -229,13 +229,37 @@ chairs:
   - start:
       certainty: between
       not_before: '2003-07-30'
-      not_after: '2003-11-09'
+      not_after: '2003-08-06'
     end:
       certainty: group-closed
       date: '2015-08-27'
     notes:
-    - 'Start: listed as chair in meeting minutes (2003-11-09)'
+    - 'Start: posted an agenda, minutes or interim notice to the group''s list (2003-08-06)'
   evidence:
+  - kind: WG Action
+    date: '2003-08-26'
+    subject: 'WG Action: Mobility for IPv4 (mip4)'
+    url: https://mailarchive.ietf.org/arch/msg/ietf-announce-old/1KvEs7bNag7ktIDF1MVFD_UugWE/
+  - kind: WG Action
+    date: '2003-10-08'
+    subject: 'WG Action: RECHARTER: Mobility for IPv4 (mip4)'
+    url: https://mailarchive.ietf.org/arch/msg/ietf-announce-old/oPv4CKZUvbd8bnJ3Ll76bnRw420/
+  - kind: WG Action
+    date: '2005-02-09'
+    subject: 'WG Action: RECHARTER: Mobility for IPv4 (mip4)'
+    url: https://mailarchive.ietf.org/arch/msg/ietf-announce/IHhGQ-SDwMPZvzH-fHx5O7I_aOk/
+  - kind: WG Review
+    date: '2005-10-25'
+    subject: 'WG Review: Recharter of Mobility for IPv4 (mip4)'
+    url: https://mailarchive.ietf.org/arch/msg/ietf-announce/hO_V5CoQM1Dv5e90vSuNabxKNJI/
+  - kind: WG Action
+    date: '2005-12-21'
+    subject: 'WG Action: RECHARTER: Mobility for IPv4 (mip4)'
+    url: https://mailarchive.ietf.org/arch/msg/ietf-announce/2-UPfFkvt03Eg4XkQnHpGVasjas/
+  - kind: WG Review
+    date: '2006-06-27'
+    subject: 'WG Review: Recharter of Mobility for IPv4 (mip4)'
+    url: https://mailarchive.ietf.org/arch/msg/ietf-announce/JKSwspfE77Lb-t-Q4sgKCQjiwN8/
   - kind: WG Action
     date: '2006-07-25'
     subject: 'WG Action: RECHARTER: Mobility for IPv4 (mip4)'
@@ -253,27 +277,27 @@ chairs:
     subject: 'WG Action: RECHARTER: Mobility for IPv4 (mip4)'
     url: https://mailarchive.ietf.org/arch/msg/ietf-announce/OpMrho5FRMvQA0wuYxlHG7nUytk/
   - kind: chair activity
-    first: '2006-07-18'
+    first: '2003-08-06'
     last: '2014-01-12'
-    messages: 31
+    messages: 40
     examples:
-    - date: '2006-07-18'
-      subject: '[Mip4] Meeting minutes from Montreal'
-      url: https://mailarchive.ietf.org/arch/msg/mip4/NurZx-LGRIDqdq4wzyPSpAXWZqU/
-    - date: '2006-09-05'
-      subject: '[Mip4] Working Group Last Call on draft-ietf-mip4-fmipv4-01.txt'
-      url: https://mailarchive.ietf.org/arch/msg/mip4/zrdadc-v3z-WAwWJFBuw66lzdy8/
-    - date: '2006-09-21'
-      subject: '[Mip4] WGLC: draft-ietf-mip4-fmipv4-01.txt'
-      url: https://mailarchive.ietf.org/arch/msg/mip4/zIXczKALOJlAb2GCqdtfhMhDC0M/
-    - date: '2006-10-19'
-      subject: '[Mip4] WGLC: draft-ietf-mip4-gen-ext-00.txt'
-      url: https://mailarchive.ietf.org/arch/msg/mip4/np6A4MVwUKWhHTpNpBA15hftSQQ/
-    - date: '2006-10-25'
-      subject: '[Mip4] Agenda for MIP4'
-      url: https://mailarchive.ietf.org/arch/msg/mip4/f5l9yyS2eTsoOq2osK06t3uZzUs/
+    - date: '2003-08-06'
+      subject: '[Mip4] Draft BOF Minutes'
+      url: https://mailarchive.ietf.org/arch/msg/mip4/teZijLOMBvh04himZw39AeycMxM/
+    - date: '2003-11-19'
+      subject: '[Mip4] Draft minutes from IETF58'
+      url: https://mailarchive.ietf.org/arch/msg/mip4/NYWW6xsztRNXZwqJkqXndyAoTYk/
+    - date: '2004-04-29'
+      subject: '[Mip4] WGLC on draft-ietf-mip4-rfc3012bis-01.txt'
+      url: https://mailarchive.ietf.org/arch/msg/mip4/KasjclvMab-aDuw21rt1fR5zbaI/
+    - date: '2006-04-14'
+      subject: '[Mip4] Working Group Last Call for draft-ietf-mip4-mobike-connectivity-00'
+      url: https://mailarchive.ietf.org/arch/msg/mip4/BNG7AjmgioLkjQ4r90XjhI0Yj-8/
+    - date: '2006-06-13'
+      subject: '[Mip4] Working Group Last Call on draft-ietf-mip4-message-string-ext-00.txt'
+      url: https://mailarchive.ietf.org/arch/msg/mip4/puIxku-41aKPZ5ehp8OLuMPjd58/
   - kind: minutes
-    listed_in: 8
+    listed_in: 10
     first: '2003-11-09'
     last: '2010-11-07'
     examples:
@@ -287,16 +311,16 @@ chairs:
       subject: IETF 79 minutes in the proceedings
       url: https://www.ietf.org/proceedings/79/minutes/mip4.txt
   - kind: proceedings
-    listed_in: 20
-    first: '2006-07-25'
+    listed_in: 28
+    first: '2003-10-07'
     last: '2015-08-27'
     examples:
-    - date: '2006-07-25'
-      subject: IETF 66 proceedings charter, as last modified
-      url: https://www.ietf.org/proceedings/66/mip4.html
-    - date: '2007-02-20'
-      subject: IETF 68 proceedings charter, as last modified
-      url: https://www.ietf.org/proceedings/68/mip4.html
+    - date: '2003-10-07'
+      subject: IETF 58 proceedings charter, as last modified
+      url: https://www.ietf.org/proceedings/58/142.htm
+    - date: '2004-02-19'
+      subject: IETF 59 proceedings charter, as last modified
+      url: https://www.ietf.org/proceedings/59/147.htm
     - date: '2015-08-27'
       subject: IETF 90 proceedings charter, as the datatracker generated it by 2015-09-09
       url: https://www.ietf.org/proceedings/90/mip4.html
@@ -354,98 +378,3 @@ chairs:
     date: '2003-08-26'
     subject: 'WG Action: Mobility for IPv4 (mip4)'
     url: https://mailarchive.ietf.org/arch/msg/ietf-announce-old/1KvEs7bNag7ktIDF1MVFD_UugWE/
-- person: 113227
-  name: Peter McCann
-  status: unconfirmed
-  periods:
-  - start:
-      certainty: between
-      not_before: '2003-07-13'
-      not_after: '2003-08-26'
-    end:
-      certainty: between
-      not_before: '2006-06-27'
-      not_after: '2006-07-25'
-    notes:
-    - 'Start: not listed among the chairs in meeting minutes (2003-07-13)'
-    - 'Start: named as chair in the WG Action announcement (2003-08-26)'
-    - 'End: named as a proposed chair in a WG Review announcement (2006-06-27)'
-    - 'End: not listed among the chairs in a proceedings charter snapshot (2006-07-25)'
-  evidence:
-  - kind: WG Action
-    date: '2003-08-26'
-    subject: 'WG Action: Mobility for IPv4 (mip4)'
-    url: https://mailarchive.ietf.org/arch/msg/ietf-announce-old/1KvEs7bNag7ktIDF1MVFD_UugWE/
-  - kind: WG Action
-    date: '2003-10-08'
-    subject: 'WG Action: RECHARTER: Mobility for IPv4 (mip4)'
-    url: https://mailarchive.ietf.org/arch/msg/ietf-announce-old/oPv4CKZUvbd8bnJ3Ll76bnRw420/
-  - kind: WG Action
-    date: '2005-02-09'
-    subject: 'WG Action: RECHARTER: Mobility for IPv4 (mip4)'
-    url: https://mailarchive.ietf.org/arch/msg/ietf-announce/IHhGQ-SDwMPZvzH-fHx5O7I_aOk/
-  - kind: WG Review
-    date: '2005-10-25'
-    subject: 'WG Review: Recharter of Mobility for IPv4 (mip4)'
-    url: https://mailarchive.ietf.org/arch/msg/ietf-announce/hO_V5CoQM1Dv5e90vSuNabxKNJI/
-  - kind: WG Action
-    date: '2005-12-21'
-    subject: 'WG Action: RECHARTER: Mobility for IPv4 (mip4)'
-    url: https://mailarchive.ietf.org/arch/msg/ietf-announce/2-UPfFkvt03Eg4XkQnHpGVasjas/
-  - kind: WG Review
-    date: '2006-06-27'
-    subject: 'WG Review: Recharter of Mobility for IPv4 (mip4)'
-    url: https://mailarchive.ietf.org/arch/msg/ietf-announce/JKSwspfE77Lb-t-Q4sgKCQjiwN8/
-  - kind: chair activity
-    first: '2003-11-19'
-    last: '2006-06-13'
-    messages: 8
-    examples:
-    - date: '2003-11-19'
-      subject: '[Mip4] Draft minutes from IETF58'
-      url: https://mailarchive.ietf.org/arch/msg/mip4/NYWW6xsztRNXZwqJkqXndyAoTYk/
-    - date: '2004-03-31'
-      subject: '[Mip4] Meeting Minutes for mip4 at IETF59'
-      url: https://mailarchive.ietf.org/arch/msg/mip4/_x2XgWaFn5IM2Fl0TN1NfSSfnw0/
-    - date: '2004-04-29'
-      subject: '[Mip4] WGLC on draft-ietf-mip4-rfc3012bis-01.txt'
-      url: https://mailarchive.ietf.org/arch/msg/mip4/KasjclvMab-aDuw21rt1fR5zbaI/
-    - date: '2006-04-14'
-      subject: '[Mip4] Working Group Last Call for draft-ietf-mip4-mobike-connectivity-00'
-      url: https://mailarchive.ietf.org/arch/msg/mip4/BNG7AjmgioLkjQ4r90XjhI0Yj-8/
-    - date: '2006-06-13'
-      subject: '[Mip4] Working Group Last Call on draft-ietf-mip4-message-string-ext-00.txt'
-      url: https://mailarchive.ietf.org/arch/msg/mip4/puIxku-41aKPZ5ehp8OLuMPjd58/
-  - kind: minutes
-    listed_in: 2
-    first: '2005-11-06'
-    last: '2005-12-09'
-    examples:
-    - date: '2005-11-06'
-      subject: IETF 64 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/64/minutes/mip4.html
-    - date: '2005-12-09'
-      subject: '[Mip4] IETF-64 Minutes'
-      url: https://mailarchive.ietf.org/arch/msg/mip4/e9TF9oSaIdoM4v6onp1sWxB1Y5A/
-  - kind: proceedings
-    listed_in: 8
-    first: '2003-10-07'
-    last: '2005-12-21'
-    examples:
-    - date: '2003-10-07'
-      subject: IETF 58 proceedings charter, as last modified
-      url: https://www.ietf.org/proceedings/58/142.htm
-    - date: '2004-02-19'
-      subject: IETF 59 proceedings charter, as last modified
-      url: https://www.ietf.org/proceedings/59/147.htm
-    - date: '2005-12-21'
-      subject: IETF 65 proceedings charter, as last modified
-      url: https://www.ietf.org/proceedings/65/mip4.html
-  - kind: minutes without them
-    date: '2003-07-13'
-    subject: IETF 57 minutes in the proceedings
-    url: https://www.ietf.org/proceedings/57/145.htm
-  - kind: minutes without them
-    date: '2006-07-25'
-    subject: IETF 66 proceedings charter, as last modified
-    url: https://www.ietf.org/proceedings/66/mip4.html

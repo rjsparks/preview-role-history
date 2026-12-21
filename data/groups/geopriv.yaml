@@ -36,77 +36,6 @@ iesg_actions:
     the revised charter for the working group.'
 history_url: https://datatracker.ietf.org/group/geopriv/history/
 chairs:
-- person: 2515
-  name: Allison Mankin
-  status: unconfirmed
-  periods:
-  - start:
-      certainty: evidence-only
-      not_after: '2001-06-15'
-    end:
-      certainty: announced
-      date: '2007-04-23'
-    notes:
-    - 'Start: named as chair in the WG Action announcement (2001-06-15)'
-    - 'End: announced on the group''s list (2007-04-23)'
-  evidence:
-  - kind: WG Action
-    date: '2001-06-15'
-    subject: 'WG ACTION: Geographic Location/Privacy (geopriv)'
-    url: https://mailarchive.ietf.org/arch/msg/ietf-announce-old/s3vvmE3kHA7LXmH7IMjLXsjUQaY/
-  - kind: list message
-    date: '2007-04-23'
-    says: end
-    subject: '[Geopriv] New Geopriv Chair'
-    url: https://mailarchive.ietf.org/arch/msg/geopriv/MBEZWVM8_inkCx5PmaJpA6EyW7s/
-    excerpt: We would like to thank Andy, Allison, and Randy for all the work they have put into this
-      WG.
-  - kind: chair activity
-    first: '2004-03-04'
-    last: '2006-07-11'
-    messages: 3
-    examples:
-    - date: '2004-03-04'
-      subject: '[Geopriv] WGLC for draft-ietf-geopriv-pidf-lo-01.txt'
-      url: https://mailarchive.ietf.org/arch/msg/geopriv/z0c_D_FUKLIeEmbLlFVDu3Du3YE/
-    - date: '2006-02-20'
-      subject: '[Geopriv] WGLC on Common Policy'
-      url: https://mailarchive.ietf.org/arch/msg/geopriv/dnKZeDGFKPauIQzdd0DBV7O_yeI/
-    - date: '2006-07-11'
-      subject: '[Geopriv] WGLC for Geopriv-Radius draft'
-      url: https://mailarchive.ietf.org/arch/msg/geopriv/FWFNzxFZcIgWBXx7JjVJsNpPFRE/
-  - kind: minutes
-    listed_in: 17
-    first: '2001-08-05'
-    last: '2006-11-05'
-    examples:
-    - date: '2001-08-05'
-      subject: IETF 51 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/51/51-16.htm
-    - date: '2001-12-09'
-      subject: IETF 52 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/52/108.htm
-    - date: '2006-11-05'
-      subject: IETF 67 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/67/minutes/geopriv.txt
-  - kind: proceedings
-    listed_in: 15
-    first: '2001-07-31'
-    last: '2006-03-24'
-    examples:
-    - date: '2001-07-31'
-      subject: IETF 51 proceedings charter, as last modified
-      url: https://www.ietf.org/proceedings/51/51-16.htm
-    - date: '2001-10-12'
-      subject: IETF 52 proceedings charter, as last modified
-      url: https://www.ietf.org/proceedings/52/108.htm
-    - date: '2006-03-24'
-      subject: IETF 66 proceedings charter, as last modified
-      url: https://www.ietf.org/proceedings/66/geopriv.html
-  - kind: session requests
-    meetings:
-    - '65'
-    url_template: https://datatracker.ietf.org/meeting/{meeting}/requests
 - person: 18621
   name: Randall Gellens
   status: unconfirmed
@@ -258,7 +187,7 @@ chairs:
   - kind: chair activity
     first: '2004-01-09'
     last: '2007-03-06'
-    messages: 43
+    messages: 42
     examples:
     - date: '2004-01-09'
       subject: '[Geopriv] working group milestones'
@@ -523,11 +452,11 @@ chairs:
       subject: '[Geopriv] WGLC: draft-ietf-geopriv-loc-filters-06'
       url: https://mailarchive.ietf.org/arch/msg/geopriv/K1_4QjQG2f4jJD3vtWMGpMFsfKA/
     - date: '2009-11-02'
-      subject: '[Geopriv] WGLC: draft-rosen-geopriv-prefix-00'
-      url: https://mailarchive.ietf.org/arch/msg/geopriv/3XxhPN_-65PPlV2px9O2hZuKfzI/
-    - date: '2009-11-02'
       subject: '[Geopriv] WGLC of draft-ietf-geopriv-loc-filters ends today'
       url: https://mailarchive.ietf.org/arch/msg/geopriv/SX3nIz8E0b9iTZdTV9UAFFqqrek/
+    - date: '2009-11-02'
+      subject: '[Geopriv] WGLC: draft-rosen-geopriv-prefix-00'
+      url: https://mailarchive.ietf.org/arch/msg/geopriv/3XxhPN_-65PPlV2px9O2hZuKfzI/
   - kind: minutes
     listed_in: 2
     first: '2012-11-04'
@@ -566,3 +495,81 @@ chairs:
     documents:
     - draft-ietf-geopriv-relative-location
     - draft-ietf-geopriv-res-gw-lis-discovery
+- person: 114505
+  name: Allison Mankin
+  status: unconfirmed
+  periods:
+  - start:
+      certainty: between
+      not_before: '1997-04-07'
+      not_after: '2001-06-15'
+    end:
+      certainty: announced
+      date: '2007-04-23'
+    notes:
+    - 'Start: no longer an Area Director (1997-04-07)'
+    - 'Start: named as chair in the WG Action announcement (2001-06-15)'
+    - 'End: announced on the group''s list (2007-04-23)'
+  evidence:
+  - kind: WG Action
+    date: '2001-06-15'
+    subject: 'WG ACTION: Geographic Location/Privacy (geopriv)'
+    url: https://mailarchive.ietf.org/arch/msg/ietf-announce-old/s3vvmE3kHA7LXmH7IMjLXsjUQaY/
+  - kind: list message
+    date: '2007-04-23'
+    says: end
+    subject: '[Geopriv] New Geopriv Chair'
+    url: https://mailarchive.ietf.org/arch/msg/geopriv/MBEZWVM8_inkCx5PmaJpA6EyW7s/
+    excerpt: We would like to thank Andy, Allison, and Randy for all the work they have put into this
+      WG.
+  - kind: chair activity
+    first: '2004-03-04'
+    last: '2006-07-11'
+    messages: 3
+    examples:
+    - date: '2004-03-04'
+      subject: '[Geopriv] WGLC for draft-ietf-geopriv-pidf-lo-01.txt'
+      url: https://mailarchive.ietf.org/arch/msg/geopriv/z0c_D_FUKLIeEmbLlFVDu3Du3YE/
+    - date: '2006-02-20'
+      subject: '[Geopriv] WGLC on Common Policy'
+      url: https://mailarchive.ietf.org/arch/msg/geopriv/dnKZeDGFKPauIQzdd0DBV7O_yeI/
+    - date: '2006-07-11'
+      subject: '[Geopriv] WGLC for Geopriv-Radius draft'
+      url: https://mailarchive.ietf.org/arch/msg/geopriv/FWFNzxFZcIgWBXx7JjVJsNpPFRE/
+  - kind: minutes
+    listed_in: 17
+    first: '2001-08-05'
+    last: '2006-11-05'
+    examples:
+    - date: '2001-08-05'
+      subject: IETF 51 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/51/51-16.htm
+    - date: '2001-12-09'
+      subject: IETF 52 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/52/108.htm
+    - date: '2006-11-05'
+      subject: IETF 67 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/67/minutes/geopriv.txt
+  - kind: proceedings
+    listed_in: 15
+    first: '2001-07-31'
+    last: '2006-03-24'
+    examples:
+    - date: '2001-07-31'
+      subject: IETF 51 proceedings charter, as last modified
+      url: https://www.ietf.org/proceedings/51/51-16.htm
+    - date: '2001-10-12'
+      subject: IETF 52 proceedings charter, as last modified
+      url: https://www.ietf.org/proceedings/52/108.htm
+    - date: '2006-03-24'
+      subject: IETF 66 proceedings charter, as last modified
+      url: https://www.ietf.org/proceedings/66/geopriv.html
+  - kind: joined the IESG
+    after_meeting: '25'
+    after: '1992-11-16'
+    by_meeting: '26'
+    by: '1993-03-29'
+  - kind: session requests
+    meetings:
+    - '65'
+    url_template: https://datatracker.ietf.org/meeting/{meeting}/requests

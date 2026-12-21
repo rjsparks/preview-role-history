@@ -73,11 +73,11 @@ chairs:
       subject: Adoption Call for <draft-previdi-6man-segment-routing-header-07>
       url: https://mailarchive.ietf.org/arch/msg/ipv6/632_Y_aTRfyOSCwMEhEWgXcDZxA/
     - date: '2020-05-15'
-      subject: Adoption Call for "The IPv6 Compact Routing Header (CRH)"
-      url: https://mailarchive.ietf.org/arch/msg/ipv6/PBXK_35UIR-Jn_aFdSa6MXKlIwI/
-    - date: '2020-05-15'
       subject: Adoption Call for "IPv6 Application of the Alternate Marking Method"
       url: https://mailarchive.ietf.org/arch/msg/ipv6/B6-wkK7Rid3W3GSokWfDFz_NMZY/
+    - date: '2020-05-15'
+      subject: Adoption Call for "The IPv6 Compact Routing Header (CRH)"
+      url: https://mailarchive.ietf.org/arch/msg/ipv6/PBXK_35UIR-Jn_aFdSa6MXKlIwI/
   - kind: minutes
     listed_in: 20
     first: '2008-11-16'
@@ -347,6 +347,7 @@ chairs:
     url: https://datatracker.ietf.org/group/6man/history/
   - kind: shepherded
     documents:
+    - draft-ietf-6man-rfc8504-bis
     - draft-ietf-6man-sidlist-clarification
 - person: 122661
   name: Jen Linkova

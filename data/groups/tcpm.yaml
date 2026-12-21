@@ -68,6 +68,89 @@ iesg_actions:
     working group pending final checks to be provided by Martin Duke.
 history_url: https://datatracker.ietf.org/group/tcpm/history/
 chairs:
+- person: 2701
+  name: David Borman
+  status: unconfirmed
+  periods:
+  - start:
+      certainty: between
+      not_before: '2004-01-15'
+      not_after: '2008-08-21'
+    end:
+      certainty: announced
+      date: '2012-01-05'
+    notes:
+    - 'Start: the group''s record began (2004-01-15)'
+    - 'Start: started a last call or adoption call on the group''s list (2008-08-21)'
+    - 'End: reported to the IESG in its narrative minutes (2012-01-05)'
+  evidence:
+  - kind: IESG minutes
+    date: '2011-09-22'
+    says: end
+    subject: IESG narrative minutes, 2011-09-22
+    url: https://datatracker.ietf.org/doc/narrative-minutes-interim-2011-iesg-18-201109221530/
+    excerpt: David Borman, TCPM chair, has to step down because of work time problems.
+  - kind: IESG minutes
+    date: '2012-01-05'
+    says: end
+    subject: IESG narrative minutes, 2012-01-05
+    url: https://datatracker.ietf.org/doc/narrative-minutes-interim-2012-iesg-01-201201051630/
+    excerpt: I'll be replacing David Borman in TCPM by Pasi Sarolahti and Yoshifumi Nishida (if he's not
+      selected by the NomCom), making three chairs.
+  - kind: list message
+    date: '2012-01-15'
+    says: end
+    subject: '[tcpm] chair shuffling'
+    url: https://mailarchive.ietf.org/arch/msg/tcpm/6nbzTE22-OM_gSuT6iNtZUCoJmY/
+    excerpt: After several years of service, David Borman has stepped down as a TCPM co-chair.
+  - kind: chair activity
+    first: '2008-08-21'
+    last: '2010-09-16'
+    messages: 7
+    examples:
+    - date: '2008-08-21'
+      subject: '[tcpm] WGLC: draft-ietf-tcpm-tcpsecure-10.txt'
+      url: https://mailarchive.ietf.org/arch/msg/tcpm/60yOKrWRk1081EZBLTt96i3Vr4A/
+    - date: '2009-03-11'
+      subject: '[tcpm] Draft TCPM agenda for IETF74'
+      url: https://mailarchive.ietf.org/arch/msg/tcpm/Ps3I2hdNCABKDcaimPq_zgjW5eg/
+    - date: '2009-04-24'
+      subject: '[tcpm] DRAFT: tcpm minutes for IETF74'
+      url: https://mailarchive.ietf.org/arch/msg/tcpm/g1EY5Jp33LlZ5hkwkdHDhSq-m8I/
+    - date: '2009-09-01'
+      subject: '[tcpm] WG Last Call for ICMP Attacks'
+      url: https://mailarchive.ietf.org/arch/msg/tcpm/ElpjI6xwc9Ahwr51lKUnKaYo5YY/
+    - date: '2010-02-05'
+      subject: '[tcpm] WGLC: draft-ietf-tcpm-urgent-data-02.txt'
+      url: https://mailarchive.ietf.org/arch/msg/tcpm/tirDvr9ZTRtaVWokvs4bMOkof3E/
+  - kind: minutes
+    listed_in: 5
+    first: '2009-03-22'
+    last: '2011-11-13'
+    examples:
+    - date: '2009-03-22'
+      subject: IETF 74 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/74/minutes/tcpm.txt
+    - date: '2009-07-26'
+      subject: IETF 75 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/75/minutes/tcpm.txt
+    - date: '2011-11-13'
+      subject: IETF 82 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/82/minutes/tcpm.txt
+  - kind: proceedings
+    listed_in: 7
+    first: '2009-03-10'
+    last: '2011-10-21'
+    examples:
+    - date: '2009-03-10'
+      subject: IETF 74 proceedings charter, as last modified
+      url: https://www.ietf.org/proceedings/74/tcpm.html
+    - date: '2009-10-13'
+      subject: IETF 75 proceedings charter, as last modified
+      url: https://www.ietf.org/proceedings/75/tcpm.html
+    - date: '2011-10-21'
+      subject: IETF 81 proceedings charter, as the datatracker generated it by 2011-10-21
+      url: https://www.ietf.org/proceedings/81/tcpm.html
 - person: 4370
   name: Ted Faber
   status: unconfirmed
@@ -196,8 +279,8 @@ chairs:
       of TCPM.
   - kind: chair activity
     first: '2012-07-04'
-    last: '2026-11-07'
-    messages: 31
+    last: '2026-11-27'
+    messages: 32
     examples:
     - date: '2012-07-04'
       subject: '[tcpm] WG Last Call: draft-ietf-tcpm-initcwnd'
@@ -398,89 +481,6 @@ chairs:
     - draft-ietf-tcpm-hystartplusplus
     - draft-ietf-tcpm-rack
     - draft-ietf-tcpm-tcp-ao-algs
-- person: 108738
-  name: David Borman
-  status: unconfirmed
-  periods:
-  - start:
-      certainty: between
-      not_before: '2004-01-15'
-      not_after: '2008-08-21'
-    end:
-      certainty: announced
-      date: '2012-01-05'
-    notes:
-    - 'Start: the group''s record began (2004-01-15)'
-    - 'Start: started a last call or adoption call on the group''s list (2008-08-21)'
-    - 'End: reported to the IESG in its narrative minutes (2012-01-05)'
-  evidence:
-  - kind: IESG minutes
-    date: '2011-09-22'
-    says: end
-    subject: IESG narrative minutes, 2011-09-22
-    url: https://datatracker.ietf.org/doc/narrative-minutes-interim-2011-iesg-18-201109221530/
-    excerpt: David Borman, TCPM chair, has to step down because of work time problems.
-  - kind: IESG minutes
-    date: '2012-01-05'
-    says: end
-    subject: IESG narrative minutes, 2012-01-05
-    url: https://datatracker.ietf.org/doc/narrative-minutes-interim-2012-iesg-01-201201051630/
-    excerpt: I'll be replacing David Borman in TCPM by Pasi Sarolahti and Yoshifumi Nishida (if he's not
-      selected by the NomCom), making three chairs.
-  - kind: list message
-    date: '2012-01-15'
-    says: end
-    subject: '[tcpm] chair shuffling'
-    url: https://mailarchive.ietf.org/arch/msg/tcpm/6nbzTE22-OM_gSuT6iNtZUCoJmY/
-    excerpt: After several years of service, David Borman has stepped down as a TCPM co-chair.
-  - kind: chair activity
-    first: '2008-08-21'
-    last: '2010-09-16'
-    messages: 7
-    examples:
-    - date: '2008-08-21'
-      subject: '[tcpm] WGLC: draft-ietf-tcpm-tcpsecure-10.txt'
-      url: https://mailarchive.ietf.org/arch/msg/tcpm/60yOKrWRk1081EZBLTt96i3Vr4A/
-    - date: '2009-03-11'
-      subject: '[tcpm] Draft TCPM agenda for IETF74'
-      url: https://mailarchive.ietf.org/arch/msg/tcpm/Ps3I2hdNCABKDcaimPq_zgjW5eg/
-    - date: '2009-04-24'
-      subject: '[tcpm] DRAFT: tcpm minutes for IETF74'
-      url: https://mailarchive.ietf.org/arch/msg/tcpm/g1EY5Jp33LlZ5hkwkdHDhSq-m8I/
-    - date: '2009-09-01'
-      subject: '[tcpm] WG Last Call for ICMP Attacks'
-      url: https://mailarchive.ietf.org/arch/msg/tcpm/ElpjI6xwc9Ahwr51lKUnKaYo5YY/
-    - date: '2010-02-05'
-      subject: '[tcpm] WGLC: draft-ietf-tcpm-urgent-data-02.txt'
-      url: https://mailarchive.ietf.org/arch/msg/tcpm/tirDvr9ZTRtaVWokvs4bMOkof3E/
-  - kind: minutes
-    listed_in: 5
-    first: '2009-03-22'
-    last: '2011-11-13'
-    examples:
-    - date: '2009-03-22'
-      subject: IETF 74 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/74/minutes/tcpm.txt
-    - date: '2009-07-26'
-      subject: IETF 75 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/75/minutes/tcpm.txt
-    - date: '2011-11-13'
-      subject: IETF 82 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/82/minutes/tcpm.txt
-  - kind: proceedings
-    listed_in: 7
-    first: '2009-03-10'
-    last: '2011-10-21'
-    examples:
-    - date: '2009-03-10'
-      subject: IETF 74 proceedings charter, as last modified
-      url: https://www.ietf.org/proceedings/74/tcpm.html
-    - date: '2009-10-13'
-      subject: IETF 75 proceedings charter, as last modified
-      url: https://www.ietf.org/proceedings/75/tcpm.html
-    - date: '2011-10-21'
-      subject: IETF 81 proceedings charter, as the datatracker generated it by 2011-10-21
-      url: https://www.ietf.org/proceedings/81/tcpm.html
 - person: 109321
   name: Pasi Sarolahti
   status: confirmed

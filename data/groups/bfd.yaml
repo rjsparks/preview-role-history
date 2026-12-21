@@ -196,16 +196,16 @@ chairs:
       subject: WGLC issues on BFD MIBs - IANA maintenance
       url: https://mailarchive.ietf.org/arch/msg/rtg-bfd/FCXO9u4xjhuE-nn8X_7XA5pbyhg/
   - kind: minutes
-    listed_in: 6
-    first: '2010-07-25'
+    listed_in: 8
+    first: '2005-03-06'
     last: '2020-07-27'
     examples:
+    - date: '2005-03-06'
+      subject: IETF 62 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/62/minutes/bfd.html
     - date: '2010-07-25'
       subject: Draft Minutes from IETF 78, Maastricht
       url: https://mailarchive.ietf.org/arch/msg/rtg-bfd/Q5pegaq8t9XT-awSbYhX-4sPuU4/
-    - date: '2010-07-25'
-      subject: IETF 78 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/78/minutes/bfd.txt
     - date: '2020-07-27'
       subject: IETF 108 candidate minutes
       url: https://mailarchive.ietf.org/arch/msg/rtg-bfd/0FE6R-kf1pZEF675EL_QsmB39IE/
@@ -389,57 +389,3 @@ chairs:
   - kind: shepherded
     documents:
     - draft-ietf-bfd-on-lags
-- person: 159695
-  name: Jeff Haas
-  status: unconfirmed
-  periods:
-  - start:
-      certainty: between
-      not_before: '2004-05-05'
-      not_after: '2005-03-06'
-    end:
-      certainty: between
-      not_before: '2005-03-06'
-      not_after: '2005-07-12'
-    notes:
-    - 'Start: the group''s record began (2004-05-05)'
-    - 'Start: listed as chair in meeting minutes (2005-03-06)'
-    - 'End: listed as chair in meeting minutes (2005-03-06)'
-    - 'End: not listed among the chairs in a proceedings charter snapshot (2005-07-12)'
-  - start:
-      certainty: between
-      not_before: '2013-11-12'
-      not_after: '2015-11-01'
-    end:
-      certainty: between
-      not_before: '2015-11-01'
-      not_after: '2020-07-27'
-    notes:
-    - 'Start: not listed among the chairs in meeting minutes (2013-11-12)'
-    - 'Start: listed as chair in meeting minutes (2015-11-01)'
-    - 'End: listed as chair in meeting minutes (2015-11-01)'
-    - 'End: not listed among the chairs in meeting minutes (2020-07-27)'
-  evidence:
-  - kind: minutes
-    listed_in: 2
-    first: '2005-03-06'
-    last: '2015-11-01'
-    examples:
-    - date: '2005-03-06'
-      subject: IETF 62 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/62/minutes/bfd.html
-    - date: '2015-11-01'
-      subject: IETF 94 candiate minutes
-      url: https://mailarchive.ietf.org/arch/msg/rtg-bfd/Kw-HZ5MEA3c31nNTLk-qVWarlYw/
-  - kind: minutes without them
-    date: '2005-07-12'
-    subject: IETF 63 proceedings charter, as last modified
-    url: https://www.ietf.org/proceedings/63/bfd.html
-  - kind: minutes without them
-    date: '2013-11-12'
-    subject: Draft minutes for BFD session for IETF-88, Vancouver
-    url: https://mailarchive.ietf.org/arch/msg/rtg-bfd/LTNeYI1y4VzVIpiiCrxBahipPAM/
-  - kind: minutes without them
-    date: '2020-07-27'
-    subject: IETF 108 candidate minutes
-    url: https://mailarchive.ietf.org/arch/msg/rtg-bfd/0FE6R-kf1pZEF675EL_QsmB39IE/

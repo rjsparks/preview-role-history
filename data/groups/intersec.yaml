@@ -30,32 +30,22 @@ began_as: []
 iesg_actions: []
 history_url: https://datatracker.ietf.org/group/intersec/history/
 chairs:
-- person: 2515
+- person: 114505
   name: Allison Mankin
   status: confirmed
   periods:
   - start:
-      certainty: on-or-before
-      date: '2003-03-16'
+      certainty: between
+      not_before: '1997-04-07'
+      not_after: '2003-12-10'
     end:
       certainty: group-closed
       date: '2003-12-10'
     notes:
-    - 'Start: listed as chair in meeting minutes (2003-03-16)'
+    - 'Start: no longer an Area Director (1997-04-07)'
   evidence:
-  - kind: minutes
-    listed_in: 1
-    first: '2003-03-16'
-    last: '2003-03-16'
-    examples:
-    - date: '2003-03-16'
-      subject: IETF 56 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/56/248.htm
-  - kind: proceedings
-    listed_in: 1
-    first: '2003-03-16'
-    last: '2003-03-16'
-    examples:
-    - date: '2003-03-16'
-      subject: IETF 56 proceedings charter
-      url: https://www.ietf.org/proceedings/56/proxigen/intersec.txt
+  - kind: joined the IESG
+    after_meeting: '25'
+    after: '1992-11-16'
+    by_meeting: '26'
+    by: '1993-03-29'

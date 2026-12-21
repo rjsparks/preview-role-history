@@ -68,41 +68,41 @@ chairs:
   periods:
   - start:
       certainty: evidence-only
-      not_after: '2001-03-14'
+      not_after: '1997-04-07'
     end:
       certainty: between
       not_before: '2003-03-16'
       not_after: '2004-06-15'
     notes:
-    - 'Start: listed as chair in a proceedings charter snapshot (2001-03-14)'
+    - 'Start: listed as chair in a proceedings charter snapshot (1997-04-07)'
     - 'End: listed as chair in meeting minutes (2003-03-16)'
     - 'End: not listed among the chairs in a proceedings charter snapshot (2004-06-15)'
   evidence:
   - kind: minutes
-    listed_in: 7
-    first: '2001-03-18'
+    listed_in: 17
+    first: '1997-08-11'
     last: '2003-03-16'
     examples:
-    - date: '2001-03-18'
-      subject: IETF 50 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/50/ietf50-34.htm
-    - date: '2001-08-05'
-      subject: IETF 51 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/51/51-35.htm
+    - date: '1997-08-11'
+      subject: IETF 39 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/39/transit97aug-32.htm
+    - date: '1997-12-08'
+      subject: IETF 40 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/40/97DEC-FINAL/Proceedings/97dec-allcharters-28.htm
     - date: '2003-03-16'
       subject: IETF 56 minutes in the proceedings
       url: https://www.ietf.org/proceedings/56/minutes/webdav.htm
   - kind: proceedings
-    listed_in: 10
-    first: '2001-03-14'
+    listed_in: 21
+    first: '1997-04-07'
     last: '2004-02-02'
     examples:
-    - date: '2001-03-14'
-      subject: IETF 50 proceedings charter, as last modified
-      url: https://www.ietf.org/proceedings/50/ietf50-34.htm
-    - date: '2001-07-31'
-      subject: IETF 51 proceedings charter, as last modified
-      url: https://www.ietf.org/proceedings/51/51-35.htm
+    - date: '1997-04-07'
+      subject: IETF 38 proceedings charter
+      url: https://www.ietf.org/proceedings/38/97apr-final/xrtftr29.htm
+    - date: '1997-08-11'
+      subject: IETF 39 proceedings charter
+      url: https://www.ietf.org/proceedings/39/transit97aug-32.htm
     - date: '2004-02-02'
       subject: IETF 59 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/59/124.htm
@@ -235,51 +235,3 @@ chairs:
     date: '2003-03-16'
     subject: IETF 56 minutes in the proceedings
     url: https://www.ietf.org/proceedings/56/minutes/webdav.htm
-- person: 123163
-  name: E. Whitehead
-  status: unconfirmed
-  periods:
-  - start:
-      certainty: evidence-only
-      not_after: '1997-04-07'
-    end:
-      certainty: between
-      not_before: '2000-12-10'
-      not_after: '2002-01-30'
-    notes:
-    - 'Start: listed as chair in a proceedings charter snapshot (1997-04-07)'
-    - 'End: listed as chair in meeting minutes (2000-12-10)'
-    - 'End: not listed among the chairs in a proceedings charter snapshot (2002-01-30)'
-  evidence:
-  - kind: minutes
-    listed_in: 10
-    first: '1997-08-11'
-    last: '2000-12-10'
-    examples:
-    - date: '1997-08-11'
-      subject: IETF 39 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/39/transit97aug-32.htm
-    - date: '1997-12-08'
-      subject: IETF 40 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/40/97DEC-FINAL/Proceedings/97dec-allcharters-28.htm
-    - date: '2000-12-10'
-      subject: IETF 49 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/49/00dec-31.htm
-  - kind: proceedings
-    listed_in: 11
-    first: '1997-04-07'
-    last: '2000-10-11'
-    examples:
-    - date: '1997-04-07'
-      subject: IETF 38 proceedings charter
-      url: https://www.ietf.org/proceedings/38/97apr-final/xrtftr29.htm
-    - date: '1997-08-11'
-      subject: IETF 39 proceedings charter
-      url: https://www.ietf.org/proceedings/39/transit97aug-32.htm
-    - date: '2000-10-11'
-      subject: IETF 49 proceedings charter, as last modified
-      url: https://www.ietf.org/proceedings/49/00dec-31.htm
-  - kind: minutes without them
-    date: '2002-01-30'
-    subject: IETF 53 proceedings charter, as last modified
-    url: https://www.ietf.org/proceedings/53/129.htm

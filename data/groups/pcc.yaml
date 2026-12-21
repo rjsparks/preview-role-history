@@ -18,13 +18,21 @@ began_as: []
 iesg_actions: []
 history_url: https://datatracker.ietf.org/group/pcc/history/
 chairs:
-- person: 2515
+- person: 114505
   name: Allison Mankin
   status: confirmed
   periods:
   - start:
       certainty: between
-      not_before: '1987-11-01'
+      not_before: '2006-07-09'
       not_after: '2011-12-09'
     end:
       certainty: group-closed
+    notes:
+    - 'Start: no longer an Area Director (2006-07-09)'
+  evidence:
+  - kind: joined the IESG
+    after_meeting: '46'
+    after: '1999-11-07'
+    by_meeting: '47'
+    by: '2000-03-26'

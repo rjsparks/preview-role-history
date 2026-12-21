@@ -24,12 +24,13 @@ chairs:
   periods:
   - start:
       certainty: between
-      not_before: '1989-10-02'
+      not_before: '1993-03-29'
       not_after: '1994-03-28'
     end:
       certainty: group-closed
       date: '1998-04-20'
     notes:
+    - 'Start: no longer an Area Director (1993-03-29)'
     - 'Start: listed as chair in a proceedings charter snapshot (1994-03-28)'
   evidence:
   - kind: minutes
@@ -54,3 +55,8 @@ chairs:
     - date: '1998-02-05'
       subject: IETF 41 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/41/98mar-edited-133.htm
+  - kind: joined the IESG
+    after_meeting: '19'
+    after: '1990-12-03'
+    by_meeting: '20'
+    by: '1991-03-11'

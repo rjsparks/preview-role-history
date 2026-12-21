@@ -29,12 +29,37 @@ chairs:
       certainty: exact
       date: '2026-10-23'
     end:
-      certainty: ongoing
+      certainty: exact
+      date: '2026-12-18'
   evidence:
   - kind: datatracker record
     date: '2026-10-23'
     says: start
     text: Chair changed to Joseph Salowey, Paul Wouters
+    url: https://datatracker.ietf.org/group/mole/history/
+  - kind: datatracker record
+    date: '2026-12-18'
+    says: end
+    text: Chair changed to Brent Zundel, Martin Thomson from Joseph Salowey, Paul Wouters
+    url: https://datatracker.ietf.org/group/mole/history/
+  - kind: BOF session
+    meeting: '127'
+    date: '2026-11-14'
+    url: https://datatracker.ietf.org/meeting/127/session/mole/
+- person: 107131
+  name: Martin Thomson
+  status: confirmed
+  periods:
+  - start:
+      certainty: exact
+      date: '2026-12-18'
+    end:
+      certainty: ongoing
+  evidence:
+  - kind: datatracker record
+    date: '2026-12-18'
+    says: start
+    text: Chair changed to Brent Zundel, Martin Thomson from Joseph Salowey, Paul Wouters
     url: https://datatracker.ietf.org/group/mole/history/
   - kind: BOF session
     meeting: '127'
@@ -48,12 +73,37 @@ chairs:
       certainty: exact
       date: '2026-10-23'
     end:
-      certainty: ongoing
+      certainty: exact
+      date: '2026-12-18'
   evidence:
   - kind: datatracker record
     date: '2026-10-23'
     says: start
     text: Chair changed to Joseph Salowey, Paul Wouters
+    url: https://datatracker.ietf.org/group/mole/history/
+  - kind: datatracker record
+    date: '2026-12-18'
+    says: end
+    text: Chair changed to Brent Zundel, Martin Thomson from Joseph Salowey, Paul Wouters
+    url: https://datatracker.ietf.org/group/mole/history/
+  - kind: BOF session
+    meeting: '127'
+    date: '2026-11-14'
+    url: https://datatracker.ietf.org/meeting/127/session/mole/
+- person: 131123
+  name: Brent Zundel
+  status: confirmed
+  periods:
+  - start:
+      certainty: exact
+      date: '2026-12-18'
+    end:
+      certainty: ongoing
+  evidence:
+  - kind: datatracker record
+    date: '2026-12-18'
+    says: start
+    text: Chair changed to Brent Zundel, Martin Thomson from Joseph Salowey, Paul Wouters
     url: https://datatracker.ietf.org/group/mole/history/
   - kind: BOF session
     meeting: '127'

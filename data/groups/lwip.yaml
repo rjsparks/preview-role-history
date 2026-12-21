@@ -85,11 +85,22 @@ chairs:
     notes:
     - 'Start: listed as chair in a proceedings charter snapshot (2010-11-02)'
   evidence:
+  - kind: chair activity
+    first: '2010-11-17'
+    last: '2010-11-17'
+    messages: 1
+    examples:
+    - date: '2010-11-17'
+      subject: '[Lwip] LwIP BOF Minutes'
+      url: https://mailarchive.ietf.org/arch/msg/lwip/yuRlZfDqDqTh4OCnS0RxFSKhEag/
   - kind: minutes
-    listed_in: 1
-    first: '2011-03-27'
+    listed_in: 2
+    first: '2010-11-07'
     last: '2011-03-27'
     examples:
+    - date: '2010-11-07'
+      subject: IETF 79 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/79/minutes/lwip.txt
     - date: '2011-03-27'
       subject: IETF 80 minutes in the proceedings
       url: https://www.ietf.org/proceedings/80/minutes/lwip.txt
@@ -107,42 +118,6 @@ chairs:
     - date: '2011-05-05'
       subject: IETF 80 proceedings charter, as the datatracker generated it by 2011-05-05
       url: https://www.ietf.org/proceedings/80/lwip.html
-  - kind: BOF session
-    meeting: '79'
-    date: '2010-11-07'
-    url: https://www.ietf.org/proceedings/79/lwip.html
-  - kind: BOF session
-    meeting: '80'
-    date: '2011-03-27'
-    url: https://www.ietf.org/proceedings/80/lwip.html
-- person: 111055
-  name: Zehn Cao
-  status: unconfirmed
-  periods:
-  - start:
-      certainty: evidence-only
-      not_after: '2010-11-07'
-    end:
-      certainty: group-closed
-    notes:
-    - 'Start: listed as chair in meeting minutes (2010-11-07)'
-  evidence:
-  - kind: chair activity
-    first: '2010-11-17'
-    last: '2010-11-17'
-    messages: 1
-    examples:
-    - date: '2010-11-17'
-      subject: '[Lwip] LwIP BOF Minutes'
-      url: https://mailarchive.ietf.org/arch/msg/lwip/yuRlZfDqDqTh4OCnS0RxFSKhEag/
-  - kind: minutes
-    listed_in: 1
-    first: '2010-11-07'
-    last: '2010-11-07'
-    examples:
-    - date: '2010-11-07'
-      subject: IETF 79 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/79/minutes/lwip.txt
   - kind: BOF session
     meeting: '79'
     date: '2010-11-07'

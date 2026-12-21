@@ -172,43 +172,6 @@ chairs:
     date: '2009-03-22'
     subject: IETF 74 minutes in the proceedings
     url: https://www.ietf.org/proceedings/74/minutes/drinks.txt
-- person: 106851
-  name: Alex Mayrhofer
-  status: unconfirmed
-  periods:
-  - start:
-      certainty: between
-      not_before: '2010-11-07'
-      not_after: '2011-07-24'
-    end:
-      certainty: between
-      not_before: '2011-07-24'
-      not_after: '2012-03-25'
-    notes:
-    - 'Start: not listed among the chairs in meeting minutes (2010-11-07)'
-    - 'Start: listed as chair in meeting minutes (2011-07-24)'
-    - 'End: listed as chair in meeting minutes (2011-07-24)'
-    - 'End: not listed among the chairs in meeting minutes (2012-03-25)'
-  evidence:
-  - kind: minutes
-    listed_in: 2
-    first: '2011-07-24'
-    last: '2011-07-24'
-    examples:
-    - date: '2011-07-24'
-      subject: '[drinks] DRAFT meeting minutes of DRINKS WG session @IETF81'
-      url: https://mailarchive.ietf.org/arch/msg/drinks/2qYYzEaQKYca3VqnupyowUtacq4/
-    - date: '2011-07-24'
-      subject: IETF 81 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/81/minutes/drinks.txt
-  - kind: minutes without them
-    date: '2010-11-07'
-    subject: IETF 79 minutes in the proceedings
-    url: https://www.ietf.org/proceedings/79/minutes/drinks.txt
-  - kind: minutes without them
-    date: '2012-03-25'
-    subject: IETF 83 minutes in the proceedings
-    url: https://www.ietf.org/proceedings/83/minutes/minutes-83-drinks.txt
 - person: 107406
   name: Alexander Mayrhofer
   status: confirmed
@@ -245,7 +208,7 @@ chairs:
       subject: '[drinks] WGLC announcement for draft-ietf-drinks-spp-framework-02.txt'
       url: https://mailarchive.ietf.org/arch/msg/drinks/SoPhnBZJPJc8pJMCAa-HZyuMXSg/
   - kind: minutes
-    listed_in: 6
+    listed_in: 8
     first: '2008-11-16'
     last: '2012-03-25'
     examples:

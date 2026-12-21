@@ -48,8 +48,8 @@ chairs:
     url: https://mailarchive.ietf.org/arch/msg/ietf-announce/TAGi4bCQgM3yUF8fHr38T01dbR8/
   - kind: chair activity
     first: '2023-11-15'
-    last: '2026-06-19'
-    messages: 14
+    last: '2026-12-11'
+    messages: 21
     examples:
     - date: '2023-11-15'
       subject: '[Cats] Minutes from IETF-118'
@@ -69,6 +69,7 @@ chairs:
   - kind: shepherded
     documents:
     - draft-ietf-cats-framework
+    - draft-ietf-cats-metric-definition
 - person: 112869
   name: Mohamed Boucadair
   status: confirmed
