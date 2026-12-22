@@ -61,13 +61,11 @@ chairs:
       certainty: announced
       date: '2003-03-26'
     end:
-      certainty: between
-      not_before: '2010-03-21'
-      not_after: '2010-03-25'
+      certainty: approximate
+      date: '2010-03-24'
     notes:
     - 'Start: announced on the group''s list (2003-03-26)'
-    - 'End: requested the group''s session for IETF 77 (2010-03-21)'
-    - 'End: not listed among the chairs in a proceedings charter snapshot (2010-03-25)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2010-03-24)'
   evidence:
   - kind: WG Review
     date: '2005-12-21'
@@ -135,15 +133,10 @@ chairs:
     - date: '2009-04-13'
       subject: IETF 74 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/74/pwe3.html
-  - kind: minutes without them
-    date: '2010-03-25'
-    subject: IETF 77 proceedings charter, as last modified
-    url: https://www.ietf.org/proceedings/77/pwe3.html
   - kind: joined the IESG
-    after_meeting: '77'
-    after: '2010-03-21'
-    by_meeting: '78'
-    by: '2010-07-25'
+    source: secretariat
+    date: '2010-03-24'
+    meeting: '77'
   - kind: session requests
     meetings:
     - '72'

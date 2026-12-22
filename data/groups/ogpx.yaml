@@ -26,12 +26,11 @@ chairs:
       certainty: on-or-before
       date: '2009-06-19'
     end:
-      certainty: between
-      not_before: '2009-06-19'
-      not_after: '2012-07-29'
+      certainty: approximate
+      date: '2012-03-28'
     notes:
     - 'Start: listed as chair in a proceedings charter snapshot (2009-06-19)'
-    - 'End: became an Area Director, first serving at IETF 84 (2012-07-29)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2012-03-28)'
   evidence:
   - kind: proceedings
     listed_in: 1
@@ -42,22 +41,21 @@ chairs:
       subject: IETF 75 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/75/ogpx.html
   - kind: joined the IESG
-    after_meeting: '83'
-    after: '2012-03-25'
-    by_meeting: '84'
-    by: '2012-07-29'
+    source: secretariat
+    date: '2012-03-28'
+    meeting: '83'
 - person: 104557
   name: Jon Peterson
   status: confirmed
   periods:
   - start:
       certainty: between
-      not_before: '2006-07-09'
+      not_before: '2009-03-25'
       not_after: '2009-06-19'
     end:
       certainty: group-closed
     notes:
-    - 'Start: no longer an Area Director (2006-07-09)'
+    - 'Start: no longer an Area Director (2009-03-25)'
     - 'Start: listed as chair in a proceedings charter snapshot (2009-06-19)'
   evidence:
   - kind: proceedings

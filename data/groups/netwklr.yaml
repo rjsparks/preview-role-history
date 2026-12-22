@@ -27,15 +27,14 @@ chairs:
   periods:
   - start:
       certainty: between
-      not_before: '2007-07-22'
+      not_before: '2007-03-21'
       not_after: '2011-12-09'
     end:
       certainty: group-closed
     notes:
-    - 'Start: no longer an Area Director (2007-07-22)'
+    - 'Start: no longer an Area Director (2007-03-21)'
   evidence:
   - kind: joined the IESG
-    after_meeting: '62'
-    after: '2005-03-06'
-    by_meeting: '63'
-    by: '2005-07-31'
+    source: secretariat
+    date: '2005-03-10'
+    meeting: '62'

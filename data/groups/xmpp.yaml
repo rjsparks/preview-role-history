@@ -78,14 +78,12 @@ chairs:
       not_before: '2009-05-07'
       not_after: '2009-05-29'
     end:
-      certainty: between
-      not_before: '2010-03-21'
-      not_after: '2010-04-01'
+      certainty: approximate
+      date: '2010-03-24'
     notes:
     - 'Start: the IESG first took the group up (2009-05-07)'
     - 'Start: named as chair in the WG Action announcement (2009-05-29)'
-    - 'End: requested the group''s session for IETF 77 (2010-03-21)'
-    - 'End: not listed among the chairs in a proceedings charter snapshot (2010-04-01)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2010-03-24)'
   evidence:
   - kind: WG Action
     date: '2009-05-29'
@@ -121,15 +119,10 @@ chairs:
     - date: '2009-05-29'
       subject: IETF 75 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/75/xmpp.html
-  - kind: minutes without them
-    date: '2010-04-01'
-    subject: IETF 77 proceedings charter, as last modified
-    url: https://www.ietf.org/proceedings/77/xmpp.html
   - kind: joined the IESG
-    after_meeting: '77'
-    after: '2010-03-21'
-    by_meeting: '78'
-    by: '2010-07-25'
+    source: secretariat
+    date: '2010-03-24'
+    meeting: '77'
   - kind: session requests
     meetings:
     - '76'
@@ -206,10 +199,9 @@ chairs:
     subject: IETF 76 minutes in the proceedings
     url: https://www.ietf.org/proceedings/76/minutes/xmpp.txt
   - kind: joined the IESG
-    after_meeting: '92'
-    after: '2015-03-22'
-    by_meeting: '93'
-    by: '2015-07-19'
+    source: secretariat
+    date: '2015-03-25'
+    meeting: '92'
   - kind: session requests
     meetings:
     - '78'

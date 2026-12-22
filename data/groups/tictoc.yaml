@@ -42,13 +42,11 @@ chairs:
       certainty: evidence-only
       not_after: '2007-12-02'
     end:
-      certainty: between
-      not_before: '2010-03-21'
-      not_after: '2010-07-25'
+      certainty: approximate
+      date: '2010-03-24'
     notes:
     - 'Start: requested the group''s session for IETF 70 (2007-12-02)'
-    - 'End: requested the group''s session for IETF 77 (2010-03-21)'
-    - 'End: became an Area Director, first serving at IETF 78 (2010-07-25)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2010-03-24)'
   evidence:
   - kind: WG Action
     date: '2008-03-11'
@@ -88,10 +86,9 @@ chairs:
       subject: IETF 74 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/74/tictoc.html
   - kind: joined the IESG
-    after_meeting: '77'
-    after: '2010-03-21'
-    by_meeting: '78'
-    by: '2010-07-25'
+    source: secretariat
+    date: '2010-03-24'
+    meeting: '77'
   - kind: session requests
     meetings:
     - '70'

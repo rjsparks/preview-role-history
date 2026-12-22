@@ -24,18 +24,17 @@ chairs:
   periods:
   - start:
       certainty: between
-      not_before: '2011-07-24'
+      not_before: '2011-03-30'
       not_after: '2011-12-09'
     end:
       certainty: between
       not_before: '2011-12-09'
       not_after: '2013-04-23'
     notes:
-    - 'Start: no longer an Area Director (2011-07-24)'
+    - 'Start: no longer an Area Director (2011-03-30)'
     - 'End: the group closed (2013-04-23)'
   evidence:
   - kind: joined the IESG
-    after_meeting: '65'
-    after: '2006-03-19'
-    by_meeting: '66'
-    by: '2006-07-09'
+    source: secretariat
+    date: '2006-03-22'
+    meeting: '65'

@@ -104,14 +104,12 @@ chairs:
       not_before: '2005-06-16'
       not_after: '2005-07-27'
     end:
-      certainty: between
-      not_before: '2005-07-28'
-      not_after: '2006-07-09'
+      certainty: approximate
+      date: '2006-03-22'
     notes:
     - 'Start: the group''s record began (2005-06-16)'
     - 'Start: listed as chair in a proceedings charter snapshot (2005-07-27)'
-    - 'End: named as chair in the WG Action announcement (2005-07-28)'
-    - 'End: became an Area Director, first serving at IETF 66 (2006-07-09)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2006-03-22)'
   evidence:
   - kind: WG Action
     date: '2005-07-28'
@@ -132,10 +130,9 @@ chairs:
       subject: IETF 65 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/65/calsify.html
   - kind: joined the IESG
-    after_meeting: '65'
-    after: '2006-03-19'
-    by_meeting: '66'
-    by: '2006-07-09'
+    source: secretariat
+    date: '2006-03-22'
+    meeting: '65'
 - person: 101054
   name: Cyrus Daboo
   status: unconfirmed

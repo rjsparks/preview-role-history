@@ -26,13 +26,11 @@ chairs:
       certainty: on-or-before
       date: '2009-02-10'
     end:
-      certainty: between
-      not_before: '2009-03-22'
-      not_after: '2012-07-29'
+      certainty: approximate
+      date: '2012-03-28'
     notes:
     - 'Start: listed as chair in a proceedings charter snapshot (2009-02-10)'
-    - 'End: listed as chair in meeting minutes (2009-03-22)'
-    - 'End: became an Area Director, first serving at IETF 84 (2012-07-29)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2012-03-28)'
   evidence:
   - kind: minutes
     listed_in: 1
@@ -51,10 +49,9 @@ chairs:
       subject: IETF 74 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/74/mmox.html
   - kind: joined the IESG
-    after_meeting: '83'
-    after: '2012-03-25'
-    by_meeting: '84'
-    by: '2012-07-29'
+    source: secretariat
+    date: '2012-03-28'
+    meeting: '83'
 - person: 109879
   name: Meadhbh Hamrick
   status: confirmed

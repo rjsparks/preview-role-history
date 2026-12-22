@@ -215,25 +215,25 @@ chairs:
     excerpt: Effective April 1st, Sean Turner will become a third TLS co-chair in order to free up Eric
       who will be a TLS 1.3 document editor.
   - kind: chair activity
-    first: '2014-07-21'
+    first: '2014-05-14'
     last: '2026-04-09'
-    messages: 78
+    messages: 82
     examples:
+    - date: '2014-05-14'
+      subject: '[TLS] TLS Interim: Remote Participation Details'
+      url: https://mailarchive.ietf.org/arch/msg/tls/i4CuN_JYHV2xEo8Gxapez3tnycc/
+    - date: '2014-06-18'
+      subject: '[TLS] doodle for interim TLS WG meeting'
+      url: https://mailarchive.ietf.org/arch/msg/tls/snuLL-Z12Po708uLTEkhH5sTjwU/
     - date: '2014-07-21'
       subject: '[TLS] Call for adoption: draft-bhargavan-tls-session-hash'
       url: https://mailarchive.ietf.org/arch/msg/tls/4FY5mMz71ETRmlDXyucMIouG9o0/
     - date: '2014-07-29'
       subject: '[TLS] WGLC: draft-ietf-tls-cached-info'
       url: https://mailarchive.ietf.org/arch/msg/tls/njky8Be3DYdXOlh-dp75j7BWOCk/
-    - date: '2014-08-07'
-      subject: '[TLS] wg minutes posted'
-      url: https://mailarchive.ietf.org/arch/msg/tls/MUXKOfuvQaHsY4jRCPYatmUok6Y/
     - date: '2014-08-08'
       subject: '[TLS] WGLC: draft-ietf-tls-prohibiting-rc4-00'
       url: https://mailarchive.ietf.org/arch/msg/tls/mwfHqxxL-XiT4ZBYzGuLK5GXbnw/
-    - date: '2014-08-27'
-      subject: '[TLS] TLS interim planning fall 2014'
-      url: https://mailarchive.ietf.org/arch/msg/tls/DljMRfviZztPCIXQ00yzIJtlCcU/
   - kind: minutes
     listed_in: 5
     first: '2014-11-09'
@@ -249,16 +249,16 @@ chairs:
       subject: '[TLS] Drafts minutes for TLS at IETF-100'
       url: https://mailarchive.ietf.org/arch/msg/tls/vjfcOEA-TR0cxXiKOTth7IjSryE/
   - kind: proceedings
-    listed_in: 9
-    first: '2015-01-06'
+    listed_in: 10
+    first: '2014-04-25'
     last: '2017-04-12'
     examples:
+    - date: '2014-04-25'
+      subject: IETF 89 proceedings charter, as the datatracker generated it by 2014-04-25
+      url: https://www.ietf.org/proceedings/89/tls.html
     - date: '2015-01-06'
       subject: IETF 91 proceedings charter, as the datatracker generated it by 2015-01-06
       url: https://www.ietf.org/proceedings/91/tls.html
-    - date: '2015-05-07'
-      subject: IETF 92 proceedings charter, as the datatracker generated it by 2015-05-07
-      url: https://www.ietf.org/proceedings/92/tls.html
     - date: '2017-04-12'
       subject: IETF 98 proceedings charter, as the datatracker generated it by 2017-04-12
       url: https://www.ietf.org/proceedings/98/tls.html
@@ -494,10 +494,9 @@ chairs:
       subject: IETF 71 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/71/tls.html
   - kind: joined the IESG
-    after_meeting: '71'
-    after: '2008-03-09'
-    by_meeting: '72'
-    by: '2008-07-27'
+    source: secretariat
+    date: '2008-03-12'
+    meeting: '71'
   - kind: session requests
     meetings:
     - '66'

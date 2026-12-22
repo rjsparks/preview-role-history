@@ -49,13 +49,11 @@ chairs:
       certainty: announced
       date: '2006-04-06'
     end:
-      certainty: between
-      not_before: '2010-02-04'
-      not_after: '2010-07-25'
+      certainty: approximate
+      date: '2010-03-24'
     notes:
     - 'Start: announced on the group''s list (2006-04-06)'
-    - 'End: started a last call or adoption call on the group''s list (2010-02-04)'
-    - 'End: became an Area Director, first serving at IETF 78 (2010-07-25)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2010-03-24)'
   evidence:
   - kind: WG Action
     date: '2009-09-15'
@@ -96,10 +94,9 @@ chairs:
       subject: IETF 77 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/77/syslog.html
   - kind: joined the IESG
-    after_meeting: '77'
-    after: '2010-03-21'
-    by_meeting: '78'
-    by: '2010-07-25'
+    source: secretariat
+    date: '2010-03-24'
+    meeting: '77'
   - kind: session requests
     meetings:
     - '75'

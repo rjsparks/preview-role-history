@@ -265,7 +265,7 @@ chairs:
       certainty: approximate
       date: '2023-03-29'
     notes:
-    - 'End: became an Area Director, per the datatracker''s IESG roles (2023-03-29)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2023-03-29)'
   evidence:
   - kind: datatracker record
     date: '2013-09-25'
@@ -331,10 +331,9 @@ chairs:
       subject: IETF 98 proceedings charter, as the datatracker generated it by 2017-04-12
       url: https://www.ietf.org/proceedings/98/sfc.html
   - kind: joined the IESG
-    after_meeting: '116'
-    after: '2023-03-25'
-    by_meeting: '117'
-    by: '2023-07-22'
+    source: secretariat
+    date: '2023-03-29'
+    meeting: '116'
   - kind: shepherded
     documents:
     - draft-ietf-sfc-architecture

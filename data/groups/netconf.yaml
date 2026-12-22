@@ -528,10 +528,9 @@ chairs:
       subject: IETF 98 proceedings charter, as the datatracker generated it by 2017-04-12
       url: https://www.ietf.org/proceedings/98/netconf.html
   - kind: joined the IESG
-    after_meeting: '119'
-    after: '2024-03-16'
-    by_meeting: '120'
-    by: '2024-07-20'
+    source: secretariat
+    date: '2024-03-20'
+    meeting: '119'
   - kind: shepherded
     documents:
     - draft-ietf-netconf-call-home

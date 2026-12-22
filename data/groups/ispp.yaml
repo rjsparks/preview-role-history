@@ -46,15 +46,13 @@ chairs:
   status: confirmed
   periods:
   - start:
-      certainty: between
-      not_before: '1993-03-29'
-      not_after: '1995-07-17'
+      certainty: on-or-before
+      date: '1995-07-17'
     end:
       certainty: between
       not_before: '1995-07-17'
       not_after: '1997-01-01'
     notes:
-    - 'Start: no longer an Area Director (1993-03-29)'
     - 'Start: the BOF met at IETF 33 (1995-07-17)'
     - 'End: the BOF met at IETF 33 (1995-07-17)'
     - 'End: the group closed (1997-01-01)'
@@ -63,8 +61,3 @@ chairs:
     meeting: '33'
     date: '1995-07-17'
     url: https://www.ietf.org/proceedings/33/area.and.wg.reports/sec/area.security.95jul/area.security.95jul.txt
-  - kind: joined the IESG
-    after_meeting: '24'
-    after: '1992-07-13'
-    by_meeting: '25'
-    by: '1992-11-16'

@@ -143,10 +143,9 @@ chairs:
     subject: 'WG Action: Peer-to-Peer Streaming Protocol (PPSP)'
     url: https://mailarchive.ietf.org/arch/msg/ietf-announce/ex7DSi7W8scWmIADTP_LjR5bGIg/
   - kind: joined the IESG
-    after_meeting: '77'
-    after: '2010-03-21'
-    by_meeting: '78'
-    by: '2010-07-25'
+    source: secretariat
+    date: '2010-03-24'
+    meeting: '77'
 - person: 105519
   name: Martin Stiemerling
   status: confirmed
@@ -156,13 +155,11 @@ chairs:
       not_before: '2010-01-22'
       not_after: '2011-04-15'
     end:
-      certainty: between
-      not_before: '2012-03-14'
-      not_after: '2012-07-29'
+      certainty: approximate
+      date: '2012-03-28'
     notes:
     - 'Start: posted an agenda, minutes or interim notice to the group''s list (2011-04-15)'
-    - 'End: posted an agenda, minutes or interim notice to the group''s list (2012-03-14)'
-    - 'End: became an Area Director, first serving at IETF 84 (2012-07-29)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2012-03-28)'
   evidence:
   - kind: chair activity
     first: '2011-04-15'
@@ -210,10 +207,9 @@ chairs:
       subject: IETF 82 proceedings charter, as the datatracker generated it by 2012-02-01
       url: https://www.ietf.org/proceedings/82/ppsp.html
   - kind: joined the IESG
-    after_meeting: '83'
-    after: '2012-03-25'
-    by_meeting: '84'
-    by: '2012-07-29'
+    source: secretariat
+    date: '2012-03-28'
+    meeting: '83'
   - kind: session requests
     meetings:
     - '82'

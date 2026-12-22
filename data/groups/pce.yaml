@@ -69,12 +69,12 @@ chairs:
       not_before: '2004-03-01'
       not_after: '2004-08-01'
     end:
-      certainty: announced
-      date: '2009-04-15'
+      certainty: approximate
+      date: '2009-03-25'
     notes:
     - 'Start: the group''s record began (2004-03-01)'
     - 'Start: listed as chair in meeting minutes (2004-08-01)'
-    - 'End: announced on the group''s list (2009-04-15)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2009-03-25)'
   - start:
       certainty: exact
       date: '2019-01-28'
@@ -162,10 +162,9 @@ chairs:
       subject: IETF 71 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/71/pce.html
   - kind: joined the IESG
-    after_meeting: '74'
-    after: '2009-03-22'
-    by_meeting: '75'
-    by: '2009-07-26'
+    source: secretariat
+    date: '2009-03-25'
+    meeting: '74'
   - kind: session requests
     meetings:
     - '73'

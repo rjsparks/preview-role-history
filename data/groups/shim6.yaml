@@ -47,13 +47,12 @@ chairs:
       not_before: '2004-10-30'
       not_after: '2005-01-17'
     end:
-      certainty: between
-      not_before: '2005-01-17'
-      not_after: '2005-06-29'
+      certainty: approximate
+      date: '2005-03-10'
     notes:
     - 'Start: the group''s record began (2004-10-30)'
     - 'Start: listed as chair in a proceedings charter snapshot (2005-01-17)'
-    - 'End: not named among the chairs in the WG Action that chartered the group (2005-06-29)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2005-03-10)'
   evidence:
   - kind: proceedings
     listed_in: 1
@@ -63,15 +62,10 @@ chairs:
     - date: '2005-01-17'
       subject: IETF 62 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/62/shim6.html
-  - kind: chartering announcement without them
-    date: '2005-06-29'
-    subject: 'WG Action: Site Multihoming by IPv6 Intermediation (shim6)'
-    url: https://mailarchive.ietf.org/arch/msg/ietf-announce/fbifN8TpynCHyq-sF32m4mocBQ8/
   - kind: joined the IESG
-    after_meeting: '62'
-    after: '2005-03-06'
-    by_meeting: '63'
-    by: '2005-07-31'
+    source: secretariat
+    date: '2005-03-10'
+    meeting: '62'
 - person: 106114
   name: Kurt Lindqvist
   status: confirmed

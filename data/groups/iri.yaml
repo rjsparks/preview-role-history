@@ -113,20 +113,23 @@ chairs:
   periods:
   - start:
       certainty: between
-      not_before: '2012-07-29'
-      not_after: '2012-10-02'
+      not_before: '2012-03-28'
+      not_after: '2012-05-15'
     end:
       certainty: group-closed
       date: '2013-01-18'
     notes:
-    - 'Start: no longer an Area Director (2012-07-29)'
-    - 'Start: listed as chair in a proceedings charter snapshot (2012-10-02)'
+    - 'Start: no longer an Area Director (2012-03-28)'
+    - 'Start: listed as chair in a proceedings charter snapshot (2012-05-15)'
   evidence:
   - kind: proceedings
-    listed_in: 2
-    first: '2012-10-02'
+    listed_in: 3
+    first: '2012-05-15'
     last: '2013-01-18'
     examples:
+    - date: '2012-05-15'
+      subject: IETF 83 proceedings charter, as the datatracker generated it by 2012-05-15
+      url: https://www.ietf.org/proceedings/83/iri.html
     - date: '2012-10-02'
       subject: IETF 84 proceedings charter, as the datatracker generated it by 2012-10-02
       url: https://www.ietf.org/proceedings/84/iri.html
@@ -134,10 +137,9 @@ chairs:
       subject: IETF 85 proceedings charter, as the datatracker generated it by 2013-02-13
       url: https://www.ietf.org/proceedings/85/iri.html
   - kind: joined the IESG
-    after_meeting: '77'
-    after: '2010-03-21'
-    by_meeting: '78'
-    by: '2010-07-25'
+    source: secretariat
+    date: '2010-03-24'
+    meeting: '77'
 - person: 106493
   name: Addison Phillips
   status: unconfirmed

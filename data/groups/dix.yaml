@@ -52,8 +52,16 @@ chairs:
   status: confirmed
   periods:
   - start:
-      certainty: on-or-before
-      date: '2006-05-12'
+      certainty: between
+      not_before: '2006-03-22'
+      not_after: '2006-05-12'
     end:
       certainty: group-closed
       date: '2006-05-12'
+    notes:
+    - 'Start: no longer an Area Director (2006-03-22)'
+  evidence:
+  - kind: joined the IESG
+    source: secretariat
+    date: '2004-03-03'
+    meeting: '59'

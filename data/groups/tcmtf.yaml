@@ -180,12 +180,10 @@ chairs:
       certainty: exact
       date: '2014-02-12'
     end:
-      certainty: between
-      not_before: '2014-03-02'
-      not_after: '2016-07-17'
+      certainty: approximate
+      date: '2016-04-06'
     notes:
-    - 'End: listed as chair in meeting minutes (2014-03-02)'
-    - 'End: became an Area Director, first serving at IETF 96 (2016-07-17)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2016-04-06)'
   evidence:
   - kind: datatracker record
     date: '2014-02-12'
@@ -228,7 +226,6 @@ chairs:
     date: '2014-03-02'
     url: https://www.ietf.org/proceedings/89/tcmtf.html
   - kind: joined the IESG
-    after_meeting: '95'
-    after: '2016-04-03'
-    by_meeting: '96'
-    by: '2016-07-17'
+    source: secretariat
+    date: '2016-04-06'
+    meeting: '95'

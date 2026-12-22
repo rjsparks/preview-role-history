@@ -118,13 +118,12 @@ chairs:
   periods:
   - start:
       certainty: between
-      not_before: '2013-07-28'
+      not_before: '2013-06-20'
       not_after: '2013-07-31'
     end:
       certainty: approximate
       date: '2014-07-04'
     notes:
-    - 'Start: no longer an Area Director (2013-07-28)'
     - 'Start: posted an agenda, minutes or interim notice to the group''s list (2013-07-31)'
   evidence:
   - kind: chair activity
@@ -143,11 +142,6 @@ chairs:
     - date: '2013-09-19'
       subject: IETF 87 proceedings charter, as the datatracker generated it by 2013-09-19
       url: https://www.ietf.org/proceedings/87/dmarc.html
-  - kind: joined the IESG
-    after_meeting: '68'
-    after: '2007-03-18'
-    by_meeting: '69'
-    by: '2007-07-22'
 - person: 21684
   name: Barry Leiba
   status: confirmed
@@ -207,7 +201,7 @@ chairs:
   - kind: chair activity
     first: '2017-07-20'
     last: '2023-07-06'
-    messages: 10
+    messages: 11
     examples:
     - date: '2017-07-20'
       subject: '[dmarc-ietf] Draft minutes from DMARC session at IETF 99 (Prague)'
@@ -224,19 +218,10 @@ chairs:
     - date: '2018-07-17'
       subject: '[dmarc-ietf] WGLC on draft-ietf-dmarc-arc-protocol-16'
       url: https://mailarchive.ietf.org/arch/msg/dmarc/BDeQazPsFWekB5qlHiVq7N0SGv8/
-  - kind: proceedings
-    listed_in: 1
-    first: '2016-09-08'
-    last: '2016-09-08'
-    examples:
-    - date: '2016-09-08'
-      subject: IETF 96 proceedings charter, as the datatracker generated it by 2016-09-08
-      url: https://www.ietf.org/proceedings/96/dmarc.html
   - kind: joined the IESG
-    after_meeting: '104'
-    after: '2019-03-23'
-    by_meeting: '105'
-    by: '2019-07-20'
+    source: secretariat
+    date: '2019-03-27'
+    meeting: '104'
   - kind: shepherded
     documents:
     - draft-ietf-dmarc-aggregate-reporting
@@ -304,10 +289,9 @@ chairs:
       subject: '[dmarc-ietf] Working Group Last Call: draft-ietf-dmarc-psd'
       url: https://mailarchive.ietf.org/arch/msg/dmarc/Fr_R22oKe7Rc2I32AH_aZQpWPlI/
   - kind: joined the IESG
-    after_meeting: '107'
-    after: '2020-03-23'
-    by_meeting: '108'
-    by: '2020-07-27'
+    source: secretariat
+    date: '2020-03-25'
+    meeting: '107'
   - kind: shepherded
     documents:
     - draft-ietf-dmarc-failure-reporting

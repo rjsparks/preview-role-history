@@ -200,14 +200,14 @@ chairs:
   periods:
   - start:
       certainty: between
-      not_before: '2010-07-25'
-      not_after: '2010-11-07'
+      not_before: '2010-03-24'
+      not_after: '2010-04-01'
     end:
       certainty: exact
       date: '2013-01-11'
     notes:
-    - 'Start: no longer an Area Director (2010-07-25)'
-    - 'Start: requested the group''s session for IETF 79 (2010-11-07)'
+    - 'Start: no longer an Area Director (2010-03-24)'
+    - 'Start: listed as chair in a proceedings charter snapshot (2010-04-01)'
   evidence:
   - kind: datatracker record
     date: '2013-01-11'
@@ -233,26 +233,26 @@ chairs:
       subject: '[codec] WGLC of draft-ietf-codec-opus-07'
       url: https://mailarchive.ietf.org/arch/msg/codec/6ZyeTNUHnHsmwv3kOEw8wmshe6o/
   - kind: proceedings
-    listed_in: 6
-    first: '2011-05-03'
+    listed_in: 7
+    first: '2010-04-01'
     last: '2012-10-02'
     examples:
+    - date: '2010-04-01'
+      subject: IETF 77 proceedings charter, as last modified
+      url: https://www.ietf.org/proceedings/77/codec.html
     - date: '2011-05-03'
       subject: IETF 79 proceedings charter, as the datatracker generated it by 2011-05-03
       url: https://www.ietf.org/proceedings/79/codec.html
-    - date: '2011-05-05'
-      subject: IETF 80 proceedings charter, as the datatracker generated it by 2011-05-05
-      url: https://www.ietf.org/proceedings/80/codec.html
     - date: '2012-10-02'
       subject: IETF 84 proceedings charter, as the datatracker generated it by 2012-10-02
       url: https://www.ietf.org/proceedings/84/codec.html
   - kind: joined the IESG
-    after_meeting: '65'
-    after: '2006-03-19'
-    by_meeting: '66'
-    by: '2006-07-09'
+    source: secretariat
+    date: '2006-03-22'
+    meeting: '65'
   - kind: session requests
     meetings:
+    - '78'
     - '79'
     - '80'
     - '81'
@@ -266,13 +266,11 @@ chairs:
       certainty: evidence-only
       not_after: '2009-09-04'
     end:
-      certainty: between
-      not_before: '2010-03-21'
-      not_after: '2010-04-01'
+      certainty: approximate
+      date: '2010-03-24'
     notes:
     - 'Start: posted an agenda, minutes or interim notice to the group''s list (2009-09-04)'
-    - 'End: requested the group''s session for IETF 77 (2010-03-21)'
-    - 'End: not listed among the chairs in a proceedings charter snapshot (2010-04-01)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2010-03-24)'
   evidence:
   - kind: WG Action
     date: '2010-01-26'
@@ -314,15 +312,10 @@ chairs:
     - date: '2010-01-26'
       subject: IETF 76 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/76/codec.html
-  - kind: minutes without them
-    date: '2010-04-01'
-    subject: IETF 77 proceedings charter, as last modified
-    url: https://www.ietf.org/proceedings/77/codec.html
   - kind: joined the IESG
-    after_meeting: '77'
-    after: '2010-03-21'
-    by_meeting: '78'
-    by: '2010-07-25'
+    source: secretariat
+    date: '2010-03-24'
+    meeting: '77'
   - kind: session requests
     meetings:
     - '77'

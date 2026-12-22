@@ -391,14 +391,12 @@ chairs:
       not_before: '2004-05-30'
       not_after: '2004-08-01'
     end:
-      certainty: between
-      not_before: '2006-03-19'
-      not_after: '2006-07-09'
+      certainty: approximate
+      date: '2006-03-22'
     notes:
     - 'Start: the group''s record began (2004-05-30)'
     - 'Start: listed as chair in meeting minutes (2004-08-01)'
-    - 'End: requested the group''s session for IETF 65 (2006-03-19)'
-    - 'End: became an Area Director, first serving at IETF 66 (2006-07-09)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2006-03-22)'
   evidence:
   - kind: WG Action
     date: '2004-09-29'
@@ -457,10 +455,9 @@ chairs:
       subject: IETF 65 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/65/behave.html
   - kind: joined the IESG
-    after_meeting: '65'
-    after: '2006-03-19'
-    by_meeting: '66'
-    by: '2006-07-09'
+    source: secretariat
+    date: '2006-03-22'
+    meeting: '65'
   - kind: session requests
     meetings:
     - '65'

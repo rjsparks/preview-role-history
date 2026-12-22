@@ -142,13 +142,11 @@ chairs:
       not_before: '2007-08-24'
       not_after: '2007-09-25'
     end:
-      certainty: between
-      not_before: '2012-03-25'
-      not_after: '2012-07-29'
+      certainty: approximate
+      date: '2012-03-28'
     notes:
     - 'Start: named as chair in the WG Action announcement (2007-09-25)'
-    - 'End: listed as chair in meeting minutes (2012-03-25)'
-    - 'End: not listed among the chairs in meeting minutes (2012-07-29)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2012-03-28)'
   evidence:
   - kind: WG Action
     date: '2007-09-25'
@@ -199,15 +197,10 @@ chairs:
     - date: '2012-02-01'
       subject: IETF 82 proceedings charter, as the datatracker generated it by 2012-02-01
       url: https://www.ietf.org/proceedings/82/6man.html
-  - kind: minutes without them
-    date: '2012-07-29'
-    subject: IETF 84 minutes in the proceedings
-    url: https://www.ietf.org/proceedings/84/minutes/minutes-84-6man.txt
   - kind: joined the IESG
-    after_meeting: '83'
-    after: '2012-03-25'
-    by_meeting: '84'
-    by: '2012-07-29'
+    source: secretariat
+    date: '2012-03-28'
+    meeting: '83'
   - kind: session requests
     meetings:
     - '70'
@@ -390,6 +383,10 @@ chairs:
     - date: '2022-07-24'
       subject: 'WANTED: Minutes Taker'
       url: https://mailarchive.ietf.org/arch/msg/ipv6/4puxHbrxlB6We248He7KksD7rWU/
+  - kind: joined the IESG
+    source: secretariat
+    date: '2026-11-05'
+    meeting: '127'
   - kind: shepherded
     documents:
     - draft-ietf-6man-hbh-processing

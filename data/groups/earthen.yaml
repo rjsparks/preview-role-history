@@ -28,18 +28,13 @@ chairs:
     end:
       certainty: between
       not_before: '1996-03-04'
-      not_after: '1996-06-24'
+      not_after: '1997-01-01'
     notes:
     - 'Start: the BOF met at IETF 35 (1996-03-04)'
     - 'End: the BOF met at IETF 35 (1996-03-04)'
-    - 'End: became an Area Director, first serving at IETF 36 (1996-06-24)'
+    - 'End: the group closed (1997-01-01)'
   evidence:
   - kind: BOF session
     meeting: '35'
     date: '1996-03-04'
     url: https://www.ietf.org/proceedings/35/area.and.wg.reports/ops/earthen/earthen.html
-  - kind: joined the IESG
-    after_meeting: '35'
-    after: '1996-03-04'
-    by_meeting: '36'
-    by: '1996-06-24'

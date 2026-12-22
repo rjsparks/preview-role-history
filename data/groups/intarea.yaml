@@ -109,12 +109,11 @@ chairs:
       certainty: evidence-only
       not_after: '2008-08-21'
     end:
-      certainty: between
-      not_before: '2008-08-21'
-      not_after: '2009-07-26'
+      certainty: approximate
+      date: '2009-03-25'
     notes:
     - 'Start: listed as chair in a proceedings charter snapshot (2008-08-21)'
-    - 'End: became an Area Director, first serving at IETF 75 (2009-07-26)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2009-03-25)'
   evidence:
   - kind: proceedings
     listed_in: 1
@@ -125,10 +124,9 @@ chairs:
       subject: IETF 75 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/75/intarea.html
   - kind: joined the IESG
-    after_meeting: '74'
-    after: '2009-03-22'
-    by_meeting: '75'
-    by: '2009-07-26'
+    source: secretariat
+    date: '2009-03-25'
+    meeting: '74'
 - person: 106186
   name: Julien Laganier
   status: confirmed
@@ -360,10 +358,9 @@ chairs:
     subject: IETF 77 minutes in the proceedings
     url: https://www.ietf.org/proceedings/77/minutes/intarea.txt
   - kind: joined the IESG
-    after_meeting: '95'
-    after: '2016-04-03'
-    by_meeting: '96'
-    by: '2016-07-17'
+    source: secretariat
+    date: '2016-04-06'
+    meeting: '95'
   - kind: shepherded
     documents:
     - draft-ietf-intarea-flow-label-balancing

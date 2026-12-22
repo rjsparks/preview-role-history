@@ -31,21 +31,16 @@ chairs:
     end:
       certainty: between
       not_before: '2000-03-26'
-      not_after: '2001-12-09'
+      not_after: '2003-12-10'
     notes:
     - 'Start: the BOF met at IETF 47 (2000-03-26)'
     - 'End: the BOF met at IETF 47 (2000-03-26)'
-    - 'End: became an Area Director, first serving at IETF 52 (2001-12-09)'
+    - 'End: the group closed (2003-12-10)'
   evidence:
   - kind: BOF session
     meeting: '47'
     date: '2000-03-26'
     url: https://www.ietf.org/proceedings/47/47th-ietf-00mar-87.html
-  - kind: joined the IESG
-    after_meeting: '51'
-    after: '2001-08-05'
-    by_meeting: '52'
-    by: '2001-12-09'
 - person: 6842
   name: Bert Wijnen
   status: confirmed
@@ -56,18 +51,13 @@ chairs:
     end:
       certainty: between
       not_before: '2000-03-26'
-      not_after: '2001-08-05'
+      not_after: '2003-12-10'
     notes:
     - 'Start: the BOF met at IETF 47 (2000-03-26)'
     - 'End: the BOF met at IETF 47 (2000-03-26)'
-    - 'End: became an Area Director, first serving at IETF 51 (2001-08-05)'
+    - 'End: the group closed (2003-12-10)'
   evidence:
   - kind: BOF session
     meeting: '47'
     date: '2000-03-26'
     url: https://www.ietf.org/proceedings/47/47th-ietf-00mar-87.html
-  - kind: joined the IESG
-    after_meeting: '50'
-    after: '2001-03-18'
-    by_meeting: '51'
-    by: '2001-08-05'

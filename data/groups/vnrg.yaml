@@ -23,13 +23,11 @@ chairs:
       certainty: evidence-only
       not_after: '2008-03-08'
     end:
-      certainty: between
-      not_before: '2011-08-23'
-      not_after: '2012-04-24'
+      certainty: approximate
+      date: '2012-03-28'
     notes:
     - 'Start: posted an agenda, minutes or interim notice to the group''s list (2008-03-08)'
-    - 'End: posted an agenda, minutes or interim notice to the group''s list (2011-08-23)'
-    - 'End: the group closed (2012-04-24)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2012-03-28)'
   evidence:
   - kind: chair activity
     first: '2008-03-08'
@@ -43,10 +41,9 @@ chairs:
       subject: '[nvrg-bof] Meeting minutes and slides'
       url: https://mailarchive.ietf.org/arch/msg/vnrg/RMvOMw8MWxeRd381AbAS9aee-DQ/
   - kind: joined the IESG
-    after_meeting: '83'
-    after: '2012-03-25'
-    by_meeting: '84'
-    by: '2012-07-29'
+    source: secretariat
+    date: '2012-03-28'
+    meeting: '83'
   - kind: session requests
     meetings:
     - '78'

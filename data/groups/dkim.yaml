@@ -88,14 +88,12 @@ chairs:
       not_before: '2005-10-01'
       not_after: '2005-10-17'
     end:
-      certainty: between
-      not_before: '2011-03-27'
-      not_after: '2011-07-24'
+      certainty: approximate
+      date: '2011-03-30'
     notes:
     - 'Start: the group''s record began (2005-10-01)'
     - 'Start: listed as chair in a proceedings charter snapshot (2005-10-17)'
-    - 'End: requested the group''s session for IETF 80 (2011-03-27)'
-    - 'End: became an Area Director, first serving at IETF 81 (2011-07-24)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2011-03-30)'
   evidence:
   - kind: WG Action
     date: '2006-01-11'
@@ -145,10 +143,9 @@ chairs:
       subject: IETF 78 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/78/dkim.html
   - kind: joined the IESG
-    after_meeting: '80'
-    after: '2011-03-27'
-    by_meeting: '81'
-    by: '2011-07-24'
+    source: secretariat
+    date: '2011-03-30'
+    meeting: '80'
   - kind: session requests
     meetings:
     - '65'
@@ -169,14 +166,12 @@ chairs:
       not_before: '2005-10-01'
       not_after: '2005-10-17'
     end:
-      certainty: between
-      not_before: '2011-04-12'
-      not_after: '2012-07-29'
+      certainty: approximate
+      date: '2012-03-28'
     notes:
     - 'Start: the group''s record began (2005-10-01)'
     - 'Start: listed as chair in a proceedings charter snapshot (2005-10-17)'
-    - 'End: started a last call or adoption call on the group''s list (2011-04-12)'
-    - 'End: became an Area Director, first serving at IETF 84 (2012-07-29)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2012-03-28)'
   evidence:
   - kind: WG Action
     date: '2006-01-11'
@@ -229,10 +224,9 @@ chairs:
       subject: IETF 81 proceedings charter, as the datatracker generated it by 2011-10-21
       url: https://www.ietf.org/proceedings/81/dkim.html
   - kind: joined the IESG
-    after_meeting: '83'
-    after: '2012-03-25'
-    by_meeting: '84'
-    by: '2012-07-29'
+    source: secretariat
+    date: '2012-03-28'
+    meeting: '83'
   - kind: session requests
     meetings:
     - '66'
@@ -262,16 +256,25 @@ chairs:
     text: Chair changed to Murray Kucherawy, Pete Resnick from Pete Resnick
     url: https://datatracker.ietf.org/group/dkim/history/
   - kind: chair activity
-    first: '2026-01-07'
+    first: '2025-03-26'
     last: '2026-12-15'
-    messages: 10
+    messages: 15
     examples:
-    - date: '2026-01-07'
-      subject: '[Ietf-dkim] Meetings, Part I: Interim(s)'
-      url: https://mailarchive.ietf.org/arch/msg/ietf-dkim/LpN6AXVZZMnhwrY9mxJAf8GqZ-M/
-    - date: '2026-03-09'
-      subject: '[Ietf-dkim] Minutes from the January iterim'
-      url: https://mailarchive.ietf.org/arch/msg/ietf-dkim/jGWPEXmbsuETV17V0aBcfXCfubA/
+    - date: '2025-03-26'
+      subject: '[Ietf-dkim] Minutes from IETF 122 -- not yet...'
+      url: https://mailarchive.ietf.org/arch/msg/ietf-dkim/kO4NjS5p7lzlPkF0CSahOww_85c/
+    - date: '2025-03-31'
+      subject: '[Ietf-dkim] Call for Adoption: draft-gondwana-dkim2-motivation'
+      url: https://mailarchive.ietf.org/arch/msg/ietf-dkim/mpddNlDwTckfoBk214Q79TwiRQA/
+    - date: '2025-03-31'
+      subject: '[Ietf-dkim] Call for Adoption: draft-gondwana-dkim2-header'
+      url: https://mailarchive.ietf.org/arch/msg/ietf-dkim/sWkBKoylL7vRXW4ULzi019A0eug/
+    - date: '2025-03-31'
+      subject: '[Ietf-dkim] Call for Adoption: draft-gondwana-dkim2-modification-alegbra'
+      url: https://mailarchive.ietf.org/arch/msg/ietf-dkim/Z99QuL-FZgZ5y3UnzdCpx8lS5yY/
+    - date: '2025-03-31'
+      subject: '[Ietf-dkim] Draft IETF 122 minutes uploaded'
+      url: https://mailarchive.ietf.org/arch/msg/ietf-dkim/NgTaOjg7KkUZw-CQckGF-3SlOOY/
 - person: 115244
   name: Tim Wicinski
   status: confirmed

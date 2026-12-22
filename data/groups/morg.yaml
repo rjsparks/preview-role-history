@@ -124,27 +124,20 @@ chairs:
       not_before: '2009-01-13'
       not_after: '2009-03-22'
     end:
-      certainty: between
-      not_before: '2009-03-22'
-      not_after: '2009-04-03'
+      certainty: approximate
+      date: '2009-03-25'
     notes:
     - 'Start: requested the group''s session for IETF 74 (2009-03-22)'
-    - 'End: requested the group''s session for IETF 74 (2009-03-22)'
-    - 'End: not listed among the chairs in a proceedings charter snapshot (2009-04-03)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2009-03-25)'
   evidence:
   - kind: chartering announcement without them
     date: '2009-01-13'
     subject: 'WG Action: Message ORGanization (morg)'
     url: https://mailarchive.ietf.org/arch/msg/ietf-announce/rVwvj48lFnraGAHxqoRo_Gweg4s/
-  - kind: minutes without them
-    date: '2009-04-03'
-    subject: IETF 74 proceedings charter, as last modified
-    url: https://www.ietf.org/proceedings/74/morg.html
   - kind: joined the IESG
-    after_meeting: '74'
-    after: '2009-03-22'
-    by_meeting: '75'
-    by: '2009-07-26'
+    source: secretariat
+    date: '2009-03-25'
+    meeting: '74'
   - kind: session requests
     meetings:
     - '72'

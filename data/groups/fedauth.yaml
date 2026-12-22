@@ -27,12 +27,12 @@ chairs:
   periods:
   - start:
       certainty: between
-      not_before: '2008-07-27'
+      not_before: '2008-03-12'
       not_after: '2010-06-10'
     end:
       certainty: group-closed
     notes:
-    - 'Start: no longer an Area Director (2008-07-27)'
+    - 'Start: no longer an Area Director (2008-03-12)'
     - 'Start: listed as chair in a proceedings charter snapshot (2010-06-10)'
   evidence:
   - kind: proceedings
@@ -48,10 +48,9 @@ chairs:
     date: '2010-07-25'
     url: https://datatracker.ietf.org/meeting/78/session/fedauth/
   - kind: joined the IESG
-    after_meeting: '61'
-    after: '2004-11-07'
-    by_meeting: '62'
-    by: '2005-03-06'
+    source: secretariat
+    date: '2004-11-08'
+    meeting: '61'
 - person: 110406
   name: Leif Johansson
   status: confirmed

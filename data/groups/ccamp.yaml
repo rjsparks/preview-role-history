@@ -435,10 +435,9 @@ chairs:
     subject: IETF 74 minutes in the proceedings
     url: https://www.ietf.org/proceedings/74/minutes/ccamp.htm
   - kind: joined the IESG
-    after_meeting: '74'
-    after: '2009-03-22'
-    by_meeting: '75'
-    by: '2009-07-26'
+    source: secretariat
+    date: '2009-03-25'
+    meeting: '74'
   - kind: session requests
     meetings:
     - '65'

@@ -101,13 +101,11 @@ chairs:
       certainty: evidence-only
       not_after: '1995-12-04'
     end:
-      certainty: between
-      not_before: '2006-06-25'
-      not_after: '2006-07-09'
+      certainty: approximate
+      date: '2006-03-22'
     notes:
     - 'Start: listed as chair in a proceedings charter snapshot (1995-12-04)'
-    - 'End: started a last call or adoption call on the group''s list (2006-06-25)'
-    - 'End: became an Area Director, first serving at IETF 66 (2006-07-09)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2006-03-22)'
   evidence:
   - kind: WG Action
     date: '2003-10-21'
@@ -119,8 +117,8 @@ chairs:
     url: https://mailarchive.ietf.org/arch/msg/ietf-announce/x-AtpEovmOnSEnFqlz9ueiUldhU/
   - kind: chair activity
     first: '2001-11-25'
-    last: '2006-06-25'
-    messages: 25
+    last: '2005-04-18'
+    messages: 23
     examples:
     - date: '2001-11-25'
       subject: '[Hubmib] Proposed Agenda for the Join Meeting of the Hub MIB and AToM MIB WGs'
@@ -167,10 +165,9 @@ chairs:
       subject: IETF 61 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/61/hubmib.html
   - kind: joined the IESG
-    after_meeting: '65'
-    after: '2006-03-19'
-    by_meeting: '66'
-    by: '2006-07-09'
+    source: secretariat
+    date: '2006-03-22'
+    meeting: '65'
 - person: 6842
   name: Bert Wijnen
   status: confirmed

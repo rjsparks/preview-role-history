@@ -89,13 +89,11 @@ chairs:
       certainty: evidence-only
       not_after: '2003-11-09'
     end:
-      certainty: between
-      not_before: '2005-11-06'
-      not_after: '2006-04-21'
+      certainty: approximate
+      date: '2006-03-22'
     notes:
     - 'Start: listed as chair in meeting minutes (2003-11-09)'
-    - 'End: listed as chair in meeting minutes (2005-11-06)'
-    - 'End: the group closed (2006-04-21)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2006-03-22)'
   evidence:
   - kind: WG Action
     date: '2004-02-12'
@@ -130,10 +128,9 @@ chairs:
       subject: IETF 65 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/65/mobike.html
   - kind: joined the IESG
-    after_meeting: '65'
-    after: '2006-03-19'
-    by_meeting: '66'
-    by: '2006-07-09'
+    source: secretariat
+    date: '2006-03-22'
+    meeting: '65'
 - person: 110121
   name: Tero Kivinen
   status: unconfirmed

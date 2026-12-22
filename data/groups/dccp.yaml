@@ -262,13 +262,11 @@ chairs:
       certainty: evidence-only
       not_after: '2005-06-27'
     end:
-      certainty: between
-      not_before: '2006-03-19'
-      not_after: '2006-07-09'
+      certainty: approximate
+      date: '2006-03-22'
     notes:
     - 'Start: listed as chair in a proceedings charter snapshot (2005-06-27)'
-    - 'End: requested the group''s session for IETF 65 (2006-03-19)'
-    - 'End: not listed among the chairs in meeting minutes (2006-07-09)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2006-03-22)'
   evidence:
   - kind: minutes
     listed_in: 2
@@ -292,15 +290,10 @@ chairs:
     - date: '2005-11-09'
       subject: IETF 64 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/64/dccp.html
-  - kind: minutes without them
-    date: '2006-07-09'
-    subject: IETF 66 minutes in the proceedings
-    url: https://www.ietf.org/proceedings/66/minutes/dccp.txt
   - kind: joined the IESG
-    after_meeting: '65'
-    after: '2006-03-19'
-    by_meeting: '66'
-    by: '2006-07-09'
+    source: secretariat
+    date: '2006-03-22'
+    meeting: '65'
   - kind: session requests
     meetings:
     - '65'

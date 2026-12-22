@@ -30,14 +30,14 @@ chairs:
   periods:
   - start:
       certainty: between
-      not_before: '2015-07-19'
+      not_before: '2015-03-25'
       not_after: '2015-11-01'
     end:
       certainty: between
       not_before: '2016-04-03'
       not_after: '2016-06-10'
     notes:
-    - 'Start: no longer an Area Director (2015-07-19)'
+    - 'Start: no longer an Area Director (2015-03-25)'
     - 'Start: the BOF met at IETF 94 (2015-11-01)'
     - 'End: the BOF met at IETF 95 (2016-04-03)'
     - 'End: the group closed (2016-06-10)'
@@ -62,24 +62,23 @@ chairs:
     date: '2016-04-03'
     url: https://www.ietf.org/proceedings/95/accord.html
   - kind: joined the IESG
-    after_meeting: '80'
-    after: '2011-03-27'
-    by_meeting: '81'
-    by: '2011-07-24'
+    source: secretariat
+    date: '2011-03-30'
+    meeting: '80'
 - person: 103539
   name: Gonzalo Camarillo
   status: confirmed
   periods:
   - start:
       certainty: between
-      not_before: '2014-07-20'
+      not_before: '2014-03-05'
       not_after: '2015-11-01'
     end:
       certainty: between
       not_before: '2016-04-03'
       not_after: '2016-06-10'
     notes:
-    - 'Start: no longer an Area Director (2014-07-20)'
+    - 'Start: no longer an Area Director (2014-03-05)'
     - 'Start: the BOF met at IETF 94 (2015-11-01)'
     - 'End: the BOF met at IETF 95 (2016-04-03)'
     - 'End: the group closed (2016-06-10)'
@@ -104,7 +103,6 @@ chairs:
     date: '2016-04-03'
     url: https://www.ietf.org/proceedings/95/accord.html
   - kind: joined the IESG
-    after_meeting: '77'
-    after: '2010-03-21'
-    by_meeting: '78'
-    by: '2010-07-25'
+    source: secretariat
+    date: '2010-03-24'
+    meeting: '77'

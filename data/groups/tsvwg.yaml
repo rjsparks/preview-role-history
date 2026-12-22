@@ -55,33 +55,25 @@ chairs:
   status: unconfirmed
   periods:
   - start:
-      certainty: between
-      not_before: '1997-04-07'
+      certainty: evidence-only
       not_after: '1999-10-22'
     end:
       certainty: between
       not_before: '1999-10-22'
-      not_after: '2001-08-05'
+      not_after: '2003-06-18'
     notes:
-    - 'Start: no longer an Area Director (1997-04-07)'
     - 'Start: named as chair in the WG Action announcement (1999-10-22)'
     - 'End: named as chair in the WG Action announcement (1999-10-22)'
-    - 'End: became an Area Director, first serving at IETF 51 (2001-08-05)'
+    - 'End: not listed among the chairs in a proceedings charter snapshot (2003-06-18)'
   evidence:
   - kind: WG Action
     date: '1999-10-22'
     subject: 'WG ACTION: Transport Area Working Group (tsvwg)'
     url: https://mailarchive.ietf.org/arch/msg/ietf-announce-old/WLfAChAQ8Pm3113E4E4r6ClJleM/
-  - kind: joined the IESG
-    after_meeting: '35'
-    after: '1996-03-04'
-    by_meeting: '36'
-    by: '1996-06-24'
-  - kind: joined the IESG
-    after_meeting: '50'
-    after: '2001-03-18'
-    by_meeting: '51'
-    by: '2001-08-05'
+  - kind: minutes without them
+    date: '2003-06-18'
+    subject: IETF 57 proceedings charter, as last modified
+    url: https://www.ietf.org/proceedings/57/249.htm
 - person: 17625
   name: Vern Paxson
   status: unconfirmed
@@ -302,12 +294,12 @@ chairs:
     end:
       certainty: between
       not_before: '2006-06-28'
-      not_after: '2006-07-09'
+      not_after: '2009-05-20'
     notes:
     - 'Start: not listed among the chairs in meeting minutes (2005-03-06)'
     - 'Start: named as chair in the WG Action announcement (2006-06-28)'
     - 'End: named as chair in the WG Action announcement (2006-06-28)'
-    - 'End: became an Area Director, first serving at IETF 66 (2006-07-09)'
+    - 'End: not listed among the chairs in a proceedings charter snapshot (2009-05-20)'
   evidence:
   - kind: WG Action
     date: '2006-06-28'
@@ -317,11 +309,10 @@ chairs:
     date: '2005-03-06'
     subject: IETF 62 minutes in the proceedings
     url: https://www.ietf.org/proceedings/62/minutes/tsvwg.html
-  - kind: joined the IESG
-    after_meeting: '65'
-    after: '2006-03-19'
-    by_meeting: '66'
-    by: '2006-07-09'
+  - kind: minutes without them
+    date: '2009-05-20'
+    subject: IETF 74 proceedings charter, as last modified
+    url: https://www.ietf.org/proceedings/74/tsvwg.html
 - person: 104331
   name: Gorry Fairhurst
   status: confirmed
@@ -409,10 +400,9 @@ chairs:
       subject: IETF 98 proceedings charter, as the datatracker generated it by 2017-04-12
       url: https://www.ietf.org/proceedings/98/tsvwg.html
   - kind: joined the IESG
-    after_meeting: '122'
-    after: '2025-03-15'
-    by_meeting: '123'
-    by: '2025-07-19'
+    source: secretariat
+    date: '2025-03-19'
+    meeting: '122'
   - kind: session requests
     meetings:
     - '77'
@@ -449,12 +439,12 @@ chairs:
     end:
       certainty: between
       not_before: '2004-02-25'
-      not_after: '2006-07-09'
+      not_after: '2006-08-02'
     notes:
     - 'Start: not listed among the chairs in meeting minutes (2002-11-17)'
     - 'Start: started a last call or adoption call on the group''s list (2003-05-20)'
     - 'End: named as chair in the WG Action announcement (2004-02-25)'
-    - 'End: became an Area Director, first serving at IETF 66 (2006-07-09)'
+    - 'End: not listed among the chairs in a proceedings charter snapshot (2006-08-02)'
   evidence:
   - kind: WG Action
     date: '2004-02-25'
@@ -483,11 +473,10 @@ chairs:
     date: '2002-11-17'
     subject: '[Tsvwg] IETF 55 TSVWG Minutes - draft'
     url: https://mailarchive.ietf.org/arch/msg/tsvwg/MVyHy9upTub-jMwRBmZl1yF83ng/
-  - kind: joined the IESG
-    after_meeting: '65'
-    after: '2006-03-19'
-    by_meeting: '66'
-    by: '2006-07-09'
+  - kind: minutes without them
+    date: '2006-08-02'
+    subject: IETF 66 proceedings charter, as last modified
+    url: https://www.ietf.org/proceedings/66/tsvwg.html
 - person: 106541
   name: Martin Duke
   status: confirmed
@@ -712,12 +701,12 @@ chairs:
     end:
       certainty: between
       not_before: '2006-06-28'
-      not_after: '2006-07-09'
+      not_after: '2009-05-20'
     notes:
     - 'Start: not listed among the chairs in meeting minutes (2005-03-06)'
     - 'Start: named as chair in the WG Action announcement (2006-06-28)'
     - 'End: named as chair in the WG Action announcement (2006-06-28)'
-    - 'End: became an Area Director, first serving at IETF 66 (2006-07-09)'
+    - 'End: not listed among the chairs in a proceedings charter snapshot (2009-05-20)'
   evidence:
   - kind: WG Action
     date: '2006-06-28'
@@ -727,11 +716,10 @@ chairs:
     date: '2005-03-06'
     subject: IETF 62 minutes in the proceedings
     url: https://www.ietf.org/proceedings/62/minutes/tsvwg.html
-  - kind: joined the IESG
-    after_meeting: '65'
-    after: '2006-03-19'
-    by_meeting: '66'
-    by: '2006-07-09'
+  - kind: minutes without them
+    date: '2009-05-20'
+    subject: IETF 74 proceedings charter, as last modified
+    url: https://www.ietf.org/proceedings/74/tsvwg.html
 - person: 114505
   name: Allison Mankin
   status: unconfirmed

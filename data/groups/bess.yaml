@@ -235,10 +235,9 @@ chairs:
       subject: IETF 98 proceedings charter, as the datatracker generated it by 2017-04-12
       url: https://www.ietf.org/proceedings/98/bess.html
   - kind: joined the IESG
-    after_meeting: '101'
-    after: '2018-03-17'
-    by_meeting: '102'
-    by: '2018-07-14'
+    source: secretariat
+    date: '2018-03-21'
+    meeting: '101'
   - kind: shepherded
     documents:
     - draft-fm-bess-service-chaining

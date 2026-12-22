@@ -82,14 +82,14 @@ chairs:
   periods:
   - start:
       certainty: between
-      not_before: '2011-07-24'
+      not_before: '2011-03-30'
       not_after: '2011-10-21'
     end:
       certainty: between
       not_before: '2011-12-09'
       not_after: '2013-01-31'
     notes:
-    - 'Start: no longer an Area Director (2011-07-24)'
+    - 'Start: no longer an Area Director (2011-03-30)'
     - 'Start: listed as chair in a proceedings charter snapshot (2011-10-21)'
   evidence:
   - kind: proceedings
@@ -104,10 +104,9 @@ chairs:
       subject: IETF 83 proceedings charter, as the datatracker generated it by 2012-05-15
       url: https://www.ietf.org/proceedings/83/httpauth.html
   - kind: joined the IESG
-    after_meeting: '74'
-    after: '2009-03-22'
-    by_meeting: '75'
-    by: '2009-07-26'
+    source: secretariat
+    date: '2009-03-25'
+    meeting: '74'
 - person: 103881
   name: Mark Nottingham
   status: confirmed

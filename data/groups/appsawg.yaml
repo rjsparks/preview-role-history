@@ -40,11 +40,11 @@ chairs:
       not_before: '2010-09-17'
       not_after: '2010-10-26'
     end:
-      certainty: between
-      not_before: '2011-12-09'
-      not_after: '2012-06-22'
+      certainty: approximate
+      date: '2012-03-28'
     notes:
     - 'Start: named as chair in the WG Action announcement (2010-10-26)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2012-03-28)'
   evidence:
   - kind: WG Action
     date: '2010-10-26'
@@ -65,10 +65,9 @@ chairs:
       subject: IETF 82 proceedings charter, as the datatracker generated it by 2012-02-01
       url: https://www.ietf.org/proceedings/82/appsawg.html
   - kind: joined the IESG
-    after_meeting: '83'
-    after: '2012-03-25'
-    by_meeting: '84'
-    by: '2012-07-29'
+    source: secretariat
+    date: '2012-03-28'
+    meeting: '83'
   - kind: session requests
     meetings:
     - '81'
@@ -84,14 +83,14 @@ chairs:
   periods:
   - start:
       certainty: between
-      not_before: '2011-07-24'
-      not_after: '2011-10-21'
+      not_before: '2011-03-30'
+      not_after: '2011-05-03'
     end:
       certainty: exact
       date: '2012-07-03'
     notes:
-    - 'Start: no longer an Area Director (2011-07-24)'
-    - 'Start: listed as chair in a proceedings charter snapshot (2011-10-21)'
+    - 'Start: no longer an Area Director (2011-03-30)'
+    - 'Start: listed as chair in a proceedings charter snapshot (2011-05-03)'
   - start:
       certainty: exact
       date: '2014-07-16'
@@ -117,29 +116,27 @@ chairs:
     text: Chairs changed to Murray Kucherawy from Murray Kucherawy, Alexey Melnikov
     url: https://datatracker.ietf.org/group/appsawg/history/
   - kind: proceedings
-    listed_in: 7
-    first: '2011-10-21'
+    listed_in: 9
+    first: '2011-05-03'
     last: '2015-10-06'
     examples:
-    - date: '2011-10-21'
-      subject: IETF 81 proceedings charter, as the datatracker generated it by 2011-10-21
-      url: https://www.ietf.org/proceedings/81/appsawg.html
-    - date: '2012-02-01'
-      subject: IETF 82 proceedings charter, as the datatracker generated it by 2012-02-01
-      url: https://www.ietf.org/proceedings/82/appsawg.html
+    - date: '2011-05-03'
+      subject: IETF 79 proceedings charter, as the datatracker generated it by 2011-05-03
+      url: https://www.ietf.org/proceedings/79/appsawg.html
+    - date: '2011-05-05'
+      subject: IETF 80 proceedings charter, as the datatracker generated it by 2011-05-05
+      url: https://www.ietf.org/proceedings/80/appsawg.html
     - date: '2015-10-06'
       subject: IETF 93 proceedings charter, as the datatracker generated it by 2015-10-06
       url: https://www.ietf.org/proceedings/93/appsawg.html
   - kind: joined the IESG
-    after_meeting: '74'
-    after: '2009-03-22'
-    by_meeting: '75'
-    by: '2009-07-26'
+    source: secretariat
+    date: '2009-03-25'
+    meeting: '74'
   - kind: joined the IESG
-    after_meeting: '95'
-    after: '2016-04-03'
-    by_meeting: '96'
-    by: '2016-07-17'
+    source: secretariat
+    date: '2016-04-06'
+    meeting: '95'
   - kind: session requests
     meetings:
     - '83'

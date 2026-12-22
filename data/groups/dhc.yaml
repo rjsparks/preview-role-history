@@ -67,13 +67,11 @@ chairs:
       certainty: evidence-only
       not_after: '1994-03-28'
     end:
-      certainty: between
-      not_before: '2009-03-15'
-      not_after: '2009-04-16'
+      certainty: approximate
+      date: '2009-03-25'
     notes:
     - 'Start: listed as chair in a proceedings charter snapshot (1994-03-28)'
-    - 'End: posted an agenda, minutes or interim notice to the group''s list (2009-03-15)'
-    - 'End: not listed among the chairs in a proceedings charter snapshot (2009-04-16)'
+    - 'End: became an Area Director, per the IETF Secretariat''s records (2009-03-25)'
   evidence:
   - kind: WG Action
     date: '2003-02-26'
@@ -139,15 +137,10 @@ chairs:
     - date: '2008-01-21'
       subject: IETF 71 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/71/dhc.html
-  - kind: minutes without them
-    date: '2009-04-16'
-    subject: IETF 74 proceedings charter, as last modified
-    url: https://www.ietf.org/proceedings/74/dhc.html
   - kind: joined the IESG
-    after_meeting: '74'
-    after: '2009-03-22'
-    by_meeting: '75'
-    by: '2009-07-26'
+    source: secretariat
+    date: '2009-03-25'
+    meeting: '74'
   - kind: session requests
     meetings:
     - '71'
@@ -229,10 +222,9 @@ chairs:
       subject: IETF 85 proceedings charter, as the datatracker generated it by 2013-02-13
       url: https://www.ietf.org/proceedings/85/dhc.html
   - kind: joined the IESG
-    after_meeting: '86'
-    after: '2013-03-10'
-    by_meeting: '87'
-    by: '2013-07-28'
+    source: secretariat
+    date: '2013-03-13'
+    meeting: '86'
 - person: 106173
   name: Stig Venaas
   status: unconfirmed
