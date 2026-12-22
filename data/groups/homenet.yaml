@@ -44,13 +44,6 @@ chairs:
     says: start
     text: Chairs changed to Barbara Stark, Ray Bellis, Stephen Farrell from Ray Bellis, Barbara Stark
     url: https://datatracker.ietf.org/group/homenet/history/
-  - kind: list message
-    date: '2021-08-24'
-    says: start
-    subject: '[homenet] Looking for a Homenet co-chair'
-    url: https://mailarchive.ietf.org/arch/msg/homenet/Xtw-rK_Txa8WkBmdprD4uZK-ooE/
-    excerpt: As you are probably aware, Barbara Stark is retiring from her WG chair position after IETF-112
-      and I now have ‘mission impossible n++’ to find a new WG chair to assist Stephen Farrel.
   - kind: chair activity
     first: '2018-08-21'
     last: '2018-08-21'
@@ -59,6 +52,20 @@ chairs:
     - date: '2018-08-21'
       subject: '[homenet] Minutes of today''s interim'
       url: https://mailarchive.ietf.org/arch/msg/homenet/RdoEVN4GemERTIUtaJGnacu0iIw/
+  - kind: minutes
+    listed_in: 4
+    first: '2018-03-17'
+    last: '2019-11-16'
+    examples:
+    - date: '2018-03-17'
+      subject: IETF 101 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/101/minutes/minutes-101-homenet-00.txt
+    - date: '2018-11-03'
+      subject: IETF 103 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/103/minutes/minutes-103-homenet-00.txt
+    - date: '2019-11-16'
+      subject: IETF 106 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/106/minutes/minutes-106-homenet-00.txt
   - kind: shepherded
     documents:
     - draft-ietf-homenet-front-end-naming-delegation
@@ -266,6 +273,20 @@ chairs:
     - date: '2021-05-04'
       subject: '[homenet] WGLC started'
       url: https://mailarchive.ietf.org/arch/msg/homenet/2yussyqUPAFf9gKNFNGw43ywA_Y/
+  - kind: minutes
+    listed_in: 4
+    first: '2018-03-17'
+    last: '2019-11-16'
+    examples:
+    - date: '2018-03-17'
+      subject: IETF 101 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/101/minutes/minutes-101-homenet-00.txt
+    - date: '2018-11-03'
+      subject: IETF 103 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/103/minutes/minutes-103-homenet-00.txt
+    - date: '2019-11-16'
+      subject: IETF 106 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/106/minutes/minutes-106-homenet-00.txt
   - kind: shepherded
     documents:
     - draft-ietf-homenet-babel-profile

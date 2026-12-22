@@ -84,19 +84,19 @@ chairs:
       subject: '[ntpwg] WGLC on draft-mizrahi-ntp-checksum-trailer-02.txt'
       url: https://mailarchive.ietf.org/arch/msg/ntp/plLkE82fboNXPASB-eH779LU8d8/
   - kind: minutes
-    listed_in: 10
-    first: '2004-11-07'
-    last: '2020-11-16'
+    listed_in: 18
+    first: '2005-03-06'
+    last: '2021-07-26'
     examples:
-    - date: '2004-11-07'
-      subject: IETF 61 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/61/minutes/ntp.html
     - date: '2005-03-06'
       subject: IETF 62 minutes in the proceedings
       url: https://www.ietf.org/proceedings/62/minutes/ntp.html
-    - date: '2020-11-16'
-      subject: '[Ntp] Minutes from NTP WG session of IETF 109'
-      url: https://mailarchive.ietf.org/arch/msg/ntp/TGOqwGdNNFtUPFZb6nHxgrNLKhw/
+    - date: '2005-07-31'
+      subject: IETF 63 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/63/minutes/ntp.txt
+    - date: '2021-07-26'
+      subject: IETF 111 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/111/minutes/minutes-111-ntp-00.md
   - kind: proceedings
     listed_in: 29
     first: '2004-10-28'
@@ -197,43 +197,6 @@ chairs:
     - '72'
     - '73'
     url_template: https://datatracker.ietf.org/meeting/{meeting}/requests
-- person: 106414
-  name: Yaakov Stein
-  status: unconfirmed
-  periods:
-  - start:
-      certainty: between
-      not_before: '2005-07-31'
-      not_after: '2014-03-02'
-    end:
-      certainty: between
-      not_before: '2014-07-20'
-      not_after: '2018-11-03'
-    notes:
-    - 'Start: not listed among the chairs in meeting minutes (2005-07-31)'
-    - 'Start: listed as chair in meeting minutes (2014-03-02)'
-    - 'End: listed as chair in meeting minutes (2014-07-20)'
-    - 'End: not listed among the chairs in meeting minutes (2018-11-03)'
-  evidence:
-  - kind: minutes
-    listed_in: 2
-    first: '2014-03-02'
-    last: '2014-07-20'
-    examples:
-    - date: '2014-03-02'
-      subject: IETF 89 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/89/minutes/minutes-89-ntp.txt
-    - date: '2014-07-20'
-      subject: IETF 90 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/90/minutes/minutes-90-ntp.txt
-  - kind: minutes without them
-    date: '2005-07-31'
-    subject: IETF 63 minutes in the proceedings
-    url: https://www.ietf.org/proceedings/63/minutes/ntp.txt
-  - kind: minutes without them
-    date: '2018-11-03'
-    subject: '[Ntp] Minutes from NTP session at IETF 103'
-    url: https://mailarchive.ietf.org/arch/msg/ntp/ysJ368E4pcUKuEs07R_G0nvvRnE/
 - person: 113902
   name: Dieter Sibold
   status: confirmed
@@ -272,19 +235,19 @@ chairs:
       subject: '[Ntp] WGLC: draft-ietf-ntp-update-registries'
       url: https://mailarchive.ietf.org/arch/msg/ntp/DtFV_XDRDUC0xm9Bq7KVvo1q9W8/
   - kind: minutes
-    listed_in: 7
+    listed_in: 15
     first: '2016-11-08'
-    last: '2020-11-16'
+    last: '2021-07-26'
     examples:
     - date: '2016-11-08'
       subject: '[ntpwg] WG: Minutes from NTP WG Interim meeting Fri Oct 14, 2016'
       url: https://mailarchive.ietf.org/arch/msg/ntp/gDnm2hpuieQGc23OTaxp3BzEDMM/
-    - date: '2018-11-03'
-      subject: '[Ntp] Minutes from NTP session at IETF 103'
-      url: https://mailarchive.ietf.org/arch/msg/ntp/ysJ368E4pcUKuEs07R_G0nvvRnE/
-    - date: '2020-11-16'
-      subject: '[Ntp] Minutes from NTP WG session of IETF 109'
-      url: https://mailarchive.ietf.org/arch/msg/ntp/TGOqwGdNNFtUPFZb6nHxgrNLKhw/
+    - date: '2016-11-13'
+      subject: IETF 97 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/97/minutes/minutes-97-ntp-00.txt
+    - date: '2021-07-26'
+      subject: IETF 111 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/111/minutes/minutes-111-ntp-00.md
   - kind: proceedings
     listed_in: 2
     first: '2016-12-02'

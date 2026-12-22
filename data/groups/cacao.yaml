@@ -57,7 +57,7 @@ chairs:
       not_before: '2019-03-23'
       not_after: '2019-10-09'
     notes:
-    - 'End: the BOF met at IETF 104 (2019-03-23)'
+    - 'End: listed as chair in meeting minutes (2019-03-23)'
     - 'End: the group closed (2019-10-09)'
   evidence:
   - kind: datatracker record
@@ -65,6 +65,14 @@ chairs:
     says: start
     text: Chairs changed to Christopher Inacio, Joseph Salowey
     url: https://datatracker.ietf.org/group/cacao/history/
+  - kind: minutes
+    listed_in: 1
+    first: '2019-03-23'
+    last: '2019-03-23'
+    examples:
+    - date: '2019-03-23'
+      subject: IETF 104 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/104/minutes/minutes-104-cacao-00.txt
   - kind: BOF session
     meeting: '104'
     date: '2019-03-23'

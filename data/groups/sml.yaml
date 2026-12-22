@@ -56,6 +56,14 @@ chairs:
     date: '2023-09-22'
     subject: 'WG Review: Structured Email (sml)'
     url: https://mailarchive.ietf.org/arch/msg/ietf-announce/x6XYM4XIH_JoHQ1sCE7uGzjTj4Y/
+  - kind: minutes
+    listed_in: 1
+    first: '2023-03-25'
+    last: '2023-03-25'
+    examples:
+    - date: '2023-03-25'
+      subject: IETF 116 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/116/minutes/minutes-116-sml-202303280730-00.md
 - person: 102154
   name: Alexey Melnikov
   status: confirmed
@@ -101,6 +109,20 @@ chairs:
     - date: '2025-02-18'
       subject: '[Sml] SML Interim meeting is starting now'
       url: https://mailarchive.ietf.org/arch/msg/sml/BlPbgouE0YfBo-7WELKk8JmWMpU/
+  - kind: minutes
+    listed_in: 9
+    first: '2023-03-25'
+    last: '2026-07-18'
+    examples:
+    - date: '2023-03-25'
+      subject: IETF 116 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/116/minutes/minutes-116-sml-202303280730-00.md
+    - date: '2023-11-04'
+      subject: IETF 118 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/118/minutes/minutes-118-sml-202311061430-00.md
+    - date: '2026-07-18'
+      subject: IETF 126 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/126/minutes/minutes-126-sml-202607200930-00.md
 - person: 133904
   name: Arnt Gulbrandsen
   status: confirmed
@@ -124,6 +146,20 @@ chairs:
     - date: '2025-07-08'
       subject: '[Sml] Agenda for the Madrid meeting'
       url: https://mailarchive.ietf.org/arch/msg/sml/8g-2f4mCmjUzXatYt7luL9SIfGs/
+  - kind: minutes
+    listed_in: 6
+    first: '2024-07-20'
+    last: '2026-07-18'
+    examples:
+    - date: '2024-07-20'
+      subject: IETF 120 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/120/minutes/minutes-120-sml-202407232230-00.md
+    - date: '2024-11-02'
+      subject: IETF 121 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/121/minutes/minutes-121-sml-202411061500-00.md
+    - date: '2026-07-18'
+      subject: IETF 126 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/126/minutes/minutes-126-sml-202607200930-00.md
   - kind: shepherded
     documents:
     - draft-ietf-sml-structured-email

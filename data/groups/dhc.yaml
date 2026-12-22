@@ -368,9 +368,9 @@ chairs:
       subject: '[dhcwg] WG Adoption Call - draft-jiang-dhc-sedhcpv6-02 - Ends November 11, 2013'
       url: https://mailarchive.ietf.org/arch/msg/dhcwg/PTQJ_u_Ew4np3YOCOWmtvlRs5TQ/
   - kind: minutes
-    listed_in: 2
+    listed_in: 10
     first: '2015-03-22'
-    last: '2016-07-17'
+    last: '2025-03-15'
     examples:
     - date: '2015-03-22'
       subject: IETF 92 minutes in the proceedings
@@ -378,6 +378,9 @@ chairs:
     - date: '2016-07-17'
       subject: IETF 96 minutes in the proceedings
       url: https://www.ietf.org/proceedings/96/minutes/minutes-96-dhc.txt
+    - date: '2025-03-15'
+      subject: IETF 122 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/122/minutes/minutes-122-dhc-202503201000-00.md
   - kind: proceedings
     listed_in: 8
     first: '2013-02-13'
@@ -562,9 +565,9 @@ chairs:
       subject: '[dhcwg] Call for adoption for draft-cui-dhc-dhcpv6-yang-04'
       url: https://mailarchive.ietf.org/arch/msg/dhcwg/J3qxrL47ZHcSd7uUywuWnahMecI/
   - kind: minutes
-    listed_in: 2
+    listed_in: 8
     first: '2015-03-22'
-    last: '2016-07-17'
+    last: '2019-11-16'
     examples:
     - date: '2015-03-22'
       subject: IETF 92 minutes in the proceedings
@@ -572,6 +575,9 @@ chairs:
     - date: '2016-07-17'
       subject: IETF 96 minutes in the proceedings
       url: https://www.ietf.org/proceedings/96/minutes/minutes-96-dhc.txt
+    - date: '2019-11-16'
+      subject: IETF 106 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/106/minutes/minutes-106-dhc-00.txt
   - kind: proceedings
     listed_in: 7
     first: '2013-04-12'
@@ -611,12 +617,6 @@ chairs:
     says: start
     text: Chairs changed to Bernie Volz, Timothy Winters from Bernie Volz, Tomek Mrugalski
     url: https://datatracker.ietf.org/group/dhc/history/
-  - kind: IESG minutes
-    date: '2020-06-11'
-    says: end
-    subject: IESG narrative minutes, 2020-06-11
-    url: https://datatracker.ietf.org/doc/narrative-minutes-interim-2020-iesg-13-202006111400/
-    excerpt: Tomek needs to leave because he's overloaded and Tim Winters is replacing him.
   - kind: chair activity
     first: '2022-11-14'
     last: '2025-03-06'
@@ -628,6 +628,20 @@ chairs:
     - date: '2023-04-10'
       subject: '[dhcwg] Meeting minutes - IETF - 116 DHC'
       url: https://mailarchive.ietf.org/arch/msg/dhcwg/XBZ8AgiEBHSUzR4QnRPCyFb9EqI/
+  - kind: minutes
+    listed_in: 5
+    first: '2022-11-05'
+    last: '2025-03-15'
+    examples:
+    - date: '2022-11-05'
+      subject: IETF 115 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/115/minutes/minutes-115-dhc-202211081630-00.md
+    - date: '2023-03-25'
+      subject: IETF 116 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/116/minutes/minutes-116-dhc-202303300600-00.md
+    - date: '2025-03-15'
+      subject: IETF 122 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/122/minutes/minutes-122-dhc-202503201000-00.md
   - kind: shepherded
     documents:
     - draft-ietf-dhc-addr-notification

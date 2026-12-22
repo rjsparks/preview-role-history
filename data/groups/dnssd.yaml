@@ -165,13 +165,19 @@ chairs:
       subject: '[dnssd] Seeking minutes taker and Jabber relay volunteers...'
       url: https://mailarchive.ietf.org/arch/msg/dnssd/fuGOL-UvWHHj29mi8S_Yk-4O4iY/
   - kind: minutes
-    listed_in: 1
+    listed_in: 3
     first: '2018-03-17'
-    last: '2018-03-17'
+    last: '2018-07-14'
     examples:
     - date: '2018-03-17'
       subject: '[dnssd] Draft minutes of IETF 101 WG meeting'
       url: https://mailarchive.ietf.org/arch/msg/dnssd/tTUx7x2gtdLcHk81hPrTg8G7-lU/
+    - date: '2018-03-17'
+      subject: IETF 101 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/101/minutes/minutes-101-dnssd-00.html
+    - date: '2018-07-14'
+      subject: IETF 102 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/102/minutes/minutes-102-dnssd-00.txt
   - kind: proceedings
     listed_in: 11
     first: '2013-12-20'
@@ -222,6 +228,20 @@ chairs:
     - date: '2021-03-12'
       subject: '[dnssd] minutes posted'
       url: https://mailarchive.ietf.org/arch/msg/dnssd/FAXxlkwJSW2a6f4lF-pqmvLvvks/
+  - kind: minutes
+    listed_in: 5
+    first: '2019-03-23'
+    last: '2021-11-08'
+    examples:
+    - date: '2019-03-23'
+      subject: IETF 104 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/104/minutes/minutes-104-dnssd-00.txt
+    - date: '2019-07-20'
+      subject: IETF 105 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/105/minutes/minutes-105-dnssd-00.txt
+    - date: '2021-11-08'
+      subject: IETF 112 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/112/minutes/minutes-112-dnssd-00.html
 - person: 119562
   name: David Schinazi
   status: confirmed
@@ -264,13 +284,19 @@ chairs:
       subject: '[dnssd] Working group last call for draft-ietf-dnssd-push'
       url: https://mailarchive.ietf.org/arch/msg/dnssd/qUZJFzXv_EtQSwpUsphVBBfn04o/
   - kind: minutes
-    listed_in: 1
-    first: '2018-03-17'
-    last: '2018-03-17'
+    listed_in: 13
+    first: '2017-11-11'
+    last: '2024-11-02'
     examples:
+    - date: '2017-11-11'
+      subject: IETF 100 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/100/minutes/minutes-100-dnssd-00.txt
     - date: '2018-03-17'
       subject: '[dnssd] Draft minutes of IETF 101 WG meeting'
       url: https://mailarchive.ietf.org/arch/msg/dnssd/tTUx7x2gtdLcHk81hPrTg8G7-lU/
+    - date: '2024-11-02'
+      subject: IETF 121 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/121/minutes/minutes-121-dnssd-202411071530-00.md
   - kind: shepherded
     documents:
     - draft-ietf-dnssd-prireq
@@ -315,6 +341,20 @@ chairs:
     - date: '2025-11-10'
       subject: '[dnssd] IETF 124 meeting minutes published'
       url: https://mailarchive.ietf.org/arch/msg/dnssd/Vm6nllBn9PPPvYaxmbMZzkbDhmg/
+  - kind: minutes
+    listed_in: 5
+    first: '2024-11-02'
+    last: '2026-07-18'
+    examples:
+    - date: '2024-11-02'
+      subject: IETF 121 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/121/minutes/minutes-121-dnssd-202411071530-00.md
+    - date: '2025-03-15'
+      subject: IETF 122 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/122/minutes/minutes-122-dnssd-202503210800-00.md
+    - date: '2026-07-18'
+      subject: IETF 126 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/126/minutes/minutes-126-dnssd-202607200700-00.md
 - person: 126104
   name: Chris Box
   status: confirmed
@@ -364,6 +404,20 @@ chairs:
     - date: '2023-11-16'
       subject: '[dnssd] Call for adoption of draft-bellis-dnsext-multi-qtypes into DNSSD'
       url: https://mailarchive.ietf.org/arch/msg/dnssd/fGlrzRVpJbr_1mdSyca2mE-DLRY/
+  - kind: minutes
+    listed_in: 9
+    first: '2021-11-08'
+    last: '2026-07-18'
+    examples:
+    - date: '2021-11-08'
+      subject: IETF 112 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/112/minutes/minutes-112-dnssd-00.html
+    - date: '2022-07-23'
+      subject: IETF 114 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/114/minutes/minutes-114-dnssd-202207281730-00.md
+    - date: '2026-07-18'
+      subject: IETF 126 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/126/minutes/minutes-126-dnssd-202607200700-00.md
   - kind: shepherded
     documents:
     - draft-ietf-dnssd-update-lease

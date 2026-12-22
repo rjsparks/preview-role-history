@@ -79,7 +79,7 @@ chairs:
       subject: '[Acme] Call for adoption STAR (short-term automatically-renewed) certificates'
       url: https://mailarchive.ietf.org/arch/msg/acme/V2zdP7KslqGEmI5wgwQPPdEfwLg/
   - kind: minutes
-    listed_in: 5
+    listed_in: 6
     first: '2015-03-22'
     last: '2016-11-13'
     examples:
@@ -90,8 +90,8 @@ chairs:
       subject: IETF 93 minutes in the proceedings
       url: https://www.ietf.org/proceedings/93/minutes/minutes-93-acme.txt
     - date: '2016-11-13'
-      subject: '[Acme] Draft Minutes (and Memes)'
-      url: https://mailarchive.ietf.org/arch/msg/acme/jnvG-_jv7qII47D3X6aomUPWqgE/
+      subject: IETF 97 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/97/minutes/minutes-97-acme-00.html
   - kind: proceedings
     listed_in: 8
     first: '2015-05-07'
@@ -154,6 +154,14 @@ chairs:
     - date: '2021-03-31'
       subject: '[Acme] WGLC for ACME DTN Node ID'
       url: https://mailarchive.ietf.org/arch/msg/acme/ncn3LR_i8mPcAKx3qt33FgYuoK4/
+  - kind: minutes
+    listed_in: 1
+    first: '2024-11-02'
+    last: '2024-11-02'
+    examples:
+    - date: '2024-11-02'
+      subject: IETF 121 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/121/minutes/minutes-121-acme-202411061300-00.md
   - kind: shepherded
     documents:
     - draft-ietf-acme-acme
@@ -204,7 +212,7 @@ chairs:
       subject: '[Acme] Draft Minutes'
       url: https://mailarchive.ietf.org/arch/msg/acme/Jzs0sdnYROYfJnKD0n3QyfGPIhs/
   - kind: minutes
-    listed_in: 5
+    listed_in: 6
     first: '2015-03-22'
     last: '2016-11-13'
     examples:
@@ -215,8 +223,8 @@ chairs:
       subject: IETF 93 minutes in the proceedings
       url: https://www.ietf.org/proceedings/93/minutes/minutes-93-acme.txt
     - date: '2016-11-13'
-      subject: '[Acme] Draft Minutes (and Memes)'
-      url: https://mailarchive.ietf.org/arch/msg/acme/jnvG-_jv7qII47D3X6aomUPWqgE/
+      subject: IETF 97 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/97/minutes/minutes-97-acme-00.html
   - kind: proceedings
     listed_in: 8
     first: '2015-05-07'
@@ -366,3 +374,11 @@ chairs:
     - date: '2024-08-16'
       subject: '[Acme] WG Last Call for draft-ietf-acme-onion-02'
       url: https://mailarchive.ietf.org/arch/msg/acme/0DGvqwUvV5f5axYbKcrHBbPiWwM/
+  - kind: minutes
+    listed_in: 1
+    first: '2024-11-02'
+    last: '2024-11-02'
+    examples:
+    - date: '2024-11-02'
+      subject: IETF 121 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/121/minutes/minutes-121-acme-202411061300-00.md

@@ -235,9 +235,9 @@ chairs:
       subject: '[TLS] WGLC: draft-ietf-tls-prohibiting-rc4-00'
       url: https://mailarchive.ietf.org/arch/msg/tls/mwfHqxxL-XiT4ZBYzGuLK5GXbnw/
   - kind: minutes
-    listed_in: 5
+    listed_in: 10
     first: '2014-11-09'
-    last: '2017-11-11'
+    last: '2026-03-14'
     examples:
     - date: '2014-11-09'
       subject: IETF 91 minutes in the proceedings
@@ -245,9 +245,9 @@ chairs:
     - date: '2015-03-22'
       subject: IETF 92 minutes in the proceedings
       url: https://www.ietf.org/proceedings/92/minutes/minutes-92-tls.txt
-    - date: '2017-11-11'
-      subject: '[TLS] Drafts minutes for TLS at IETF-100'
-      url: https://mailarchive.ietf.org/arch/msg/tls/vjfcOEA-TR0cxXiKOTth7IjSryE/
+    - date: '2026-03-14'
+      subject: IETF 125 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/125/minutes/minutes-125-tls-00.md
   - kind: proceedings
     listed_in: 10
     first: '2014-04-25'
@@ -353,19 +353,19 @@ chairs:
       subject: '[TLS] Working Group Last Call on draft-ietf-tls-extractor-04.txt'
       url: https://mailarchive.ietf.org/arch/msg/tls/FJCeSkfayTMoIM478JLv8qu66Ww/
   - kind: minutes
-    listed_in: 9
-    first: '2009-07-26'
-    last: '2016-04-03'
+    listed_in: 23
+    first: '2008-07-27'
+    last: '2026-03-14'
     examples:
-    - date: '2009-07-26'
-      subject: IETF 75 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/75/minutes/tls.txt
-    - date: '2009-11-08'
-      subject: IETF 76 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/76/minutes/tls.txt
-    - date: '2016-04-03'
-      subject: IETF 95 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/95/minutes/minutes-95-tls.txt
+    - date: '2008-07-27'
+      subject: '[TLS] IETF 72 - TLS Working Group Draft Minutes'
+      url: https://mailarchive.ietf.org/arch/msg/tls/_n0YActyK9tW6ESUewjXn4r3bno/
+    - date: '2009-03-22'
+      subject: IETF 74 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/74/minutes/tls.txt
+    - date: '2026-03-14'
+      subject: IETF 125 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/125/minutes/minutes-125-tls-00.md
   - kind: proceedings
     listed_in: 21
     first: '2009-02-04'
@@ -570,6 +570,14 @@ chairs:
       subject: '[TLS] Call for Adoption: TLS 1.3 Extension for Certificate-based Authentication with an
         External Pre-Shared Key'
       url: https://mailarchive.ietf.org/arch/msg/tls/6CLZyAPh0hF9PEog2aAIB82wrgs/
+  - kind: minutes
+    listed_in: 1
+    first: '2023-07-22'
+    last: '2023-07-22'
+    examples:
+    - date: '2023-07-22'
+      subject: IETF 117 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/117/minutes/minutes-117-tls-202307262000-00.md
   - kind: shepherded
     documents:
     - draft-ietf-tls-cross-sni-resumption
@@ -604,40 +612,17 @@ chairs:
     - date: '2024-10-16'
       subject: '[TLS] WG Last Call for draft-ietf-tls-rfc8447bis, "IANA Registry Updates for TLS and DTLS”'
       url: https://mailarchive.ietf.org/arch/msg/tls/nVNTg1hQhQ-gGRUcxXXNDPP5U08/
+  - kind: minutes
+    listed_in: 2
+    first: '2024-03-16'
+    last: '2026-03-14'
+    examples:
+    - date: '2024-03-16'
+      subject: IETF 119 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/119/minutes/minutes-119-tls-202403182330-00.md
+    - date: '2026-03-14'
+      subject: IETF 125 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/125/minutes/minutes-125-tls-00.md
   - kind: shepherded
     documents:
     - draft-ietf-tls-rfc8447bis
-- person: 146042
-  name: Joe Salowey
-  status: unconfirmed
-  periods:
-  - start:
-      certainty: between
-      not_before: '2010-07-25'
-      not_after: '2012-03-25'
-    end:
-      certainty: evidence-only
-      not_before: '2017-11-11'
-    notes:
-    - 'Start: not listed among the chairs in meeting minutes (2010-07-25)'
-    - 'Start: listed as chair in meeting minutes (2012-03-25)'
-    - 'End: listed as chair in meeting minutes (2017-11-11)'
-  evidence:
-  - kind: minutes
-    listed_in: 9
-    first: '2012-03-25'
-    last: '2017-11-11'
-    examples:
-    - date: '2012-03-25'
-      subject: IETF 83 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/83/minutes/minutes-83-tls.txt
-    - date: '2012-11-04'
-      subject: IETF 85 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/85/minutes/minutes-85-tls.txt
-    - date: '2017-11-11'
-      subject: '[TLS] Drafts minutes for TLS at IETF-100'
-      url: https://mailarchive.ietf.org/arch/msg/tls/vjfcOEA-TR0cxXiKOTth7IjSryE/
-  - kind: minutes without them
-    date: '2010-07-25'
-    subject: IETF 78 minutes in the proceedings
-    url: https://www.ietf.org/proceedings/78/minutes/tls.txt

@@ -41,7 +41,7 @@ chairs:
       not_before: '2019-11-16'
       not_after: '2020-02-13'
     notes:
-    - 'End: the BOF met at IETF 106 (2019-11-16)'
+    - 'End: listed as chair in meeting minutes (2019-11-16)'
     - 'End: the group closed (2020-02-13)'
   evidence:
   - kind: datatracker record
@@ -49,6 +49,14 @@ chairs:
     says: start
     text: Chairs changed to Benjamin Schwartz, David Lawrence
     url: https://datatracker.ietf.org/group/abcd/history/
+  - kind: minutes
+    listed_in: 1
+    first: '2019-11-16'
+    last: '2019-11-16'
+    examples:
+    - date: '2019-11-16'
+      subject: IETF 106 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/106/minutes/minutes-106-abcd-00.html
   - kind: BOF session
     meeting: '106'
     date: '2019-11-16'
@@ -65,7 +73,7 @@ chairs:
       not_before: '2019-11-16'
       not_after: '2020-02-13'
     notes:
-    - 'End: the BOF met at IETF 106 (2019-11-16)'
+    - 'End: listed as chair in meeting minutes (2019-11-16)'
     - 'End: the group closed (2020-02-13)'
   evidence:
   - kind: datatracker record
@@ -73,6 +81,14 @@ chairs:
     says: start
     text: Chairs changed to Benjamin Schwartz, David Lawrence
     url: https://datatracker.ietf.org/group/abcd/history/
+  - kind: minutes
+    listed_in: 1
+    first: '2019-11-16'
+    last: '2019-11-16'
+    examples:
+    - date: '2019-11-16'
+      subject: IETF 106 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/106/minutes/minutes-106-abcd-00.html
   - kind: BOF session
     meeting: '106'
     date: '2019-11-16'

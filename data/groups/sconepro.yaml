@@ -36,7 +36,7 @@ chairs:
       not_before: '2024-07-20'
       not_after: '2024-09-27'
     notes:
-    - 'End: the BOF met at IETF 120 (2024-07-20)'
+    - 'End: listed as chair in meeting minutes (2024-07-20)'
     - 'End: the group closed (2024-09-27)'
   evidence:
   - kind: datatracker record
@@ -44,6 +44,17 @@ chairs:
     says: start
     text: Chair changed to Cullen Jennings, Martin Thomson
     url: https://datatracker.ietf.org/group/sconepro/history/
+  - kind: minutes
+    listed_in: 2
+    first: '2024-03-16'
+    last: '2024-07-20'
+    examples:
+    - date: '2024-03-16'
+      subject: IETF 119 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/119/minutes/minutes-119-sconepro-202403202330-00.md
+    - date: '2024-07-20'
+      subject: IETF 120 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/120/minutes/minutes-120-sconepro-202407231630-00.md
   - kind: BOF session
     meeting: '119'
     date: '2024-03-16'
@@ -64,7 +75,7 @@ chairs:
       not_before: '2024-07-20'
       not_after: '2024-09-27'
     notes:
-    - 'End: the BOF met at IETF 120 (2024-07-20)'
+    - 'End: listed as chair in meeting minutes (2024-07-20)'
     - 'End: the group closed (2024-09-27)'
   evidence:
   - kind: datatracker record
@@ -80,6 +91,17 @@ chairs:
     - date: '2024-03-26'
       subject: '[Sadcdn] Minutes posted'
       url: https://mailarchive.ietf.org/arch/msg/sadcdn/BEfkLOadmzf-UdpM5JOnXqb5L_E/
+  - kind: minutes
+    listed_in: 2
+    first: '2024-03-16'
+    last: '2024-07-20'
+    examples:
+    - date: '2024-03-16'
+      subject: IETF 119 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/119/minutes/minutes-119-sconepro-202403202330-00.md
+    - date: '2024-07-20'
+      subject: IETF 120 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/120/minutes/minutes-120-sconepro-202407231630-00.md
   - kind: BOF session
     meeting: '119'
     date: '2024-03-16'

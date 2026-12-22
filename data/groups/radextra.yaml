@@ -33,7 +33,7 @@ chairs:
       not_before: '2022-10-13'
       not_after: '2022-10-13'
     notes:
-    - 'End: the BOF met at IETF 115 (2022-11-05)'
+    - 'End: listed as chair in meeting minutes (2022-11-05)'
     - 'End: the group closed (2022-10-13)'
   evidence:
   - kind: datatracker record
@@ -41,6 +41,14 @@ chairs:
     says: start
     text: Chair changed to Stephen Farrell
     url: https://datatracker.ietf.org/group/radextra/history/
+  - kind: minutes
+    listed_in: 1
+    first: '2022-10-13'
+    last: '2022-10-13'
+    examples:
+    - date: '2022-10-13'
+      subject: IETF 115 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/115/minutes/minutes-115-radextra-202211071300-00.md
   - kind: BOF session
     meeting: '115'
     date: '2022-10-13'

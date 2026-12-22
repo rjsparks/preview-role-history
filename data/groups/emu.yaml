@@ -279,19 +279,19 @@ chairs:
       subject: '[Emu] Working Group Last Call for draft-ietf-emu-chbind-04.txt'
       url: https://mailarchive.ietf.org/arch/msg/emu/naUKoJ-66OoA9VSASf4d_S7rchM/
   - kind: minutes
-    listed_in: 9
-    first: '2007-03-18'
-    last: '2012-07-29'
+    listed_in: 22
+    first: '2005-11-06'
+    last: '2020-07-27'
     examples:
-    - date: '2007-03-18'
-      subject: IETF 68 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/68/minutes/emu.txt
-    - date: '2007-04-09'
-      subject: '[Emu] Draft Meeting Minutes from IETF-68'
-      url: https://mailarchive.ietf.org/arch/msg/emu/e54TIkY7MhbdEsqTvDWAb8yDcUM/
-    - date: '2012-07-29'
-      subject: IETF 84 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/84/minutes/minutes-84-emu.txt
+    - date: '2005-11-06'
+      subject: IETF 64 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/64/minutes/emu.txt
+    - date: '2006-11-05'
+      subject: '[Emu] Draft minutes for EMU working group'
+      url: https://mailarchive.ietf.org/arch/msg/emu/G31gAlWyw4OnukpmhpjWfhBMkJg/
+    - date: '2020-07-27'
+      subject: IETF 108 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/108/minutes/minutes-108-emu-00.md
   - kind: proceedings
     listed_in: 18
     first: '2005-10-03'
@@ -468,57 +468,17 @@ chairs:
     - date: '2019-11-26'
       subject: '[Emu] WGLC for draft-ietf-emu-eap-session-id-01'
       url: https://mailarchive.ietf.org/arch/msg/emu/aKS0AqsObXtgqGKnxQY5VOAf_v4/
+  - kind: minutes
+    listed_in: 2
+    first: '2018-11-03'
+    last: '2020-07-27'
+    examples:
+    - date: '2018-11-03'
+      subject: IETF 103 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/103/minutes/minutes-103-emu-00.txt
+    - date: '2020-07-27'
+      subject: IETF 108 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/108/minutes/minutes-108-emu-00.md
   - kind: shepherded
     documents:
     - draft-ietf-emu-eap-session-id
-- person: 146042
-  name: Joe Salowey
-  status: unconfirmed
-  periods:
-  - start:
-      certainty: between
-      not_before: '2005-10-01'
-      not_after: '2006-11-05'
-    end:
-      certainty: between
-      not_before: '2008-03-09'
-      not_after: '2009-02-11'
-    notes:
-    - 'Start: the group''s record began (2005-10-01)'
-    - 'Start: listed as chair in meeting minutes (2006-11-05)'
-    - 'End: listed as chair in meeting minutes (2008-03-09)'
-    - 'End: not listed among the chairs in a proceedings charter snapshot (2009-02-11)'
-  - start:
-      certainty: between
-      not_before: '2010-03-21'
-      not_after: '2011-03-27'
-    end:
-      certainty: evidence-only
-      not_before: '2013-07-28'
-    notes:
-    - 'Start: not listed among the chairs in meeting minutes (2010-03-21)'
-    - 'Start: listed as chair in meeting minutes (2011-03-27)'
-    - 'End: listed as chair in meeting minutes (2013-07-28)'
-  evidence:
-  - kind: minutes
-    listed_in: 9
-    first: '2006-11-05'
-    last: '2013-07-28'
-    examples:
-    - date: '2006-11-05'
-      subject: '[Emu] Draft minutes for EMU working group'
-      url: https://mailarchive.ietf.org/arch/msg/emu/G31gAlWyw4OnukpmhpjWfhBMkJg/
-    - date: '2006-11-05'
-      subject: IETF 67 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/67/minutes/emu.txt
-    - date: '2013-07-28'
-      subject: IETF 87 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/87/minutes/minutes-87-emu.txt
-  - kind: minutes without them
-    date: '2009-02-11'
-    subject: IETF 74 proceedings charter, as last modified
-    url: https://www.ietf.org/proceedings/74/emu.html
-  - kind: minutes without them
-    date: '2010-03-21'
-    subject: IETF 77 minutes in the proceedings
-    url: https://www.ietf.org/proceedings/77/minutes/emu.txt

@@ -76,9 +76,9 @@ chairs:
       subject: '[6tisch] draft minutes IETF88 WG meeting'
       url: https://mailarchive.ietf.org/arch/msg/6tisch/Tg6mngLWScTPCc31Tip6V4dTZGk/
   - kind: minutes
-    listed_in: 12
+    listed_in: 22
     first: '2014-07-20'
-    last: '2017-03-26'
+    last: '2019-11-16'
     examples:
     - date: '2014-07-20'
       subject: IETF 90 minutes in the proceedings
@@ -86,9 +86,9 @@ chairs:
     - date: '2014-11-09'
       subject: IETF 91 minutes in the proceedings
       url: https://www.ietf.org/proceedings/91/minutes/minutes-91-6tisch.txt
-    - date: '2017-03-26'
-      subject: '[6tisch] Minutes, IETF 98 6TiSCH WG Meeting'
-      url: https://mailarchive.ietf.org/arch/msg/6tisch/79NViIqCber4fwrFa7hXbxOElO4/
+    - date: '2019-11-16'
+      subject: IETF 106 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/106/minutes/minutes-106-6tisch-00.txt
   - kind: proceedings
     listed_in: 12
     first: '2013-09-19'
@@ -107,6 +107,47 @@ chairs:
     documents:
     - draft-chang-6tisch-msf
     - draft-ietf-6tisch-coap
+- person: 114404
+  name: Mališa Vučinić
+  status: unconfirmed
+  periods:
+  - start:
+      certainty: between
+      not_before: '2018-07-14'
+      not_after: '2018-09-13'
+    end:
+      certainty: between
+      not_before: '2019-11-16'
+      not_after: '2023-07-19'
+    notes:
+    - 'Start: not listed among the chairs in meeting minutes (2018-07-14)'
+    - 'Start: started a last call or adoption call on the group''s list (2018-09-13)'
+    - 'End: listed as chair in meeting minutes (2019-11-16)'
+    - 'End: the group closed (2023-07-19)'
+  evidence:
+  - kind: chair activity
+    first: '2018-09-13'
+    last: '2018-09-13'
+    messages: 1
+    examples:
+    - date: '2018-09-13'
+      subject: '[6tisch] WGLC issues to be addressed for minimal-security-07'
+      url: https://mailarchive.ietf.org/arch/msg/6tisch/kJ14AzAJqKPu7rSQmhIJWQAF2Ew/
+  - kind: minutes
+    listed_in: 2
+    first: '2019-07-20'
+    last: '2019-11-16'
+    examples:
+    - date: '2019-07-20'
+      subject: IETF 105 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/105/minutes/minutes-105-6tisch-00.txt
+    - date: '2019-11-16'
+      subject: IETF 106 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/106/minutes/minutes-106-6tisch-00.txt
+  - kind: minutes without them
+    date: '2018-07-14'
+    subject: IETF 102 minutes in the proceedings
+    url: https://www.ietf.org/proceedings/102/minutes/minutes-102-6tisch-00.txt
 - person: 115824
   name: Pascal Thubert
   status: confirmed
@@ -157,9 +198,9 @@ chairs:
       subject: '[6tisch] updated milestones proposal'
       url: https://mailarchive.ietf.org/arch/msg/6tisch/-9KDAZ1GWxVmwglxjtj8dXpxmXo/
   - kind: minutes
-    listed_in: 12
+    listed_in: 22
     first: '2014-07-20'
-    last: '2017-03-26'
+    last: '2019-11-16'
     examples:
     - date: '2014-07-20'
       subject: IETF 90 minutes in the proceedings
@@ -167,9 +208,9 @@ chairs:
     - date: '2014-11-09'
       subject: IETF 91 minutes in the proceedings
       url: https://www.ietf.org/proceedings/91/minutes/minutes-91-6tisch.txt
-    - date: '2017-03-26'
-      subject: '[6tisch] Minutes, IETF 98 6TiSCH WG Meeting'
-      url: https://mailarchive.ietf.org/arch/msg/6tisch/79NViIqCber4fwrFa7hXbxOElO4/
+    - date: '2019-11-16'
+      subject: IETF 106 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/106/minutes/minutes-106-6tisch-00.txt
   - kind: proceedings
     listed_in: 12
     first: '2013-09-19'

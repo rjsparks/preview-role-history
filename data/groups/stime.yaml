@@ -71,24 +71,26 @@ chairs:
   status: confirmed
   periods:
   - start:
-      certainty: between
-      not_before: '1999-06-23'
-      not_after: '1999-08-12'
+      certainty: on-or-before
+      date: '1999-03-14'
     end:
       certainty: group-closed
       date: '2005-02-08'
     notes:
-    - 'Start: listed as chair in a proceedings charter snapshot (1999-08-12)'
+    - 'Start: listed as chair in meeting minutes (1999-03-14)'
   evidence:
   - kind: WG Action
     date: '1999-08-13'
     subject: 'WG ACTION: Secure Network Time Protocol (stime)'
     url: https://mailarchive.ietf.org/arch/msg/ietf-announce-old/nfuPeZrhOx1wPVVcQrc7VyLd0mE/
   - kind: minutes
-    listed_in: 2
-    first: '2000-07-31'
+    listed_in: 3
+    first: '1999-03-14'
     last: '2001-03-18'
     examples:
+    - date: '1999-03-14'
+      subject: IETF 44 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/44/44th-99mar-ietf-120.html
     - date: '2000-07-31'
       subject: IETF 48 minutes in the proceedings
       url: https://www.ietf.org/proceedings/48/00july-113.htm

@@ -55,6 +55,14 @@ chairs:
     says: end
     text: Chairs changed to from Erik Nordmark, Rick Taylor
     url: https://datatracker.ietf.org/group/raw/history/
+  - kind: minutes
+    listed_in: 1
+    first: '2019-11-16'
+    last: '2019-11-16'
+    examples:
+    - date: '2019-11-16'
+      subject: IETF 106 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/106/minutes/minutes-106-raw-00.txt
 - person: 117656
   name: Rick Taylor
   status: confirmed
@@ -112,16 +120,19 @@ chairs:
       subject: '[Raw] RAW interim meetings on RAW Architecture document in July'
       url: https://mailarchive.ietf.org/arch/msg/raw/qvxYFBRl-E3Bc1W_45tql9qpOpY/
   - kind: minutes
-    listed_in: 2
-    first: '2021-07-26'
+    listed_in: 11
+    first: '2019-11-16'
     last: '2023-03-25'
     examples:
-    - date: '2021-07-26'
-      subject: '[Raw] IETF 111 RAW WG minutes'
-      url: https://mailarchive.ietf.org/arch/msg/raw/5juCFzjKqMYFqzRcDURUKdUdkg4/
+    - date: '2019-11-16'
+      subject: IETF 106 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/106/minutes/minutes-106-raw-00.txt
+    - date: '2020-03-23'
+      subject: IETF 107 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/107/minutes/minutes-107-raw-00.txt
     - date: '2023-03-25'
-      subject: '[Raw] RAW WG minutes - IETF 116'
-      url: https://mailarchive.ietf.org/arch/msg/raw/myWFIYx6KfFgDrfmw8VG_TanxN0/
+      subject: IETF 116 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/116/minutes/minutes-116-raw-202303310300-00.md
 - person: 123468
   name: Eve Schooler
   status: confirmed
@@ -163,13 +174,16 @@ chairs:
       subject: '[Raw] WG Last Call: draft-ietf-raw-architecture-11'
       url: https://mailarchive.ietf.org/arch/msg/raw/miuCU2Jcxfk6nBBTjW4vDdlGTck/
   - kind: minutes
-    listed_in: 2
-    first: '2021-07-26'
+    listed_in: 8
+    first: '2020-03-23'
     last: '2023-03-25'
     examples:
-    - date: '2021-07-26'
-      subject: '[Raw] IETF 111 RAW WG minutes'
-      url: https://mailarchive.ietf.org/arch/msg/raw/5juCFzjKqMYFqzRcDURUKdUdkg4/
+    - date: '2020-03-23'
+      subject: IETF 107 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/107/minutes/minutes-107-raw-00.txt
+    - date: '2020-07-27'
+      subject: IETF 108 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/108/minutes/minutes-108-raw-00.txt
     - date: '2023-03-25'
       subject: '[Raw] RAW WG minutes - IETF 116'
       url: https://mailarchive.ietf.org/arch/msg/raw/myWFIYx6KfFgDrfmw8VG_TanxN0/

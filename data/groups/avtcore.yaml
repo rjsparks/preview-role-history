@@ -106,13 +106,19 @@ chairs:
       subject: '[AVTCORE] WG Last Call: "Frame Marking RTP Header Extension"'
       url: https://mailarchive.ietf.org/arch/msg/avt/LReN9QCN8tTsYZ0AfaLdanV2BpY/
   - kind: minutes
-    listed_in: 1
-    first: '2021-07-26'
-    last: '2021-07-26'
+    listed_in: 15
+    first: '2020-07-27'
+    last: '2024-11-02'
     examples:
-    - date: '2021-07-26'
-      subject: '[AVTCORE] Draft minutes of the IETF 111 AVTCORE WG Meeting'
-      url: https://mailarchive.ietf.org/arch/msg/avt/S6liHcz4Am785_KrKIuuyI738rQ/
+    - date: '2020-07-27'
+      subject: IETF 108 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/108/minutes/minutes-108-avtcore-00.html
+    - date: '2020-11-16'
+      subject: IETF 109 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/109/minutes/minutes-109-avtcore-00.txt
+    - date: '2024-11-02'
+      subject: IETF 121 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/121/minutes/minutes-121-avtcore-202411040930-00.md
   - kind: shepherded
     documents:
     - draft-dawkins-avtcore-sdp-rtp-quic-issues
@@ -148,13 +154,6 @@ chairs:
     date: '2019-09-20'
     subject: 'WG Action: Rechartered Audio/Video Transport Core Maintenance (avtcore)'
     url: https://mailarchive.ietf.org/arch/msg/ietf-announce/9BOrN1vjO7aDzPkil2gL2nGe4YE/
-  - kind: list message
-    date: '2019-12-19'
-    says: start
-    subject: '[AVTCORE] Rachel Huang stepping down as AVTCORE chair'
-    url: https://mailarchive.ietf.org/arch/msg/avt/dh3G7i1kMLQGv-RuO0hP4MLkuT4/
-    excerpt: As we already have two other fine chairs, in Jonathan and Roni, I think there's no reason
-      to appoint a replacement chair, and AVTCORE will continue with two chairs.
   - kind: chair activity
     first: '2017-11-03'
     last: '2026-11-06'
@@ -176,13 +175,19 @@ chairs:
       subject: '[AVTCORE] Call for adoption: RTP Payload for EVC'
       url: https://mailarchive.ietf.org/arch/msg/avt/9dmPTLxQJft1JOU2W_YByjUGR4k/
   - kind: minutes
-    listed_in: 1
-    first: '2021-07-26'
-    last: '2021-07-26'
+    listed_in: 25
+    first: '2017-03-26'
+    last: '2026-03-14'
     examples:
-    - date: '2021-07-26'
-      subject: '[AVTCORE] Draft minutes of the IETF 111 AVTCORE WG Meeting'
-      url: https://mailarchive.ietf.org/arch/msg/avt/S6liHcz4Am785_KrKIuuyI738rQ/
+    - date: '2017-03-26'
+      subject: IETF 98 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/98/minutes/minutes-98-avtcore-00.txt
+    - date: '2017-07-16'
+      subject: IETF 99 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/99/minutes/minutes-99-avtcore-00.txt
+    - date: '2026-03-14'
+      subject: IETF 125 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/125/minutes/minutes-125-avtcore-00.md
   - kind: proceedings
     listed_in: 1
     first: '2017-04-12'
@@ -429,6 +434,20 @@ chairs:
     - date: '2019-01-09'
       subject: '[AVTCORE] WGLC for draft-ietf-avtcore-multiplex-guidelines-08'
       url: https://mailarchive.ietf.org/arch/msg/avt/Maw-dV8a5Qn5_suswrPLaBkSwoA/
+  - kind: minutes
+    listed_in: 7
+    first: '2017-03-26'
+    last: '2019-07-20'
+    examples:
+    - date: '2017-03-26'
+      subject: IETF 98 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/98/minutes/minutes-98-avtcore-00.txt
+    - date: '2017-07-16'
+      subject: IETF 99 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/99/minutes/minutes-99-avtcore-00.txt
+    - date: '2019-07-20'
+      subject: IETF 105 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/105/minutes/minutes-105-avtcore-00.txt
   - kind: proceedings
     listed_in: 1
     first: '2017-04-12'
@@ -473,6 +492,20 @@ chairs:
     - date: '2025-04-25'
       subject: '[AVTCORE] Potential AVTCORE WG Virtual Interim dates'
       url: https://mailarchive.ietf.org/arch/msg/avt/hfkMcehzsqlwIu4F6KIs8M36r_U/
+  - kind: minutes
+    listed_in: 3
+    first: '2025-03-15'
+    last: '2026-03-14'
+    examples:
+    - date: '2025-03-15'
+      subject: IETF 122 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/122/minutes/minutes-122-avtcore-202503200800-00.md
+    - date: '2025-07-19'
+      subject: IETF 123 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/123/minutes/minutes-123-avtcore-202507221500-00.md
+    - date: '2026-03-14'
+      subject: IETF 125 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/125/minutes/minutes-125-avtcore-00.md
   - kind: shepherded
     documents:
     - draft-ietf-avtcore-rtcp-green-metadata

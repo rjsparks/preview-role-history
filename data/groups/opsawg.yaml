@@ -231,12 +231,13 @@ chairs:
   periods:
   - start:
       certainty: between
-      not_before: '2007-05-17'
+      not_before: '2008-03-09'
       not_after: '2009-11-17'
     end:
       certainty: exact
       date: '2013-09-06'
     notes:
+    - 'Start: not listed among the chairs in meeting minutes (2008-03-09)'
     - 'Start: listed as chair in a proceedings charter snapshot (2009-11-17)'
   evidence:
   - kind: datatracker record
@@ -295,6 +296,10 @@ chairs:
     - date: '2013-04-12'
       subject: IETF 86 proceedings charter, as the datatracker generated it by 2013-04-12
       url: https://www.ietf.org/proceedings/86/opsawg.html
+  - kind: minutes without them
+    date: '2008-03-09'
+    subject: '[OPSAWG] OPSAWG Minutes from IETF 71 (Philadelphia)'
+    url: https://mailarchive.ietf.org/arch/msg/opsawg/81PajgRenEWt1FCqqAARNE_axtk/
 - person: 105682
   name: Benoît Claise
   status: confirmed
@@ -344,6 +349,20 @@ chairs:
     - date: '2026-08-06'
       subject: '[OPSAWG]Preliminary OPSAWG meeting minutes posted'
       url: https://mailarchive.ietf.org/arch/msg/opsawg/v5LXVCTeRncJ6SUswl2a75QLOU4/
+  - kind: minutes
+    listed_in: 5
+    first: '2025-03-15'
+    last: '2026-07-18'
+    examples:
+    - date: '2025-03-15'
+      subject: IETF 122 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/122/minutes/minutes-122-opsawg-202503170600-00.md
+    - date: '2025-07-19'
+      subject: IETF 123 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/123/minutes/minutes-123-opsawg-202507241500-00.md
+    - date: '2026-07-18'
+      subject: IETF 126 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/126/minutes/minutes-126-opsawg-202607201200-00.md
   - kind: shepherded
     documents:
     - draft-ietf-opsawg-ipfix-alt-mark
@@ -525,6 +544,20 @@ chairs:
     - date: '2020-04-18'
       subject: '[OPSAWG] Call for adoption: draft-boydseda-ipfix-psamp-bulk-data-yang-model'
       url: https://mailarchive.ietf.org/arch/msg/opsawg/4o_KjYonSIWG8dKRey-205UaK10/
+  - kind: minutes
+    listed_in: 5
+    first: '2022-03-19'
+    last: '2026-07-18'
+    examples:
+    - date: '2022-03-19'
+      subject: IETF 113 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/113/minutes/minutes-113-opsawg-00.md
+    - date: '2025-03-15'
+      subject: IETF 122 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/122/minutes/minutes-122-opsawg-202503170600-00.md
+    - date: '2026-07-18'
+      subject: IETF 126 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/126/minutes/minutes-126-opsawg-202607201200-00.md
   - kind: shepherded
     documents:
     - draft-ietf-opsawg-collected-data-manifest
@@ -592,13 +625,16 @@ chairs:
       subject: '[OPSAWG] draft agenda released --- OPSAWG 13:00-15:00 Thursday'
       url: https://mailarchive.ietf.org/arch/msg/opsawg/X3Tk-F2o7ktuABcXKvyimXYKQSw/
   - kind: minutes
-    listed_in: 1
+    listed_in: 2
     first: '2016-04-03'
-    last: '2016-04-03'
+    last: '2022-03-19'
     examples:
     - date: '2016-04-03'
       subject: IETF 95 minutes in the proceedings
       url: https://www.ietf.org/proceedings/95/minutes/minutes-95-opsawg.txt
+    - date: '2022-03-19'
+      subject: IETF 113 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/113/minutes/minutes-113-opsawg-00.md
   - kind: proceedings
     listed_in: 5
     first: '2016-03-18'
@@ -639,6 +675,14 @@ chairs:
     says: end
     text: Chair changed to Benoît Claise, Joe Clarke from Benoît Claise, Henk Birkholz, Joe Clarke
     url: https://datatracker.ietf.org/group/opsawg/history/
+  - kind: minutes
+    listed_in: 1
+    first: '2022-03-19'
+    last: '2022-03-19'
+    examples:
+    - date: '2022-03-19'
+      subject: IETF 113 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/113/minutes/minutes-113-opsawg-00.md
   - kind: shepherded
     documents:
     - draft-ietf-opsawg-mud-acceptable-urls

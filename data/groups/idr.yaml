@@ -88,9 +88,9 @@ chairs:
       subject: '[Idr] WGLC on the draft-ietf-idr-best-external-05'
       url: https://mailarchive.ietf.org/arch/msg/idr/ZHUUu1oJF8d-xaLUAt3SQ7Q099w/
   - kind: minutes
-    listed_in: 35
+    listed_in: 41
     first: '1997-08-11'
-    last: '2016-04-03'
+    last: '2026-07-18'
     examples:
     - date: '1997-08-11'
       subject: IETF 39 minutes in the proceedings
@@ -98,9 +98,9 @@ chairs:
     - date: '1997-12-08'
       subject: IETF 40 minutes in the proceedings
       url: https://www.ietf.org/proceedings/40/97DEC-FINAL/Proceedings/97dec-allcharters-87.htm
-    - date: '2016-04-03'
-      subject: IETF 95 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/95/minutes/minutes-95-idr.html
+    - date: '2026-07-18'
+      subject: IETF 126 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/126/minutes/minutes-126-idr-00.md
   - kind: proceedings
     listed_in: 49
     first: '1994-12-05'
@@ -299,9 +299,9 @@ chairs:
         Space'
       url: https://mailarchive.ietf.org/arch/msg/idr/5eOI_jo4s4nbtkl1A1Bwkv-ojbs/
   - kind: minutes
-    listed_in: 14
+    listed_in: 15
     first: '2009-07-26'
-    last: '2016-04-03'
+    last: '2017-03-26'
     examples:
     - date: '2009-07-26'
       subject: IETF 75 minutes in the proceedings
@@ -309,9 +309,9 @@ chairs:
     - date: '2009-11-08'
       subject: IETF 76 minutes in the proceedings
       url: https://www.ietf.org/proceedings/76/minutes/idr.txt
-    - date: '2016-04-03'
-      subject: IETF 95 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/95/minutes/minutes-95-idr.html
+    - date: '2017-03-26'
+      subject: IETF 98 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/98/minutes/minutes-98-idr-00.txt
   - kind: proceedings
     listed_in: 20
     first: '2009-06-01'
@@ -498,6 +498,20 @@ chairs:
     - date: '2024-06-17'
       subject: '[Idr] Inter-Domain Routing (idr) WG Interim Meeting Cancelled (2024-06-17)'
       url: https://mailarchive.ietf.org/arch/msg/idr/eB_-PTXxaL9bN-qWiN6cuP0jo2w/
+  - kind: minutes
+    listed_in: 5
+    first: '2021-11-08'
+    last: '2026-07-18'
+    examples:
+    - date: '2021-11-08'
+      subject: IETF 112 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/112/minutes/minutes-112-idr-00.txt
+    - date: '2022-07-23'
+      subject: IETF 114 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/114/minutes/minutes-114-idr-202207271500-00.md
+    - date: '2026-07-18'
+      subject: IETF 126 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/126/minutes/minutes-126-idr-00.md
   - kind: shepherded
     documents:
     - draft-chairs-idr-rfc4360-bis
@@ -558,6 +572,20 @@ chairs:
       subject: '[Idr] Adoption call for IANA Registrations for the BGP Finite State Machine (FSM) (ending
         31 May, 2024)'
       url: https://mailarchive.ietf.org/arch/msg/idr/s02kbvZTQRqKtOmMCuxque9X2k0/
+  - kind: minutes
+    listed_in: 5
+    first: '2021-11-08'
+    last: '2026-07-18'
+    examples:
+    - date: '2021-11-08'
+      subject: IETF 112 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/112/minutes/minutes-112-idr-00.txt
+    - date: '2022-07-23'
+      subject: IETF 114 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/114/minutes/minutes-114-idr-202207271500-00.md
+    - date: '2026-07-18'
+      subject: IETF 126 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/126/minutes/minutes-126-idr-00.md
   - kind: shepherded
     documents:
     - draft-ietf-idr-bgp-ls-sbfd-extensions
@@ -575,8 +603,11 @@ chairs:
       certainty: evidence-only
       not_after: '2020-01-29'
     end:
-      certainty: evidence-only
+      certainty: between
       not_before: '2020-01-29'
+      not_after: '2021-11-08'
+    notes:
+    - 'End: not listed among the chairs in meeting minutes (2021-11-08)'
   evidence:
   - kind: list message
     date: '2020-01-29'
@@ -584,6 +615,10 @@ chairs:
     subject: '[Idr] BGP Autoconf design team'
     url: https://mailarchive.ietf.org/arch/msg/idr/NMv31El3RD7xdidpIPi-oJST6R8/
     excerpt: Jie Dong has agreed to chair the group, thanks Jie.
+  - kind: minutes without them
+    date: '2021-11-08'
+    subject: IETF 112 minutes in the proceedings
+    url: https://www.ietf.org/proceedings/112/minutes/minutes-112-idr-00.txt
   - kind: shepherded
     documents:
     - draft-acee-idr-lldp-peer-discovery

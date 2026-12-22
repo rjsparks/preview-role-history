@@ -236,13 +236,19 @@ chairs:
       subject: '[sipcore] Call For Adoption draft-went-sipcore-callinfo-rcd'
       url: https://mailarchive.ietf.org/arch/msg/sipcore/YTMKztoMuMla5mWcgNKUp0WVs0w/
   - kind: minutes
-    listed_in: 1
-    first: '2018-11-03'
+    listed_in: 4
+    first: '2017-11-11'
     last: '2018-11-03'
     examples:
+    - date: '2017-11-11'
+      subject: IETF 100 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/100/minutes/minutes-100-sipcore-00.txt
+    - date: '2018-03-17'
+      subject: IETF 101 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/101/minutes/minutes-101-sipcore-00.txt
     - date: '2018-11-03'
-      subject: '[sipcore] Minutes from the IETF 103 sipcore session'
-      url: https://mailarchive.ietf.org/arch/msg/sipcore/ubJIdvR76g3_i9dcwsxFEQLdawk/
+      subject: IETF 103 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/103/minutes/minutes-103-sipcore-00.txt
   - kind: proceedings
     listed_in: 1
     first: '2017-04-12'
@@ -288,6 +294,12 @@ chairs:
     says: start
     text: Chair changed to Brian Rosen, Paul Kyzivat from Brian Rosen, Jean Mahoney
     url: https://datatracker.ietf.org/group/sipcore/history/
+  - kind: list message
+    date: '2015-04-27'
+    says: end
+    subject: '[sipcore] Chair Change'
+    url: https://mailarchive.ietf.org/arch/msg/sipcore/Az_RuJHSrqlgY19rvgVzpvzjNsE/
+    excerpt: Paul is stepping down as co-chair of sipcore.
   - kind: chair activity
     first: '2011-04-18'
     last: '2025-08-22'
@@ -401,13 +413,19 @@ chairs:
       subject: '[sipcore] Minutes from the IETF 103 sipcore session'
       url: https://mailarchive.ietf.org/arch/msg/sipcore/ubJIdvR76g3_i9dcwsxFEQLdawk/
   - kind: minutes
-    listed_in: 1
-    first: '2018-11-03'
+    listed_in: 3
+    first: '2018-03-17'
     last: '2018-11-03'
     examples:
+    - date: '2018-03-17'
+      subject: IETF 101 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/101/minutes/minutes-101-sipcore-00.txt
     - date: '2018-11-03'
       subject: '[sipcore] Minutes from the IETF 103 sipcore session'
       url: https://mailarchive.ietf.org/arch/msg/sipcore/ubJIdvR76g3_i9dcwsxFEQLdawk/
+    - date: '2018-11-03'
+      subject: IETF 103 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/103/minutes/minutes-103-sipcore-00.txt
   - kind: proceedings
     listed_in: 7
     first: '2015-05-07'

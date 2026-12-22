@@ -62,23 +62,31 @@ chairs:
     says: start
     text: Chair changed to Daniel Migault, Murray Kucherawy from Daniel Migault, Mohamed Boucadair
     url: https://datatracker.ietf.org/group/drip/history/
+  - kind: minutes
+    listed_in: 1
+    first: '2025-11-01'
+    last: '2025-11-01'
+    examples:
+    - date: '2025-11-01'
+      subject: IETF 124 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/124/minutes/minutes-124-drip-202511051700-00.md
 - person: 108162
   name: Robert Moskowitz
   status: unconfirmed
   periods:
   - start:
       certainty: between
-      not_before: '2020-02-11'
+      not_before: '2023-03-25'
       not_after: '2023-06-27'
     end:
       certainty: between
       not_before: '2025-10-21'
-      not_after: '2026-06-09'
+      not_after: '2025-11-01'
     notes:
-    - 'Start: the group''s record began (2020-02-11)'
+    - 'Start: not listed among the chairs in meeting minutes (2023-03-25)'
     - 'Start: started a last call or adoption call on the group''s list (2023-06-27)'
     - 'End: posted an agenda, minutes or interim notice to the group''s list (2025-10-21)'
-    - 'End: the group closed (2026-06-09)'
+    - 'End: not listed among the chairs in meeting minutes (2025-11-01)'
   evidence:
   - kind: chair activity
     first: '2023-06-27'
@@ -94,6 +102,14 @@ chairs:
     - date: '2025-10-21'
       subject: '[Drip] Oct 15 Interim and onward'
       url: https://mailarchive.ietf.org/arch/msg/tm-rid/4NgISNW_uA5dti62GamsS3nYLq4/
+  - kind: minutes without them
+    date: '2023-03-25'
+    subject: IETF 116 minutes in the proceedings
+    url: https://www.ietf.org/proceedings/116/minutes/minutes-116-drip-202303280630-00.md
+  - kind: minutes without them
+    date: '2025-11-01'
+    subject: IETF 124 minutes in the proceedings
+    url: https://www.ietf.org/proceedings/124/minutes/minutes-124-drip-202511051700-00.md
 - person: 109969
   name: Daniel Migault
   status: confirmed
@@ -135,6 +151,20 @@ chairs:
     - date: '2021-11-11'
       subject: '[Drip] Call for adoption for -wiethuechter-drip-registries'
       url: https://mailarchive.ietf.org/arch/msg/tm-rid/M4BqQrjYz_RjnxsS74ATW7Ii8SA/
+  - kind: minutes
+    listed_in: 7
+    first: '2020-03-23'
+    last: '2025-11-01'
+    examples:
+    - date: '2020-03-23'
+      subject: IETF 107 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/107/minutes/minutes-107-drip-00.txt
+    - date: '2021-11-08'
+      subject: IETF 112 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/112/minutes/minutes-112-drip-00.html
+    - date: '2025-11-01'
+      subject: IETF 124 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/124/minutes/minutes-124-drip-202511051700-00.md
   - kind: shepherded
     documents:
     - draft-ietf-drip-arch
@@ -180,6 +210,20 @@ chairs:
     - date: '2020-12-03'
       subject: '[Drip] Call for adoption for draft-wiethuechter-drip-auth'
       url: https://mailarchive.ietf.org/arch/msg/tm-rid/Lg2P5BI0RoXGR5ytxEoB3m6L9XQ/
+  - kind: minutes
+    listed_in: 6
+    first: '2020-03-23'
+    last: '2023-11-04'
+    examples:
+    - date: '2020-03-23'
+      subject: IETF 107 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/107/minutes/minutes-107-drip-00.txt
+    - date: '2021-11-08'
+      subject: IETF 112 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/112/minutes/minutes-112-drip-00.html
+    - date: '2023-11-04'
+      subject: IETF 118 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/118/minutes/minutes-118-drip-202311071430-00.md
   - kind: joined the IESG
     source: secretariat
     date: '2025-03-19'

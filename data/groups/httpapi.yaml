@@ -70,13 +70,19 @@ chairs:
       subject: '[httpapi] Draft agenda for IETF 112'
       url: https://mailarchive.ietf.org/arch/msg/httpapi/KypIeB4K3yDemd1EQ-AYnAbqmGI/
   - kind: minutes
-    listed_in: 1
-    first: '2022-07-23'
-    last: '2022-07-23'
+    listed_in: 7
+    first: '2020-11-16'
+    last: '2023-11-04'
     examples:
-    - date: '2022-07-23'
-      subject: '[httpapi] Draft minutes'
-      url: https://mailarchive.ietf.org/arch/msg/httpapi/cyO5bIOIg_sFecS-Qxi0LfgTVi8/
+    - date: '2020-11-16'
+      subject: IETF 109 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/109/minutes/minutes-109-httpapi-00.md
+    - date: '2021-11-08'
+      subject: IETF 112 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/112/minutes/minutes-112-httpapi-00.md
+    - date: '2023-11-04'
+      subject: IETF 118 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/118/minutes/minutes-118-httpapi-202311061200-00.md
   - kind: shepherded
     documents:
     - draft-ietf-httpapi-deprecation-header
@@ -142,13 +148,19 @@ chairs:
       subject: '[httpapi] Call for adoption of draft-nottingham-link-template'
       url: https://mailarchive.ietf.org/arch/msg/httpapi/Az_v_bMVOl-sJ5wNiw6vd4vuHqw/
   - kind: minutes
-    listed_in: 1
-    first: '2022-07-23'
-    last: '2022-07-23'
+    listed_in: 8
+    first: '2020-11-16'
+    last: '2024-03-16'
     examples:
-    - date: '2022-07-23'
-      subject: '[httpapi] Draft minutes'
-      url: https://mailarchive.ietf.org/arch/msg/httpapi/cyO5bIOIg_sFecS-Qxi0LfgTVi8/
+    - date: '2020-11-16'
+      subject: IETF 109 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/109/minutes/minutes-109-httpapi-00.md
+    - date: '2021-11-08'
+      subject: IETF 112 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/112/minutes/minutes-112-httpapi-00.md
+    - date: '2024-03-16'
+      subject: IETF 119 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/119/minutes/minutes-119-httpapi-202403220300-00.md
   - kind: shepherded
     documents:
     - draft-ietf-httpapi-api-catalog

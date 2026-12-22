@@ -119,26 +119,26 @@ chairs:
   periods:
   - start:
       certainty: evidence-only
-      not_after: '2004-10-14'
+      not_after: '2005-06-02'
     end:
       certainty: between
-      not_before: '2004-10-14'
+      not_before: '2005-06-02'
       not_after: '2007-12-17'
     notes:
-    - 'Start: listed as chair in a proceedings charter snapshot (2004-10-14)'
+    - 'Start: listed as chair in a proceedings charter snapshot (2005-06-02)'
     - 'End: not listed among the chairs in a proceedings charter snapshot (2007-12-17)'
   evidence:
   - kind: proceedings
-    listed_in: 7
-    first: '2004-10-14'
+    listed_in: 5
+    first: '2005-06-02'
     last: '2007-05-21'
     examples:
-    - date: '2004-10-14'
-      subject: IETF 61 proceedings charter, as last modified
-      url: https://www.ietf.org/proceedings/61/opsec.html
-    - date: '2005-01-24'
-      subject: IETF 62 proceedings charter, as last modified
-      url: https://www.ietf.org/proceedings/62/opsec.html
+    - date: '2005-06-02'
+      subject: IETF 63 proceedings charter, as last modified
+      url: https://www.ietf.org/proceedings/63/opsec.html
+    - date: '2005-09-27'
+      subject: IETF 64 proceedings charter, as last modified
+      url: https://www.ietf.org/proceedings/64/opsec.html
     - date: '2007-05-21'
       subject: IETF 69 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/69/opsec.html
@@ -266,6 +266,14 @@ chairs:
     - date: '2020-06-05'
       subject: '[OPSEC] Call For Adoption: draft-camwinget-opsec-ns-impact'
       url: https://mailarchive.ietf.org/arch/msg/opsec/5dCuxM1clyVy3nBiDO_0T-ELPDA/
+  - kind: minutes
+    listed_in: 1
+    first: '2023-03-25'
+    last: '2023-03-25'
+    examples:
+    - date: '2023-03-25'
+      subject: IETF 116 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/116/minutes/minutes-116-opsec-202303300600-00.md
 - person: 105099
   name: Éric Vyncke
   status: confirmed
@@ -301,6 +309,14 @@ chairs:
     - date: '2018-04-04'
       subject: '[OPSEC] Call for WG adoption of draft-sriram-opsec-urpf-improvements'
       url: https://mailarchive.ietf.org/arch/msg/opsec/50zkojZIFPQ_gunMEGW03MnzX-U/
+  - kind: minutes
+    listed_in: 1
+    first: '2017-11-11'
+    last: '2017-11-11'
+    examples:
+    - date: '2017-11-11'
+      subject: IETF 100 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/100/minutes/minutes-100-opsec-00.txt
   - kind: proceedings
     listed_in: 5
     first: '2015-10-06'
@@ -630,6 +646,14 @@ chairs:
     - date: '2022-07-27'
       subject: '[OPSEC] WGLC: draft-ietf-opsec-indicators-of-compromise'
       url: https://mailarchive.ietf.org/arch/msg/opsec/Wf-RETx7usSggcxbuQGssvqEcw4/
+  - kind: minutes
+    listed_in: 1
+    first: '2023-03-25'
+    last: '2023-03-25'
+    examples:
+    - date: '2023-03-25'
+      subject: IETF 116 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/116/minutes/minutes-116-opsec-202303300600-00.md
   - kind: joined the IESG
     source: secretariat
     date: '2026-11-05'
@@ -648,17 +672,28 @@ chairs:
     end:
       certainty: between
       not_before: '2004-10-14'
-      not_after: '2005-01-24'
+      not_after: '2005-06-02'
     notes:
     - 'Start: named as chair in the WG Action announcement (2004-10-14)'
     - 'End: named as chair in the WG Action announcement (2004-10-14)'
-    - 'End: not listed among the chairs in a proceedings charter snapshot (2005-01-24)'
+    - 'End: not listed among the chairs in a proceedings charter snapshot (2005-06-02)'
   evidence:
   - kind: WG Action
     date: '2004-10-14'
     subject: 'WG Action: Operational Security Capabilities for IP Network Infrastructure (opsec)'
     url: https://mailarchive.ietf.org/arch/msg/ietf-announce/uJKKF8RhxINbf6DDBBJFgp_kBDs/
+  - kind: proceedings
+    listed_in: 2
+    first: '2004-10-14'
+    last: '2005-01-24'
+    examples:
+    - date: '2004-10-14'
+      subject: IETF 61 proceedings charter, as last modified
+      url: https://www.ietf.org/proceedings/61/opsec.html
+    - date: '2005-01-24'
+      subject: IETF 62 proceedings charter, as last modified
+      url: https://www.ietf.org/proceedings/62/opsec.html
   - kind: minutes without them
-    date: '2005-01-24'
-    subject: IETF 62 proceedings charter, as last modified
-    url: https://www.ietf.org/proceedings/62/opsec.html
+    date: '2005-06-02'
+    subject: IETF 63 proceedings charter, as last modified
+    url: https://www.ietf.org/proceedings/63/opsec.html

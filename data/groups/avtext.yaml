@@ -75,9 +75,9 @@ chairs:
       subject: '[avtext] WGLC for draft-ietf-avtext-splicing-notification-01'
       url: https://mailarchive.ietf.org/arch/msg/avtext/uCi3XhqkbxT9QzMAmr1y0_WH68M/
   - kind: minutes
-    listed_in: 11
+    listed_in: 12
     first: '2013-07-28'
-    last: '2016-07-17'
+    last: '2016-11-13'
     examples:
     - date: '2013-07-28'
       subject: IETF 87 minutes in the proceedings
@@ -85,9 +85,9 @@ chairs:
     - date: '2013-11-03'
       subject: IETF 88 minutes in the proceedings
       url: https://www.ietf.org/proceedings/88/minutes/minutes-88-avtext.txt
-    - date: '2016-07-17'
-      subject: IETF 96 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/96/minutes/minutes-96-avtext.txt
+    - date: '2016-11-13'
+      subject: IETF 97 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/97/minutes/minutes-97-avtext-00.txt
   - kind: proceedings
     listed_in: 13
     first: '2013-02-13'
@@ -123,19 +123,6 @@ chairs:
       date: '2013-01-11'
     notes:
     - 'Start: named as chair in the WG Action announcement (2011-01-25)'
-  - start:
-      certainty: between
-      not_before: '2014-03-02'
-      not_after: '2015-07-19'
-    end:
-      certainty: between
-      not_before: '2015-07-19'
-      not_after: '2015-11-01'
-    notes:
-    - 'Start: not listed among the chairs in meeting minutes (2014-03-02)'
-    - 'Start: listed as chair in meeting minutes (2015-07-19)'
-    - 'End: listed as chair in meeting minutes (2015-07-19)'
-    - 'End: not listed among the chairs in meeting minutes (2015-11-01)'
   evidence:
   - kind: datatracker record
     date: '2013-01-11'
@@ -171,9 +158,9 @@ chairs:
       subject: '[avtext] WG last call on changes'
       url: https://mailarchive.ietf.org/arch/msg/avtext/ALw5BD9UGHxMOMfD5n1-WBTwVcs/
   - kind: minutes
-    listed_in: 7
+    listed_in: 5
     first: '2011-03-27'
-    last: '2015-07-19'
+    last: '2012-11-04'
     examples:
     - date: '2011-03-27'
       subject: IETF 80 minutes in the proceedings
@@ -181,9 +168,9 @@ chairs:
     - date: '2011-11-13'
       subject: IETF 82 minutes in the proceedings
       url: https://www.ietf.org/proceedings/82/minutes/avtext.txt
-    - date: '2015-07-19'
-      subject: IETF 93 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/93/minutes/minutes-93-avtext.txt
+    - date: '2012-11-04'
+      subject: IETF 85 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/85/minutes/minutes-85-avtext.txt
   - kind: proceedings
     listed_in: 6
     first: '2011-05-03'
@@ -198,14 +185,6 @@ chairs:
     - date: '2012-10-02'
       subject: IETF 84 proceedings charter, as the datatracker generated it by 2012-10-02
       url: https://www.ietf.org/proceedings/84/avtext.html
-  - kind: minutes without them
-    date: '2014-03-02'
-    subject: IETF 89 minutes in the proceedings
-    url: https://www.ietf.org/proceedings/89/minutes/minutes-89-avtext.txt
-  - kind: minutes without them
-    date: '2015-11-01'
-    subject: IETF 94 minutes in the proceedings
-    url: https://www.ietf.org/proceedings/94/minutes/minutes-94-avtext.txt
   - kind: shepherded
     documents:
     - draft-ietf-avtext-splicing-for-rtp
@@ -339,9 +318,9 @@ chairs:
       subject: '[avtext] WGLC: draft-ietf-avtext-avpf-ccm-layered-01'
       url: https://mailarchive.ietf.org/arch/msg/avtext/GyyDVfFyiJRXPXaKq88uVQDKEqQ/
   - kind: minutes
-    listed_in: 3
+    listed_in: 4
     first: '2015-11-01'
-    last: '2016-07-17'
+    last: '2016-11-13'
     examples:
     - date: '2015-11-01'
       subject: IETF 94 minutes in the proceedings
@@ -349,9 +328,9 @@ chairs:
     - date: '2016-04-03'
       subject: IETF 95 minutes in the proceedings
       url: https://www.ietf.org/proceedings/95/minutes/minutes-95-avtext.txt
-    - date: '2016-07-17'
-      subject: IETF 96 minutes in the proceedings
-      url: https://www.ietf.org/proceedings/96/minutes/minutes-96-avtext.txt
+    - date: '2016-11-13'
+      subject: IETF 97 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/97/minutes/minutes-97-avtext-00.txt
   - kind: proceedings
     listed_in: 4
     first: '2016-03-18'

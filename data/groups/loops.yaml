@@ -59,6 +59,14 @@ chairs:
     - date: '2019-07-24'
       subject: '[LOOPS] Loops session minutes posted'
       url: https://mailarchive.ietf.org/arch/msg/loops/VMuXI4ywG7Mk05HPDuLkqJCA_2U/
+  - kind: minutes
+    listed_in: 1
+    first: '2019-07-20'
+    last: '2019-07-20'
+    examples:
+    - date: '2019-07-20'
+      subject: IETF 105 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/105/minutes/minutes-105-loops-00.txt
   - kind: BOF session
     meeting: '105'
     date: '2019-07-20'
@@ -81,7 +89,7 @@ chairs:
       not_before: '2020-07-27'
       not_after: '2020-10-09'
     notes:
-    - 'End: the BOF met at IETF 108 (2020-07-27)'
+    - 'End: listed as chair in meeting minutes (2020-07-27)'
     - 'End: the group closed (2020-10-09)'
   evidence:
   - kind: datatracker record
@@ -107,6 +115,17 @@ chairs:
     - date: '2019-07-11'
       subject: '[LOOPS] Draft LOOPS agenda for IETF 105 uploaded'
       url: https://mailarchive.ietf.org/arch/msg/loops/DCNMVnCTwWX4XrN5BqDoLi0eSFM/
+  - kind: minutes
+    listed_in: 2
+    first: '2019-07-20'
+    last: '2020-07-27'
+    examples:
+    - date: '2019-07-20'
+      subject: IETF 105 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/105/minutes/minutes-105-loops-00.txt
+    - date: '2020-07-27'
+      subject: IETF 108 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/108/minutes/minutes-108-loops-00.html
   - kind: BOF session
     meeting: '105'
     date: '2019-07-20'
@@ -139,7 +158,7 @@ chairs:
       not_before: '2020-07-27'
       not_after: '2020-10-09'
     notes:
-    - 'End: the BOF met at IETF 108 (2020-07-27)'
+    - 'End: listed as chair in meeting minutes (2020-07-27)'
     - 'End: the group closed (2020-10-09)'
   evidence:
   - kind: datatracker record
@@ -147,6 +166,14 @@ chairs:
     says: start
     text: Chair changed to Andrew McGregor, Brian Trammell, Spencer Dawkins
     url: https://datatracker.ietf.org/group/loops/history/
+  - kind: minutes
+    listed_in: 1
+    first: '2020-07-27'
+    last: '2020-07-27'
+    examples:
+    - date: '2020-07-27'
+      subject: IETF 108 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/108/minutes/minutes-108-loops-00.html
   - kind: BOF session
     meeting: '105'
     date: '2019-07-20'

@@ -64,12 +64,12 @@ chairs:
     end:
       certainty: between
       not_before: '2011-07-24'
-      not_after: '2011-11-13'
+      not_after: '2012-03-25'
     notes:
     - 'Start: the group''s record began (2008-09-18)'
     - 'Start: named as chair in the WG Action announcement (2008-11-12)'
     - 'End: listed as chair in meeting minutes (2011-07-24)'
-    - 'End: not listed among the chairs in meeting minutes (2011-11-13)'
+    - 'End: not listed among the chairs in meeting minutes (2012-03-25)'
   evidence:
   - kind: WG Action
     date: '2008-11-12'
@@ -116,9 +116,9 @@ chairs:
       subject: IETF 80 proceedings charter, as the datatracker generated it by 2011-05-05
       url: https://www.ietf.org/proceedings/80/alto.html
   - kind: minutes without them
-    date: '2011-11-13'
-    subject: IETF 82 minutes in the proceedings
-    url: https://www.ietf.org/proceedings/82/minutes/alto.html
+    date: '2012-03-25'
+    subject: IETF 83 minutes in the proceedings
+    url: https://www.ietf.org/proceedings/83/minutes/minutes-83-alto.html
 - person: 106812
   name: Vijay Gurbani
   status: confirmed
@@ -149,13 +149,6 @@ chairs:
     date: '2014-06-05'
     subject: 'WG Action: Rechartered Application-Layer Traffic Optimization (alto)'
     url: https://mailarchive.ietf.org/arch/msg/ietf-announce/aQR2rwoXyBG_RSXSce6ZeMxju5k/
-  - kind: list message
-    date: '2020-09-30'
-    says: end
-    subject: '[alto] Seeking a new ALTO chair'
-    url: https://mailarchive.ietf.org/arch/msg/alto/OfM8aHEhkiO3D_6JQ26fqmbcIXg/
-    excerpt: Vijay and Jan will step down when these milestones are complete, after years of diligent
-      service to the IETF and the working group.
   - kind: chair activity
     first: '2008-11-25'
     last: '2020-11-05'
@@ -177,9 +170,9 @@ chairs:
       subject: '[alto] WGLC for draft-ietf-alto-deployments-11'
       url: https://mailarchive.ietf.org/arch/msg/alto/-YD4bnNOVlYf1e6dm1O7DEka0cM/
   - kind: minutes
-    listed_in: 20
+    listed_in: 23
     first: '2008-07-27'
-    last: '2020-07-27'
+    last: '2021-07-26'
     examples:
     - date: '2008-07-27'
       subject: IETF 72 minutes in the proceedings
@@ -187,9 +180,9 @@ chairs:
     - date: '2008-11-16'
       subject: IETF 73 minutes in the proceedings
       url: https://www.ietf.org/proceedings/73/minutes/alto.html
-    - date: '2020-07-27'
-      subject: '[alto] ALTO Minutes from IETF-108'
-      url: https://mailarchive.ietf.org/arch/msg/alto/o5eL1q9V_ghpXR8Ys-pYxuQRnR4/
+    - date: '2021-07-26'
+      subject: IETF 111 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/111/minutes/minutes-111-alto-00.txt
   - kind: proceedings
     listed_in: 22
     first: '2009-04-22'
@@ -341,12 +334,6 @@ chairs:
     date: '2021-09-21'
     subject: 'WG Action: Rechartered Application-Layer Traffic Optimization (alto)'
     url: https://mailarchive.ietf.org/arch/msg/ietf-announce/fcD6N6m6QStYe0QjHxcAL3wDNYY/
-  - kind: list message
-    date: '2021-12-06'
-    says: end
-    subject: '[alto] New chair!'
-    url: https://mailarchive.ietf.org/arch/msg/alto/817zS6BqZaerVmf7YLRasuF6wqA/
-    excerpt: This frees Jan to step down at his convenience.
   - kind: chair activity
     first: '2015-04-20'
     last: '2020-09-28'
@@ -368,9 +355,9 @@ chairs:
       subject: '[alto] Call for adoption of draft-randriamasy-alto-cost-calendar-05'
       url: https://mailarchive.ietf.org/arch/msg/alto/xFErWArHhpF-0ZVR_1BAhgzRj3k/
   - kind: minutes
-    listed_in: 4
+    listed_in: 10
     first: '2014-11-09'
-    last: '2020-07-27'
+    last: '2022-03-19'
     examples:
     - date: '2014-11-09'
       subject: IETF 91 minutes in the proceedings
@@ -378,9 +365,9 @@ chairs:
     - date: '2015-03-22'
       subject: IETF 92 minutes in the proceedings
       url: https://www.ietf.org/proceedings/92/minutes/minutes-92-alto.txt
-    - date: '2020-07-27'
-      subject: '[alto] ALTO Minutes from IETF-108'
-      url: https://mailarchive.ietf.org/arch/msg/alto/o5eL1q9V_ghpXR8Ys-pYxuQRnR4/
+    - date: '2022-03-19'
+      subject: IETF 113 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/113/minutes/minutes-113-alto-00.txt
   - kind: proceedings
     listed_in: 8
     first: '2015-01-06'
@@ -441,6 +428,20 @@ chairs:
     - date: '2023-03-14'
       subject: '[alto] WGLC for draft-ietf-alto-new-transport (Ends 28/03/2023)'
       url: https://mailarchive.ietf.org/arch/msg/alto/fr8djMcRk_wyYh0MwNGS1PiYFuY/
+  - kind: minutes
+    listed_in: 8
+    first: '2021-03-08'
+    last: '2023-07-22'
+    examples:
+    - date: '2021-03-08'
+      subject: IETF 110 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/110/minutes/minutes-110-alto-00.txt
+    - date: '2021-07-26'
+      subject: IETF 111 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/111/minutes/minutes-111-alto-00.txt
+    - date: '2023-07-22'
+      subject: IETF 117 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/117/minutes/minutes-117-alto-202307272230-00.md
 - person: 112869
   name: Mohamed Boucadair
   status: confirmed
@@ -471,6 +472,20 @@ chairs:
     - date: '2023-04-04'
       subject: '[alto] Proposed Agenda for Interims #2-5'
       url: https://mailarchive.ietf.org/arch/msg/alto/uGdgKHkbZlAQ4JaBoDm__9V6zw4/
+  - kind: minutes
+    listed_in: 5
+    first: '2022-03-19'
+    last: '2023-07-22'
+    examples:
+    - date: '2022-03-19'
+      subject: IETF 113 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/113/minutes/minutes-113-alto-00.txt
+    - date: '2022-07-23'
+      subject: IETF 114 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/114/minutes/minutes-114-alto-00.txt
+    - date: '2023-07-22'
+      subject: IETF 117 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/117/minutes/minutes-117-alto-202307272230-00.md
   - kind: shepherded
     documents:
     - draft-ietf-alto-new-transport
@@ -485,13 +500,39 @@ chairs:
       not_after: '2020-10-14'
     end:
       certainty: between
-      not_before: '2023-07-11'
-      not_after: '2024-01-24'
+      not_before: '2020-12-09'
+      not_after: '2021-03-08'
     notes:
     - 'Start: not listed among the chairs in meeting minutes (2020-07-27)'
     - 'Start: posted an agenda, minutes or interim notice to the group''s list (2020-10-14)'
+    - 'End: posted an agenda, minutes or interim notice to the group''s list (2020-12-09)'
+    - 'End: not listed among the chairs in meeting minutes (2021-03-08)'
+  - start:
+      certainty: between
+      not_before: '2021-11-08'
+      not_after: '2022-03-07'
+    end:
+      certainty: between
+      not_before: '2022-03-25'
+      not_after: '2022-07-23'
+    notes:
+    - 'Start: not listed among the chairs in meeting minutes (2021-11-08)'
+    - 'Start: started a last call or adoption call on the group''s list (2022-03-07)'
+    - 'End: started a last call or adoption call on the group''s list (2022-03-25)'
+    - 'End: not listed among the chairs in meeting minutes (2022-07-23)'
+  - start:
+      certainty: between
+      not_before: '2023-03-25'
+      not_after: '2023-07-11'
+    end:
+      certainty: between
+      not_before: '2023-07-11'
+      not_after: '2023-07-22'
+    notes:
+    - 'Start: not listed among the chairs in meeting minutes (2023-03-25)'
+    - 'Start: posted an agenda, minutes or interim notice to the group''s list (2023-07-11)'
     - 'End: posted an agenda, minutes or interim notice to the group''s list (2023-07-11)'
-    - 'End: the group closed (2024-01-24)'
+    - 'End: not listed among the chairs in meeting minutes (2023-07-22)'
   evidence:
   - kind: chair activity
     first: '2020-10-14'
@@ -514,6 +555,26 @@ chairs:
     date: '2020-07-27'
     subject: '[alto] ALTO Minutes from IETF-108'
     url: https://mailarchive.ietf.org/arch/msg/alto/o5eL1q9V_ghpXR8Ys-pYxuQRnR4/
+  - kind: minutes without them
+    date: '2021-03-08'
+    subject: IETF 110 minutes in the proceedings
+    url: https://www.ietf.org/proceedings/110/minutes/minutes-110-alto-00.txt
+  - kind: minutes without them
+    date: '2021-11-08'
+    subject: IETF 112 minutes in the proceedings
+    url: https://www.ietf.org/proceedings/112/minutes/minutes-112-alto-00.txt
+  - kind: minutes without them
+    date: '2022-07-23'
+    subject: IETF 114 minutes in the proceedings
+    url: https://www.ietf.org/proceedings/114/minutes/minutes-114-alto-00.txt
+  - kind: minutes without them
+    date: '2023-03-25'
+    subject: IETF 116 minutes in the proceedings
+    url: https://www.ietf.org/proceedings/116/minutes/minutes-116-alto-202303270830-00.md
+  - kind: minutes without them
+    date: '2023-07-22'
+    subject: IETF 117 minutes in the proceedings
+    url: https://www.ietf.org/proceedings/117/minutes/minutes-117-alto-202307272230-00.md
   - kind: shepherded
     documents:
     - draft-bw-alto-cost-mode

@@ -59,6 +59,14 @@ chairs:
     - date: '2021-03-15'
       subject: '[Jsonpath] Scheduling our interim meeting'
       url: https://mailarchive.ietf.org/arch/msg/jsonpath/XagGHjAaSy3GL7OgpH0mp34j0Fc/
+  - kind: minutes
+    listed_in: 1
+    first: '2021-03-08'
+    last: '2021-03-08'
+    examples:
+    - date: '2021-03-08'
+      subject: IETF 110 minutes in the proceedings
+      url: https://www.ietf.org/proceedings/110/minutes/minutes-110-jsonpath-00.md
   - kind: shepherded
     documents:
     - draft-ietf-jsonpath-base
