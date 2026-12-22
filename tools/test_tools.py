@@ -548,6 +548,17 @@ class IesgActionTests(DataDirMixin, unittest.TestCase):
         self.assertIn('IESG decisions in its telechat minutes: <a href="https://datatracker.ietf.org/doc/minutes-a/">BOF approved, '
                       '2023-02-01</a>; <a href="https://datatracker.ietf.org/doc/minutes-b/">charter approved as cats, 2023-03-02</a>.', page)
 
+    def test_a_seating_the_secretariat_dated(self):
+        self.write_people(PEOPLE)
+        g = group(acronym="lemonade")
+        g["chairs"][0]["evidence"] = [{"kind": "joined the IESG", "source": "secretariat", "date": "2012-03-28",
+                                       "meeting": "83"}]
+        self.write_group(g, "lemonade")
+        out = self.root / "site"
+        render.Site(cd.load(self.data), out, "example/chairs").build(Path(__file__).parent.parent / "site")
+        self.assertIn("Became an Area Director on 2012-03-28 (first meeting as AD: IETF 83), per the IETF Secretariat",
+                      (out / "groups" / "lemonade.html").read_text())
+
     def test_narrative_minutes_reports_are_evidence(self):
         self.write_people(PEOPLE)
         g = group(acronym="l3vpn")

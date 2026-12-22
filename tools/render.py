@@ -224,7 +224,12 @@ class Site:
                 count = "one" if n == 1 else e(n)
                 items.append(f"<li>Listed as chair in {count} of {what}, {span}" + (f": {examples}" if examples else "") + "</li>")
             elif kind == "joined the IESG":
-                if ev.get("after_meeting"):
+                if ev.get("source") == "secretariat":
+                    items.append(
+                        f"<li>Became an Area Director on {e(ev.get('date'))} (first meeting as AD: IETF {e(ev.get('meeting'))}), per "
+                        "the IETF Secretariat's records. Area Directors usually stop chairing then.</li>"
+                    )
+                elif ev.get("after_meeting"):
                     items.append(
                         f"<li>Joined the IESG after IETF {e(ev['after_meeting'])} ({e(ev.get('after'))}) and by "
                         f"IETF {e(ev.get('by_meeting'))} ({e(ev.get('by'))}). The NomCom usually seats new Area "
