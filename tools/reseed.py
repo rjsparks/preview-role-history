@@ -23,7 +23,11 @@ deleted:
 - people contributors added to people.yaml are kept: people the datatracker
   knows, added by `uuid` (folded into the seed's entry once it has them by
   id, along with chair entries naming them by UUID), and people it doesn't
-  know, added by `key`.
+  know, added by `key`;
+- when the datatracker merges two Person records, the merged-away id is
+  gone but its UUID stays with the survivor (the seed lists it under
+  `merged_uuids`): contributions, confirmations and rejections naming the
+  old id move to the survivor, and the old people.yaml entry goes.
 """
 
 import argparse
@@ -54,13 +58,13 @@ def contributed(entries):
     return {cd.person_key(e): e for e in entries or [] if isinstance(e, dict) and e.get("status") == "contributed"}
 
 
-def merge_chairs(seed_chairs, kept, by_uuid):
+def merge_chairs(seed_chairs, kept, ids):
     """The seed's chairs with contributed entries in place of the seed's for the same person, then the rest.
 
-    A contributed entry that names someone by UUID is the seed's entry for
-    them once the seed has them by id; it then names them by id.
+    ids maps a UUID, or the id of a record merged into another, to the seed's id: a contributed entry
+    naming someone that way is the seed's entry for them, and then names them by id.
     """
-    kept = {by_uuid.get(k, k): ({**e, "person": by_uuid[k]} if k in by_uuid else e) for k, e in kept.items()}
+    kept = {ids.get(k, k): ({**e, "person": ids[k]} if k in ids else e) for k, e in kept.items()}
     out = [kept.pop(cd.person_key(e), e) for e in seed_chairs or []]
     return out + list(kept.values())
 
@@ -73,25 +77,27 @@ def has_contributions(group):
     )
 
 
-def overlay(seed, mine, by_uuid, notes, acronym):
+def overlay(seed, mine, ids, notes, acronym):
     """The seed's group with the contributions in mine applied."""
-    for field in ("overrides", "rejected"):
-        if mine.get(field):
-            seed[field] = mine[field]
+    if mine.get("overrides"):
+        seed["overrides"] = mine["overrides"]
+    if mine.get("rejected"):
+        seed["rejected"] = [{**r, "person": ids[r["person"]]} if isinstance(r, dict) and r.get("person") in ids else r
+                            for r in mine["rejected"]]
     for k, v in (mine.get("overrides") or {}).items():
         seed[k] = v
-    rejected = {r.get("person") for r in mine.get("rejected") or [] if isinstance(r, dict)}
+    rejected = {r.get("person") for r in seed.get("rejected") or [] if isinstance(r, dict)}
     seed["chairs"] = [e for e in seed.get("chairs") or [] if e.get("person") not in rejected]
     by_key = {cd.person_key(e): e for e in seed["chairs"]}
     for e in mine.get("chairs") or []:
         if not isinstance(e, dict) or e.get("status") == "contributed" or not e.get("confirmations"):
             continue
-        key = by_uuid.get(cd.person_key(e), cd.person_key(e))
+        key = ids.get(cd.person_key(e), cd.person_key(e))
         if key in by_key:
             by_key[key]["confirmations"] = list(dict.fromkeys((by_key[key].get("confirmations") or []) + e["confirmations"]))
         else:
             notes.append(f"{acronym}: {e.get('name')} was confirmed but the new seed no longer has them; kept as contributed")
-            seed["chairs"].append({**e, "status": "contributed"})
+            seed["chairs"].append({**e, "status": "contributed", **({"person": key} if isinstance(key, int) else {})})
     return seed
 
 
@@ -104,6 +110,15 @@ def reseed(seed_dir, data_dir, notes=None):
     seeded = {p.stem: load_yaml(p) for p in sorted((seed_dir / "groups").glob("*.yaml"))}
     seed_people = load_yaml(seed_dir / "reference" / "people.yaml") or []
     by_uuid = {str(p["uuid"]): p["id"] for p in seed_people if p.get("uuid")}
+    by_uuid.update({str(u): p["id"] for p in seed_people for u in p.get("merged_uuids") or ()})
+    # Records the datatracker has merged since: an id in people.yaml whose UUID now belongs to another id.
+    merged_away = {}
+    for p in load_yaml(data_dir / "people.yaml") or []:
+        new = by_uuid.get(str(p.get("uuid")))
+        if p.get("id") is not None and new is not None and new != p["id"]:
+            merged_away[p["id"]] = new
+            notes.append(f"{p.get('name')} ({p['id']}) was merged into {new}; what names {p['id']} now names {new}")
+    ids = {**by_uuid, **merged_away}
 
     clashes = []
     result = {}
@@ -118,14 +133,14 @@ def reseed(seed_dir, data_dir, notes=None):
             # Every chair of a contributed group came from contributors, whatever its status says.
             kept = {cd.person_key(e): {**e, "status": "contributed"} for e in mine.get("chairs") or [] if isinstance(e, dict)}
             seed["sources"] = list(dict.fromkeys((seed.get("sources") or []) + (mine.get("sources") or [])))
-        seed = overlay(seed, mine, by_uuid, notes, acronym)
-        seed["chairs"] = merge_chairs(seed.get("chairs"), kept, by_uuid)
+        seed = overlay(seed, mine, ids, notes, acronym)
+        seed["chairs"] = merge_chairs(seed.get("chairs"), kept, ids)
         result[acronym] = seed
     for acronym, mine in current.items():
         if acronym in result or not mine:
             continue
         if mine.get("datatracker") is False:
-            mine["chairs"] = merge_chairs([], {cd.person_key(e): e for e in mine.get("chairs") or []}, by_uuid)
+            mine["chairs"] = merge_chairs([], {cd.person_key(e): e for e in mine.get("chairs") or []}, ids)
             result[acronym] = mine  # still unknown to the datatracker
         elif has_contributions(mine):
             notes.append(f"{acronym}: not in the new seed (renamed or out of scope?); kept for its contributions")
@@ -139,10 +154,13 @@ def reseed(seed_dir, data_dir, notes=None):
     for acronym, data in result.items():
         dump(groups_dir / f"{acronym}.yaml", data)
 
-    people = {p["id"]: p for p in seed_people}
+    # merged_uuids is for reseeding; the survivor's profile is at its primary UUID.
+    people = {p["id"]: {k: v for k, v in p.items() if k != "merged_uuids"} for p in seed_people}
     for p in load_yaml(data_dir / "people.yaml") or []:
         # People contributors added: by UUID (dropped once the seed has them by id) or by key.
         if p.get("id") is None and p.get("uuid") and str(p["uuid"]) in by_uuid:
+            continue
+        if p.get("id") in merged_away:
             continue
         people.setdefault(cd.people_entry_key(p), p)
     dump(data_dir / "people.yaml", [people[k] for k in sorted(people, key=lambda k: (isinstance(k, str), str(k).zfill(12)))])

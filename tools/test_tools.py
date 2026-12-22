@@ -318,6 +318,48 @@ class ReseedTests(DataDirMixin, unittest.TestCase):
         self.assertTrue((self.data / "groups" / "old.yaml").exists())
         self.assertTrue(any("kept for its contributions" in n for n in notes))
 
+    def test_a_merged_record_moves_to_the_survivor(self):
+        # opsec: "Pat Cain" (137805) and "Patrick Cain" (20713), one person in two records; a contributor
+        # rejected 137805 as a chair, then the datatracker merges 137805 into 20713.
+        old_uuid, new_uuid = "11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222"
+        people = PEOPLE + [{"id": 20713, "name": "Patrick Cain", "uuid": new_uuid},
+                           {"id": 137805, "name": "Pat Cain", "uuid": old_uuid}]
+        self.write_people(people)
+        g = group(rejected=[{"person": 137805, "sources": ["issue #5"]}])
+        g["chairs"] = [self.entry(137805, "Pat Cain", status="unconfirmed")]
+        self.write_group(g)
+        newer = group()
+        newer["chairs"] = [{"person": 20713, "name": "Patrick Cain", "status": "unconfirmed",
+                            "periods": [{"start": {"certainty": "approximate", "date": "2004"}, "end": {"certainty": "approximate", "date": "2007"}}]}]
+        merged = PEOPLE + [{"id": 20713, "name": "Patrick Cain", "uuid": new_uuid, "merged_uuids": [old_uuid]}]
+        notes = []
+        self.assertEqual(reseed.reseed(self.seed([newer], merged), self.data, notes), [])
+        kept = yaml.safe_load((self.data / "groups" / "abc.yaml").read_text())
+        self.assertEqual(kept["rejected"][0]["person"], 20713)  # the rejection now names the survivor
+        self.assertEqual(kept["chairs"], [])  # and so it applies to the survivor's entry
+        written = yaml.safe_load((self.data / "people.yaml").read_text())
+        self.assertNotIn(137805, [p.get("id") for p in written])
+        self.assertFalse(any("merged_uuids" in p for p in written))
+        self.assertTrue(any("merged into 20713" in n for n in notes))
+
+    def test_a_confirmation_on_a_merged_record_moves_to_the_survivor(self):
+        old_uuid, new_uuid = "11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222"
+        self.write_people(PEOPLE + [{"id": 20713, "name": "Patrick Cain", "uuid": new_uuid},
+                                    {"id": 137805, "name": "Pat Cain", "uuid": old_uuid}])
+        g = group()
+        g["chairs"] = [{**self.entry(137805, "Pat Cain", status="unconfirmed"), "confirmations": ["issue #6"]},
+                       self.entry(20713, "Patrick Cain")]
+        self.write_group(g)
+        newer = group()
+        newer["chairs"] = [{"person": 20713, "name": "Patrick Cain", "status": "unconfirmed",
+                            "periods": [{"start": {"certainty": "approximate", "date": "2004"}, "end": {"certainty": "approximate", "date": "2007"}}]}]
+        merged = PEOPLE + [{"id": 20713, "name": "Patrick Cain", "uuid": new_uuid, "merged_uuids": [old_uuid]}]
+        self.assertEqual(reseed.reseed(self.seed([newer], merged), self.data), [])
+        kept = yaml.safe_load((self.data / "groups" / "abc.yaml").read_text())
+        # One entry for the person: the contributed one, which carries the confirmation made on the old record.
+        self.assertEqual([(c["person"], c["status"]) for c in kept["chairs"]], [(20713, "contributed")])
+        self.assertEqual(self.problems(), [])
+
     def test_an_acronym_clash_writes_nothing(self):
         self.write_group(group(acronym="sip", name="Simple Internet Protocol", datatracker=False, sources=["x"]))
         clash = group(acronym="sip", name="Session Initiation Protocol")
