@@ -1,5 +1,6 @@
 """Tests for validate.py and render.py: python -m unittest discover tools"""
 
+import json
 import subprocess
 import sys
 import tempfile
@@ -661,6 +662,73 @@ class DescribeTests(unittest.TestCase):
         self.assertEqual(cd.describe_end({"certainty": "between", "not_before": "2011-12-09"}), "after 2011-12-09")
         self.assertEqual(cd.describe_end({"certainty": "group-closed", "date": "2003-12-10"}), "2003-12-10 (group closed)")
         self.assertEqual(cd.describe_end({"certainty": "on-or-before", "date": "2000-03-26"}), "ended by 2000-03-26")
+
+
+BARRY = "c048345f-4b8b-4ce9-9a66-0a142cace561"
+
+
+def ad_term(**overrides):
+    t = {
+        "person": BARRY, "name": "Barry Leiba", "area": "app",
+        "start": {"certainty": "exact", "date": "2012-03-28", "time": "16:30", "zone": "Europe/Paris", "basis": "plenary"},
+        "end": {"certainty": "exact", "date": "2015-05-29", "time": "21:27", "zone": "UTC", "basis": "announcement"},
+        "first_meeting": 83, "last_meeting": 92,
+    }
+    t.update(overrides)
+    return t
+
+
+class AreaDirectorTests(DataDirMixin, unittest.TestCase):
+    def write_ads(self, terms, **top):
+        doc = {"sources": ["IETF Secretariat"], "terms": terms}
+        doc.update(top)
+        (self.data / cd.AREA_DIRECTORS).write_text(json.dumps(doc))
+
+    def test_none_is_fine(self):
+        self.assertEqual(self.problems(), [])
+
+    def test_a_reorganisation_hands_over_at_one_moment(self):
+        art = ad_term(area="art", start=ad_term()["end"], first_meeting=93, last_meeting=None,
+                      end={"certainty": "ongoing"})
+        self.write_ads([ad_term(), art])
+        self.assertEqual(self.problems(), [])
+
+    def test_overlapping_seats(self):
+        # Seated in Brisbane at 17:00 (07:00 UTC) while the last term runs to 22:50 UTC.
+        sec = ad_term(area="sec", end={"certainty": "exact", "date": "2024-03-20", "time": "22:50", "zone": "UTC",
+                                       "basis": "plenary"}, start={"certainty": "exact", "date": "2019-03-27"},
+                      first_meeting=104, last_meeting=119)
+        gen = ad_term(area="gen", start={"certainty": "exact", "date": "2024-03-20", "time": "17:00",
+                                         "zone": "Australia/Brisbane", "basis": "plenary"},
+                      end={"certainty": "ongoing"}, first_meeting=119, last_meeting=None)
+        self.write_ads([sec, gen])
+        self.assertEqual(len([p for p in self.problems() if "overlaps" in p]), 1)
+
+    def test_people_are_named_by_uuid(self):
+        self.write_ads([ad_term(person=1)])
+        self.assertIn("`person` must be the person's datatracker UUID", self.problems()[0])
+
+    def test_times_need_a_real_zone_and_a_basis(self):
+        start = dict(ad_term()["start"], zone="Americas/Dallas", basis="dinner")
+        self.write_ads([ad_term(start=start)])
+        problems = " ".join(self.problems())
+        self.assertIn("`zone` must be a time zone name", problems)
+        self.assertIn("`basis` must be one of", problems)
+
+    def test_last_meeting_goes_with_an_end(self):
+        self.write_ads([ad_term(last_meeting=None)])
+        self.assertIn("`last_meeting` is null exactly when the term is ongoing", self.problems()[0])
+
+    def test_one_name_per_person_and_known_areas(self):
+        self.write_ads([ad_term(), ad_term(name="B. Leiba", area="xyz", start={"certainty": "exact", "date": "2019-03-27"},
+                                           end={"certainty": "exact", "date": "2021-03-10"})])
+        problems = " ".join(self.problems())
+        self.assertIn("use one name", problems)
+        self.assertIn("`area` must be an area acronym", problems)
+
+    def test_not_json(self):
+        (self.data / cd.AREA_DIRECTORS).write_text("{")
+        self.assertIn("not valid JSON", self.problems()[0])
 
 
 if __name__ == "__main__":

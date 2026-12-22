@@ -106,6 +106,15 @@ chairs:
   report one with the "A group that isn't listed" issue form; once its file exists, its page
   takes further chairs and corrections like any other group's.
 - **evidence**: written by the seed extraction. Leave it as it is.
+- **Area Directors.** `data/area-directors.json` lists AD terms from 2004 (IETF 59) on, from
+  the IETF Secretariat's records. It is kept by hand: the seed doesn't write it. Each term
+  names the person by datatracker UUID and gives the `area` acronym, a `start` and `end` in
+  the same form as a chair's period (an ongoing term ends `{"certainty": "ongoing"}`), and
+  `first_meeting` and `last_meeting` (null while serving). A dated bound may carry a `time`
+  (`HH:MM`) with its time `zone` (such as `Europe/Prague`) and a `basis`: `plenary` (NomCom
+  seats ADs at the March plenary), `announcement` (a mid-term appointment or an area
+  reorganisation) or `effective` (a resignation). Changes to the source are listed in
+  `corrections`. A person's terms may meet but not overlap.
 
 Checks run on every pull request. To run them yourself:
 

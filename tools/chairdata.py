@@ -4,6 +4,7 @@ Shared by validate.py and render.py.
 """
 
 import datetime
+import json
 import re
 from pathlib import Path
 
@@ -25,6 +26,17 @@ CERTAINTIES = {
     "group-closed": (),  # date optional: some groups closed without a dated record
     "evidence-only": (),  # start needs not_after, end needs not_before (checked separately)
     "ongoing": (),
+}
+# Area Director terms, maintained by hand (from the secretariat's records); people named by datatracker UUID.
+AREA_DIRECTORS = "area-directors.json"
+# The datatracker's area acronyms (groups of type area), current and concluded.
+AREAS = {"app", "art", "gen", "int", "ipng", "mgt", "ops", "ops-old", "osi", "rai", "rtg", "sap", "sec", "sub", "tsv",
+         "usv", "wit"}
+# What a term's start or end time marks.
+AD_BASES = {
+    "plenary": "the plenary where NomCom seats ADs",
+    "announcement": "an announcement: a mid-term appointment or an area reorganisation",
+    "effective": "the time a resignation took effect",
 }
 CLOSED_STATES = {"conclude", "bof-conc", "abandon", "replaced"}
 # The datatracker's names for its group state slugs (ietf.name GroupStateName), for people to read.
@@ -224,8 +236,10 @@ def is_uncertain(bound, which):
 
 
 class Data:
-    def __init__(self, groups, people, problems, people_path=None):
+    def __init__(self, groups, people, problems, people_path=None, area_directors=None, area_directors_path=None):
         self.people_path = people_path
+        self.area_directors = area_directors  # the parsed area-directors.json, or None if there is none
+        self.area_directors_path = area_directors_path
         self.groups = groups  # acronym -> group dict
         self.people = people  # id -> person dict
         self.problems = problems  # load errors: (path, message)
@@ -298,4 +312,11 @@ def load(data_dir):
         for e in g.get("chairs") or []:
             if isinstance(e, dict) and isinstance(e.get("person"), str) and e["person"] in by_uuid:
                 e["person"] = by_uuid[e["person"]]
-    return Data(groups, people, problems, people_path)
+    area_directors = None
+    ad_path = data_dir / AREA_DIRECTORS
+    if ad_path.exists():
+        try:
+            area_directors = json.loads(ad_path.read_text(encoding="utf-8"))
+        except ValueError as err:
+            problems.append((ad_path, f"not valid JSON: {err}"))
+    return Data(groups, people, problems, people_path, area_directors, ad_path)

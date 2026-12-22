@@ -17,6 +17,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import yaml
 
@@ -186,6 +187,112 @@ def check(data):
                 if b1 is not None and a2 < b1:
                     shown = "present" if b1 == datetime.date.max else b1
                     bad(f"{where}: periods overlap (one runs {a1} to {shown}, the next starts {a2}); merge them")
+    problems += check_area_directors(data)
+    return problems
+
+
+TIME = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
+
+
+def ad_moment(bound):
+    """The instant a term bound marks, as UTC, when it has a time; else None."""
+    if bound.get("certainty") != "exact" or not bound.get("time"):
+        return None
+    day = datetime.date.fromisoformat(str(bound["date"]))
+    hour, minute = map(int, bound["time"].split(":"))
+    local = datetime.datetime.combine(day, datetime.time(hour, minute), ZoneInfo(bound["zone"]))
+    return local.astimezone(datetime.timezone.utc)
+
+
+def check_area_directors(data):
+    """Problems in data/area-directors.json, if there is one."""
+    ad = data.area_directors
+    if ad is None:
+        return []
+    path = data.area_directors_path
+    problems = []
+
+    def bad(msg):
+        problems.append((path, msg))
+
+    if not isinstance(ad, dict) or not isinstance(ad.get("terms"), list):
+        return [(path, "must be an object with a `terms` list")]
+    if not _string_list(ad.get("sources")):
+        bad("needs a `sources` list saying where the terms come from")
+    for problem in _link_problems(ad, "area-directors"):
+        bad(problem)
+    names = {}
+    spans = {}
+    for i, t in enumerate(ad["terms"]):
+        where = f"terms[{i}] ({t.get('name', '?')})" if isinstance(t, dict) else f"terms[{i}]"
+        if not isinstance(t, dict):
+            bad(f"{where}: must be an object")
+            continue
+        uuid = t.get("person")
+        if not (isinstance(uuid, str) and cd.is_uuid(uuid)):
+            bad(f"{where}: `person` must be the person's datatracker UUID")
+            uuid = None
+        if not (isinstance(t.get("name"), str) and t["name"].strip()):
+            bad(f"{where}: needs a `name`")
+        elif uuid:
+            if names.setdefault(uuid, t["name"]) != t["name"]:
+                bad(f"{where}: person {uuid} is named {names[uuid]!r} elsewhere; use one name")
+        if t.get("area") not in cd.AREAS:
+            bad(f"{where}: `area` must be an area acronym ({', '.join(sorted(cd.AREAS))})")
+        if "notes" in t and not (isinstance(t["notes"], str) and t["notes"].strip()):
+            bad(f"{where}: `notes` must be text; leave it out if there is none")
+        ok = True
+        for which in ("start", "end"):
+            b = t.get(which)
+            msgs = check_bound(b, which)
+            if not msgs and b.get("certainty") == "group-closed":
+                msgs = ["`group-closed` is for chairs; an area's end is a date"]
+            if not msgs and b.get("time") is not None:
+                if b.get("certainty") != "exact":
+                    msgs.append("a `time` needs `certainty: exact`")
+                if not (isinstance(b["time"], str) and TIME.match(b["time"])):
+                    msgs.append(f"`time` must be written HH:MM, not {b['time']!r}")
+                try:
+                    ZoneInfo(str(b.get("zone")))
+                except (ZoneInfoNotFoundError, ValueError):
+                    msgs.append(f"`zone` must be a time zone name such as Europe/Prague, not {b.get('zone')!r}")
+                if b.get("basis") not in cd.AD_BASES:
+                    msgs.append(f"`basis` must be one of {', '.join(cd.AD_BASES)}")
+            elif not msgs and any(k in b for k in ("zone", "basis")):
+                msgs.append("`zone` and `basis` go with a `time`")
+            for msg in msgs:
+                bad(f"{where} {which}: {msg}")
+                ok = False
+        meetings = [t.get("first_meeting"), t.get("last_meeting")]
+        if not isinstance(meetings[0], int) or not (meetings[1] is None or isinstance(meetings[1], int)):
+            bad(f"{where}: `first_meeting` must be a meeting number, and `last_meeting` one or null")
+        elif ok and (meetings[1] is None) != (t["end"].get("certainty") == "ongoing"):
+            bad(f"{where}: `last_meeting` is null exactly when the term is ongoing")
+        elif meetings[1] is not None and meetings[1] < meetings[0]:
+            bad(f"{where}: `last_meeting` is before `first_meeting`")
+        if not ok:
+            continue
+        s, e = ad_moment(t["start"]), ad_moment(t["end"])
+        if s and e and e <= s:
+            bad(f"{where}: ends before it starts")
+        elif not (s and e) and cd.earliest_start(t["start"]) and cd.latest_end(t["end"]) \
+                and cd.latest_end(t["end"]) < cd.earliest_start(t["start"]):
+            bad(f"{where}: ends before it starts")
+        if uuid:
+            # An untimed bound is its day anywhere on Earth: only certain overlaps are reported.
+            first, last = cd.firm_start(t["start"]), cd.firm_end(t["end"])
+            if s is None and first:
+                s = datetime.datetime.combine(first, datetime.time(12), datetime.timezone.utc) + datetime.timedelta(days=1)
+            if e is None and last and last != datetime.date.max:
+                e = datetime.datetime.combine(last, datetime.time(10), datetime.timezone.utc) - datetime.timedelta(days=1)
+            if s and (e or last == datetime.date.max):  # an end known only loosely can't show an overlap
+                spans.setdefault(uuid, []).append((s, e, where))
+    # One seat at a time: a term may begin the moment the last one ended (APP into ART), not before.
+    for terms in spans.values():
+        terms.sort(key=lambda x: x[0])
+        for (s1, e1, w1), (s2, _, w2) in zip(terms, terms[1:]):
+            if e1 is None or s2 < e1:
+                bad(f"{w2}: overlaps {w1}")
     return problems
 
 
@@ -301,7 +408,8 @@ def main(argv=None):
     if problems:
         print(f"{len(problems)} problem(s) found.")
         return 1
-    print(f"OK: {len(data.groups)} groups, {len(data.people)} people.")
+    ads = len(data.area_directors["terms"]) if data.area_directors else 0
+    print(f"OK: {len(data.groups)} groups, {len(data.people)} people, {ads} AD terms.")
     return 0
 
 

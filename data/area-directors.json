@@ -1,0 +1,1846 @@
+{
+  "about": "Area Director terms, from 2004 (IETF 59). Times are local to the zone given; `basis` says what the time marks: the plenary where NomCom seats ADs, an announcement (mid-term appointments and area reorganisations), or the date a resignation took effect.",
+  "sources": [
+    "IETF Secretariat, AD start and end dates, checked; received 2026-12-21."
+  ],
+  "corrections": [
+    "Barry Leiba, Applications: First meeting 84 corrected to 83: seated with the rest of the 2012 IESG (https://datatracker.ietf.org/nomcom/ann/3318/). Last meeting 93 corrected to 92: APP was folded into ART on 2015-05-29 (https://mailarchive.ietf.org/arch/msg/ietf-announce/kDTO0PrzNe7v1qp05uDBCviCdhg/).",
+    "Barry Leiba, Applications and Real-Time: Start time, blank in the source, is that of the ART announcement (https://mailarchive.ietf.org/arch/msg/ietf-announce/kDTO0PrzNe7v1qp05uDBCviCdhg/).",
+    "Alissa Cooper, Real-time Applications and Infrastructure: Last meeting 93 corrected to 92: RAI was folded into ART on 2015-05-29 (https://mailarchive.ietf.org/arch/msg/ietf-announce/kDTO0PrzNe7v1qp05uDBCviCdhg/).",
+    "Roman Danyliw, Security: End time 22:50 UTC (IETF 107's plenary) corrected to 17:00 Australia/Brisbane, the IETF 119 plenary where the other 2024 terms changed over and his General term began."
+  ],
+  "terms": [
+    {
+      "person": "cec101a3-89fd-4587-a24b-c3fe602c97bf",
+      "name": "Scott Hollenbeck",
+      "area": "app",
+      "start": {
+        "certainty": "exact",
+        "date": "2004-03-03",
+        "time": "19:30",
+        "zone": "Asia/Seoul",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2006-03-22",
+        "time": "17:00",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "first_meeting": 59,
+      "last_meeting": 65
+    },
+    {
+      "person": "5f3d2925-af21-43dc-bd07-ff885df7ec1f",
+      "name": "Sam Hartman",
+      "area": "sec",
+      "start": {
+        "certainty": "exact",
+        "date": "2004-11-08",
+        "time": "13:44",
+        "zone": "UTC",
+        "basis": "announcement"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2008-03-12",
+        "time": "17:00",
+        "zone": "America/New_York",
+        "basis": "plenary"
+      },
+      "first_meeting": 61,
+      "last_meeting": 71,
+      "notes": "Mid-term replacement for Steve Bellovin. Term starts at time of announcement"
+    },
+    {
+      "person": "d7c5760d-426f-4107-8666-c9b906603665",
+      "name": "Brian E. Carpenter",
+      "area": "gen",
+      "start": {
+        "certainty": "exact",
+        "date": "2005-03-09",
+        "time": "19:30",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2007-03-21",
+        "time": "17:00",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "first_meeting": 62,
+      "last_meeting": 68,
+      "notes": "IETF Chair."
+    },
+    {
+      "person": "27a91d4d-6c88-4140-a8a0-43bf32342aa3",
+      "name": "Mark Townsley",
+      "area": "int",
+      "start": {
+        "certainty": "exact",
+        "date": "2005-03-09",
+        "time": "19:30",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2009-03-25",
+        "time": "16:00",
+        "zone": "America/Los_Angeles",
+        "basis": "plenary"
+      },
+      "first_meeting": 62,
+      "last_meeting": 74
+    },
+    {
+      "person": "168c8fe7-e17d-447a-aaf7-dd7c9d16866e",
+      "name": "Lisa M. Dusseault",
+      "area": "app",
+      "start": {
+        "certainty": "exact",
+        "date": "2006-03-22",
+        "time": "17:00",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2010-03-24",
+        "time": "16:30",
+        "zone": "America/Los_Angeles",
+        "basis": "plenary"
+      },
+      "first_meeting": 65,
+      "last_meeting": 77
+    },
+    {
+      "person": "c941733f-4718-4586-be9b-5a2c4d217223",
+      "name": "Jari Arkko",
+      "area": "int",
+      "start": {
+        "certainty": "exact",
+        "date": "2006-03-22",
+        "time": "17:00",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2012-03-28",
+        "time": "16:30",
+        "zone": "Europe/Paris",
+        "basis": "plenary"
+      },
+      "first_meeting": 65,
+      "last_meeting": 83
+    },
+    {
+      "person": "e9d763c1-5f97-4f1e-ad60-1696dd0c81ee",
+      "name": "Dan Romascanu",
+      "area": "ops",
+      "start": {
+        "certainty": "exact",
+        "date": "2006-03-22",
+        "time": "17:00",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2012-03-28",
+        "time": "16:30",
+        "zone": "Europe/Paris",
+        "basis": "plenary"
+      },
+      "first_meeting": 65,
+      "last_meeting": 83
+    },
+    {
+      "person": "7cd35b23-2eeb-4d45-bcbc-f6c5599763e4",
+      "name": "Cullen Fluffy Jennings",
+      "area": "rai",
+      "start": {
+        "certainty": "exact",
+        "date": "2006-03-22",
+        "time": "17:00",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2010-03-24",
+        "time": "16:30",
+        "zone": "America/Los_Angeles",
+        "basis": "plenary"
+      },
+      "first_meeting": 65,
+      "last_meeting": 77,
+      "notes": "RAI Area created March 2006"
+    },
+    {
+      "person": "dc6bba1e-0bd2-4f2c-8f99-fc5fced69630",
+      "name": "Jon Peterson",
+      "area": "rai",
+      "start": {
+        "certainty": "exact",
+        "date": "2006-03-22",
+        "time": "17:00",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2009-03-25",
+        "time": "16:00",
+        "zone": "America/Los_Angeles",
+        "basis": "plenary"
+      },
+      "first_meeting": 65,
+      "last_meeting": 74,
+      "notes": "RAI Area created March 2006"
+    },
+    {
+      "person": "0fdc67be-f1ce-4691-8788-8b94acb5b43e",
+      "name": "Ross Callon",
+      "area": "rtg",
+      "start": {
+        "certainty": "exact",
+        "date": "2006-03-22",
+        "time": "17:00",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2010-03-24",
+        "time": "16:30",
+        "zone": "America/Los_Angeles",
+        "basis": "plenary"
+      },
+      "first_meeting": 65,
+      "last_meeting": 77
+    },
+    {
+      "person": "5f065c18-439d-4462-81b0-7647979d946c",
+      "name": "Lars Eggert",
+      "area": "tsv",
+      "start": {
+        "certainty": "exact",
+        "date": "2006-03-22",
+        "time": "17:00",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2011-03-30",
+        "time": "16:30",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "first_meeting": 65,
+      "last_meeting": 80,
+      "notes": "Appointed to fill remainder of Jon Peterson's TSV term"
+    },
+    {
+      "person": "75f073ee-7095-4999-97c2-9aff7f4d0aec",
+      "name": "Magnus Westerlund",
+      "area": "tsv",
+      "start": {
+        "certainty": "exact",
+        "date": "2006-03-22",
+        "time": "17:00",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2010-03-24",
+        "time": "16:30",
+        "zone": "America/Los_Angeles",
+        "basis": "plenary"
+      },
+      "first_meeting": 65,
+      "last_meeting": 77
+    },
+    {
+      "person": "fd0e510b-bd9f-4b41-833b-25832403d250",
+      "name": "Chris Newman",
+      "area": "app",
+      "start": {
+        "certainty": "exact",
+        "date": "2007-03-21",
+        "time": "17:00",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2009-03-25",
+        "time": "16:00",
+        "zone": "America/Los_Angeles",
+        "basis": "plenary"
+      },
+      "first_meeting": 68,
+      "last_meeting": 74
+    },
+    {
+      "person": "aecdfa74-4d71-4932-ac5d-a840a0528216",
+      "name": "Russ Housley",
+      "area": "gen",
+      "start": {
+        "certainty": "exact",
+        "date": "2007-03-21",
+        "time": "17:00",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2013-03-13",
+        "time": "17:40",
+        "zone": "America/New_York",
+        "basis": "plenary"
+      },
+      "first_meeting": 68,
+      "last_meeting": 86,
+      "notes": "IETF Chair."
+    },
+    {
+      "person": "efc4fa95-2e03-4af1-8d20-b0c07d1bf356",
+      "name": "Ron Bonica",
+      "area": "ops",
+      "start": {
+        "certainty": "exact",
+        "date": "2007-03-21",
+        "time": "17:00",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2013-03-13",
+        "time": "17:40",
+        "zone": "America/New_York",
+        "basis": "plenary"
+      },
+      "first_meeting": 68,
+      "last_meeting": 86
+    },
+    {
+      "person": "a53601f1-5014-4d64-b0b1-9147fdc223a0",
+      "name": "David Ward",
+      "area": "rtg",
+      "start": {
+        "certainty": "exact",
+        "date": "2007-03-21",
+        "time": "17:00",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2009-03-25",
+        "time": "16:00",
+        "zone": "America/Los_Angeles",
+        "basis": "plenary"
+      },
+      "first_meeting": 68,
+      "last_meeting": 74
+    },
+    {
+      "person": "8c7a9109-8f69-4575-9695-166184e55f90",
+      "name": "Tim Polk",
+      "area": "sec",
+      "start": {
+        "certainty": "exact",
+        "date": "2007-03-21",
+        "time": "17:00",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2011-03-30",
+        "time": "16:30",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "first_meeting": 68,
+      "last_meeting": 80
+    },
+    {
+      "person": "46b282e2-6d35-493b-aed1-eaba450fd9db",
+      "name": "Pasi Eronen",
+      "area": "sec",
+      "start": {
+        "certainty": "exact",
+        "date": "2008-03-12",
+        "time": "17:00",
+        "zone": "America/New_York",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2010-03-24",
+        "time": "16:30",
+        "zone": "America/Los_Angeles",
+        "basis": "plenary"
+      },
+      "first_meeting": 71,
+      "last_meeting": 77
+    },
+    {
+      "person": "796bbb34-9409-4109-bfdb-4b7d7e4e735d",
+      "name": "Alexey Melnikov",
+      "area": "app",
+      "start": {
+        "certainty": "exact",
+        "date": "2009-03-25",
+        "time": "16:00",
+        "zone": "America/Los_Angeles",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2011-03-30",
+        "time": "16:30",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "first_meeting": 74,
+      "last_meeting": 80
+    },
+    {
+      "person": "b9764b7d-ac79-4688-8e8e-2f11bbdd84e1",
+      "name": "Ralph Droms",
+      "area": "int",
+      "start": {
+        "certainty": "exact",
+        "date": "2009-03-25",
+        "time": "16:00",
+        "zone": "America/Los_Angeles",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2013-03-13",
+        "time": "17:40",
+        "zone": "America/New_York",
+        "basis": "plenary"
+      },
+      "first_meeting": 74,
+      "last_meeting": 86
+    },
+    {
+      "person": "5678516b-8eb8-4aee-8200-f46caaa08e7f",
+      "name": "Robert Sparks",
+      "area": "rai",
+      "start": {
+        "certainty": "exact",
+        "date": "2009-03-25",
+        "time": "16:00",
+        "zone": "America/Los_Angeles",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2013-03-13",
+        "time": "17:40",
+        "zone": "America/New_York",
+        "basis": "plenary"
+      },
+      "first_meeting": 74,
+      "last_meeting": 86
+    },
+    {
+      "person": "95454074-c258-45ce-9af3-ed1daf6e7dea",
+      "name": "Adrian Farrel",
+      "area": "rtg",
+      "start": {
+        "certainty": "exact",
+        "date": "2009-03-25",
+        "time": "16:00",
+        "zone": "America/Los_Angeles",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2015-03-25",
+        "time": "16:40",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "first_meeting": 74,
+      "last_meeting": 92
+    },
+    {
+      "person": "91c0e028-2452-42cd-90d5-8d42d375a861",
+      "name": "Peter Saint-Andre",
+      "area": "app",
+      "start": {
+        "certainty": "exact",
+        "date": "2010-03-24",
+        "time": "16:30",
+        "zone": "America/Los_Angeles",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2012-03-28",
+        "time": "16:30",
+        "zone": "Europe/Paris",
+        "basis": "plenary"
+      },
+      "first_meeting": 77,
+      "last_meeting": 83
+    },
+    {
+      "person": "be15a293-fdb4-4615-88cc-90600229f310",
+      "name": "Gonzalo Camarillo",
+      "area": "rai",
+      "start": {
+        "certainty": "exact",
+        "date": "2010-03-24",
+        "time": "16:30",
+        "zone": "America/Los_Angeles",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2014-03-05",
+        "time": "17:50",
+        "zone": "Europe/London",
+        "basis": "plenary"
+      },
+      "first_meeting": 77,
+      "last_meeting": 89
+    },
+    {
+      "person": "67fdb560-a4ae-4ad3-82ee-61cc9a558a84",
+      "name": "Stewart Bryant",
+      "area": "rtg",
+      "start": {
+        "certainty": "exact",
+        "date": "2010-03-24",
+        "time": "16:30",
+        "zone": "America/Los_Angeles",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2014-03-05",
+        "time": "17:50",
+        "zone": "Europe/London",
+        "basis": "plenary"
+      },
+      "first_meeting": 77,
+      "last_meeting": 89
+    },
+    {
+      "person": "c9815159-6891-4c03-ad1f-79bbbe24c5b3",
+      "name": "Sean Turner",
+      "area": "sec",
+      "start": {
+        "certainty": "exact",
+        "date": "2010-03-24",
+        "time": "16:30",
+        "zone": "America/Los_Angeles",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2014-03-05",
+        "time": "17:50",
+        "zone": "Europe/London",
+        "basis": "plenary"
+      },
+      "first_meeting": 77,
+      "last_meeting": 89
+    },
+    {
+      "person": "de124dc4-f447-4adc-8e1c-ed60c92e44fd",
+      "name": "David Harrington",
+      "area": "tsv",
+      "start": {
+        "certainty": "exact",
+        "date": "2010-03-24",
+        "time": "16:30",
+        "zone": "America/Los_Angeles",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2012-03-28",
+        "time": "16:30",
+        "zone": "Europe/Paris",
+        "basis": "plenary"
+      },
+      "first_meeting": 77,
+      "last_meeting": 83
+    },
+    {
+      "person": "7cd0d930-04ad-486f-99c8-c9bb46f99192",
+      "name": "Pete Resnick",
+      "area": "app",
+      "start": {
+        "certainty": "exact",
+        "date": "2011-03-30",
+        "time": "16:30",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2015-03-25",
+        "time": "16:40",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "first_meeting": 80,
+      "last_meeting": 92
+    },
+    {
+      "person": "b59b08cd-08c1-4922-a558-68eb0423b52d",
+      "name": "Stephen Farrell",
+      "area": "sec",
+      "start": {
+        "certainty": "exact",
+        "date": "2011-03-30",
+        "time": "16:30",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2017-03-29",
+        "time": "15:30",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "first_meeting": 80,
+      "last_meeting": 98
+    },
+    {
+      "person": "fb859ee3-2144-412d-b7ce-5b0397e4ba52",
+      "name": "Wesley Eddy",
+      "area": "tsv",
+      "start": {
+        "certainty": "exact",
+        "date": "2011-03-30",
+        "time": "16:30",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2013-03-13",
+        "time": "17:40",
+        "zone": "America/New_York",
+        "basis": "plenary"
+      },
+      "first_meeting": 80,
+      "last_meeting": 86
+    },
+    {
+      "person": "c048345f-4b8b-4ce9-9a66-0a142cace561",
+      "name": "Barry Leiba",
+      "area": "app",
+      "start": {
+        "certainty": "exact",
+        "date": "2012-03-28",
+        "time": "16:30",
+        "zone": "Europe/Paris",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2015-05-29",
+        "time": "21:27",
+        "zone": "UTC",
+        "basis": "announcement"
+      },
+      "first_meeting": 83,
+      "last_meeting": 92,
+      "notes": "APP folded into new ART Area 2015"
+    },
+    {
+      "person": "8db4c876-6960-4517-a053-ff27af4a3068",
+      "name": "Brian Haberman",
+      "area": "int",
+      "start": {
+        "certainty": "exact",
+        "date": "2012-03-28",
+        "time": "16:30",
+        "zone": "Europe/Paris",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2016-04-06",
+        "time": "17:40",
+        "zone": "America/Argentina/Buenos_Aires",
+        "basis": "plenary"
+      },
+      "first_meeting": 83,
+      "last_meeting": 95
+    },
+    {
+      "person": "e3386359-4f87-464f-93f6-aff2cc003c70",
+      "name": "Benoît Claise",
+      "area": "ops",
+      "start": {
+        "certainty": "exact",
+        "date": "2012-03-28",
+        "time": "16:30",
+        "zone": "Europe/Paris",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2018-03-21",
+        "time": "17:10",
+        "zone": "Europe/London",
+        "basis": "plenary"
+      },
+      "first_meeting": 83,
+      "last_meeting": 101
+    },
+    {
+      "person": "aba95ff5-11b6-465b-a277-84b3a62114a6",
+      "name": "Martin Stiemerling",
+      "area": "tsv",
+      "start": {
+        "certainty": "exact",
+        "date": "2012-03-28",
+        "time": "16:30",
+        "zone": "Europe/Paris",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2016-04-06",
+        "time": "17:40",
+        "zone": "America/Argentina/Buenos_Aires",
+        "basis": "plenary"
+      },
+      "first_meeting": 83,
+      "last_meeting": 95
+    },
+    {
+      "person": "c941733f-4718-4586-be9b-5a2c4d217223",
+      "name": "Jari Arkko",
+      "area": "gen",
+      "start": {
+        "certainty": "exact",
+        "date": "2013-03-13",
+        "time": "17:40",
+        "zone": "America/New_York",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2017-03-29",
+        "time": "15:30",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "first_meeting": 86,
+      "last_meeting": 98,
+      "notes": "IETF Chair."
+    },
+    {
+      "person": "4f8eb369-0731-4df7-ab8d-cb61cf6c5efc",
+      "name": "Ted Lemon",
+      "area": "int",
+      "start": {
+        "certainty": "exact",
+        "date": "2013-03-13",
+        "time": "17:40",
+        "zone": "America/New_York",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2015-03-25",
+        "time": "16:40",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "first_meeting": 86,
+      "last_meeting": 92
+    },
+    {
+      "person": "3466d623-5774-4063-9e97-b6155878ab74",
+      "name": "Joel Jaeggli",
+      "area": "ops",
+      "start": {
+        "certainty": "exact",
+        "date": "2013-03-13",
+        "time": "17:40",
+        "zone": "America/New_York",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2017-03-29",
+        "time": "15:30",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "first_meeting": 86,
+      "last_meeting": 98
+    },
+    {
+      "person": "5031c329-3f7a-416e-97e2-09e10b554bad",
+      "name": "Richard Barnes",
+      "area": "rai",
+      "start": {
+        "certainty": "exact",
+        "date": "2013-03-13",
+        "time": "17:40",
+        "zone": "America/New_York",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2015-03-25",
+        "time": "16:40",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "first_meeting": 86,
+      "last_meeting": 92
+    },
+    {
+      "person": "ff8c67fd-1e8a-4a9b-bd1e-e37576e5e46a",
+      "name": "Spencer Dawkins",
+      "area": "tsv",
+      "start": {
+        "certainty": "exact",
+        "date": "2013-05-02",
+        "time": "18:43",
+        "zone": "UTC",
+        "basis": "announcement"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2019-03-27",
+        "time": "17:10",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "first_meeting": 87,
+      "last_meeting": 104,
+      "notes": "mid-term appointment, term starts at time of appointment (NomCom initially unable to fill role)"
+    },
+    {
+      "person": "a20960c2-f239-4e20-8fd4-92edb039fb3a",
+      "name": "Alissa Cooper",
+      "area": "rai",
+      "start": {
+        "certainty": "exact",
+        "date": "2014-03-05",
+        "time": "17:50",
+        "zone": "Europe/London",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2015-05-29",
+        "time": "21:27",
+        "zone": "UTC",
+        "basis": "announcement"
+      },
+      "first_meeting": 89,
+      "last_meeting": 92,
+      "notes": "RAI folded into new ART Area 2015"
+    },
+    {
+      "person": "92aee401-48df-42dc-bf29-4c47ff6573c2",
+      "name": "Alia Atlas",
+      "area": "rtg",
+      "start": {
+        "certainty": "exact",
+        "date": "2014-03-05",
+        "time": "17:50",
+        "zone": "Europe/London",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2018-03-21",
+        "time": "17:10",
+        "zone": "Europe/London",
+        "basis": "plenary"
+      },
+      "first_meeting": 89,
+      "last_meeting": 101
+    },
+    {
+      "person": "02d74365-2ae7-4cea-b2c8-bf8e34bc5465",
+      "name": "Kathleen Moriarty",
+      "area": "sec",
+      "start": {
+        "certainty": "exact",
+        "date": "2014-03-05",
+        "time": "17:50",
+        "zone": "Europe/London",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2018-03-21",
+        "time": "17:10",
+        "zone": "Europe/London",
+        "basis": "plenary"
+      },
+      "first_meeting": 89,
+      "last_meeting": 101
+    },
+    {
+      "person": "e2272bc8-298a-4bef-bacb-10d22aa7484e",
+      "name": "Ben Campbell",
+      "area": "art",
+      "start": {
+        "certainty": "exact",
+        "date": "2015-03-25",
+        "time": "16:40",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2019-03-27",
+        "time": "17:10",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "first_meeting": 92,
+      "last_meeting": 104
+    },
+    {
+      "person": "83dea186-89ad-49dd-be79-da915d981a7e",
+      "name": "Terry Manderson",
+      "area": "int",
+      "start": {
+        "certainty": "exact",
+        "date": "2015-03-25",
+        "time": "16:40",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2019-03-27",
+        "time": "17:10",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "first_meeting": 92,
+      "last_meeting": 104
+    },
+    {
+      "person": "0769d17d-aa3f-47fc-b3f4-e7072eb5f3ed",
+      "name": "Alvaro Retana",
+      "area": "rtg",
+      "start": {
+        "certainty": "exact",
+        "date": "2015-03-25",
+        "time": "16:40",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2023-03-29",
+        "time": "17:30",
+        "zone": "Asia/Tokyo",
+        "basis": "plenary"
+      },
+      "first_meeting": 92,
+      "last_meeting": 116
+    },
+    {
+      "person": "dc48c989-663f-4ec0-8f7f-3195b1dbe9db",
+      "name": "Deborah Brungard",
+      "area": "rtg",
+      "start": {
+        "certainty": "exact",
+        "date": "2015-03-25",
+        "time": "16:40",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2021-03-10",
+        "time": "17:00",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "first_meeting": 92,
+      "last_meeting": 110
+    },
+    {
+      "person": "a20960c2-f239-4e20-8fd4-92edb039fb3a",
+      "name": "Alissa Cooper",
+      "area": "art",
+      "start": {
+        "certainty": "exact",
+        "date": "2015-05-29",
+        "time": "21:27",
+        "zone": "UTC",
+        "basis": "announcement"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2017-03-29",
+        "time": "15:30",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "first_meeting": 93,
+      "last_meeting": 98,
+      "notes": "ART Area created from APP and RAI in 2015, time given is when it was announced"
+    },
+    {
+      "person": "c048345f-4b8b-4ce9-9a66-0a142cace561",
+      "name": "Barry Leiba",
+      "area": "art",
+      "start": {
+        "certainty": "exact",
+        "date": "2015-05-29",
+        "time": "21:27",
+        "zone": "UTC",
+        "basis": "announcement"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2017-03-29",
+        "time": "15:30",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "first_meeting": 93,
+      "last_meeting": 98,
+      "notes": "ART Area created from APP and RAI in 2015, time given is when it was announced"
+    },
+    {
+      "person": "796bbb34-9409-4109-bfdb-4b7d7e4e735d",
+      "name": "Alexey Melnikov",
+      "area": "art",
+      "start": {
+        "certainty": "exact",
+        "date": "2016-04-06",
+        "time": "17:40",
+        "zone": "America/Argentina/Buenos_Aires",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2020-03-25",
+        "time": "22:50",
+        "zone": "UTC",
+        "basis": "plenary"
+      },
+      "first_meeting": 95,
+      "last_meeting": 107
+    },
+    {
+      "person": "fd8e372b-e1d6-402a-9029-ff4ba7f89b55",
+      "name": "Suresh Krishnan",
+      "area": "int",
+      "start": {
+        "certainty": "exact",
+        "date": "2016-04-06",
+        "time": "17:40",
+        "zone": "America/Argentina/Buenos_Aires",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2020-03-25",
+        "time": "22:50",
+        "zone": "UTC",
+        "basis": "plenary"
+      },
+      "first_meeting": 95,
+      "last_meeting": 107
+    },
+    {
+      "person": "b29a8a7b-7059-40dd-a552-fad916dbc47a",
+      "name": "Mirja Kühlewind",
+      "area": "tsv",
+      "start": {
+        "certainty": "exact",
+        "date": "2016-04-06",
+        "time": "17:40",
+        "zone": "America/Argentina/Buenos_Aires",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2020-03-25",
+        "time": "22:50",
+        "zone": "UTC",
+        "basis": "plenary"
+      },
+      "first_meeting": 95,
+      "last_meeting": 107
+    },
+    {
+      "person": "bbcd020d-cd3f-40f1-ad00-dc5914f45e33",
+      "name": "Adam Roach",
+      "area": "art",
+      "start": {
+        "certainty": "exact",
+        "date": "2017-03-29",
+        "time": "15:30",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2020-03-25",
+        "time": "22:50",
+        "zone": "UTC",
+        "basis": "plenary"
+      },
+      "first_meeting": 98,
+      "last_meeting": 107,
+      "notes": "Filling in remainder of Alissa's ART term"
+    },
+    {
+      "person": "a20960c2-f239-4e20-8fd4-92edb039fb3a",
+      "name": "Alissa Cooper",
+      "area": "gen",
+      "start": {
+        "certainty": "exact",
+        "date": "2017-03-29",
+        "time": "15:30",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2021-03-10",
+        "time": "17:00",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "first_meeting": 98,
+      "last_meeting": 110,
+      "notes": "IETF Chair."
+    },
+    {
+      "person": "9aac5943-4965-49b9-9b2b-913ced1e0b79",
+      "name": "Warren Kumari",
+      "area": "ops",
+      "start": {
+        "certainty": "exact",
+        "date": "2017-03-29",
+        "time": "15:30",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2025-03-19",
+        "time": "17:00",
+        "zone": "Asia/Bangkok",
+        "basis": "plenary"
+      },
+      "first_meeting": 98,
+      "last_meeting": 122
+    },
+    {
+      "person": "4298fd48-1dbb-4f9a-bc5b-f31627bcd8fb",
+      "name": "Eric Rescorla",
+      "area": "sec",
+      "start": {
+        "certainty": "exact",
+        "date": "2017-03-29",
+        "time": "15:30",
+        "zone": "America/Chicago",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2019-03-27",
+        "time": "17:10",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "first_meeting": 98,
+      "last_meeting": 104
+    },
+    {
+      "person": "eedab7f1-5ae2-42ff-8f3c-87c26e73060d",
+      "name": "Ignas Bagdonas",
+      "area": "ops",
+      "start": {
+        "certainty": "exact",
+        "date": "2018-03-21",
+        "time": "17:10",
+        "zone": "Europe/London",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2020-03-25",
+        "time": "22:50",
+        "zone": "UTC",
+        "basis": "plenary"
+      },
+      "first_meeting": 101,
+      "last_meeting": 107
+    },
+    {
+      "person": "d7e657af-a114-4550-917e-ed2a976aa739",
+      "name": "Martin Vigoureux",
+      "area": "rtg",
+      "start": {
+        "certainty": "exact",
+        "date": "2018-03-21",
+        "time": "17:10",
+        "zone": "Europe/London",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2022-03-23",
+        "time": "17:00",
+        "zone": "Europe/Vienna",
+        "basis": "plenary"
+      },
+      "first_meeting": 101,
+      "last_meeting": 113
+    },
+    {
+      "person": "281ed652-4679-4986-a143-ea4eec694806",
+      "name": "Benjamin Kaduk",
+      "area": "sec",
+      "start": {
+        "certainty": "exact",
+        "date": "2018-03-21",
+        "time": "17:10",
+        "zone": "Europe/London",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2022-03-23",
+        "time": "17:00",
+        "zone": "Europe/Vienna",
+        "basis": "plenary"
+      },
+      "first_meeting": 101,
+      "last_meeting": 113
+    },
+    {
+      "person": "c048345f-4b8b-4ce9-9a66-0a142cace561",
+      "name": "Barry Leiba",
+      "area": "art",
+      "start": {
+        "certainty": "exact",
+        "date": "2019-03-27",
+        "time": "17:10",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2021-03-10",
+        "time": "17:00",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "first_meeting": 104,
+      "last_meeting": 110
+    },
+    {
+      "person": "47e5fa6c-ca85-4077-9e6f-c96913e43f06",
+      "name": "Éric Vyncke",
+      "area": "int",
+      "start": {
+        "certainty": "exact",
+        "date": "2019-03-27",
+        "time": "17:10",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "ongoing"
+      },
+      "first_meeting": 104,
+      "last_meeting": null
+    },
+    {
+      "person": "8e6a53dd-4ed9-4683-bb19-f524daa989de",
+      "name": "Roman Danyliw",
+      "area": "sec",
+      "start": {
+        "certainty": "exact",
+        "date": "2019-03-27",
+        "time": "17:10",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2024-03-20",
+        "time": "17:00",
+        "zone": "Australia/Brisbane",
+        "basis": "plenary"
+      },
+      "first_meeting": 104,
+      "last_meeting": 119
+    },
+    {
+      "person": "75f073ee-7095-4999-97c2-9aff7f4d0aec",
+      "name": "Magnus Westerlund",
+      "area": "tsv",
+      "start": {
+        "certainty": "exact",
+        "date": "2019-03-27",
+        "time": "17:10",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2021-03-10",
+        "time": "17:00",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "first_meeting": 104,
+      "last_meeting": 110
+    },
+    {
+      "person": "ffce8086-dafb-4a6b-acc2-4a37e0d4fc48",
+      "name": "Murray Kucherawy",
+      "area": "art",
+      "start": {
+        "certainty": "exact",
+        "date": "2020-03-25",
+        "time": "22:50",
+        "zone": "UTC",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2025-03-19",
+        "time": "17:00",
+        "zone": "Asia/Bangkok",
+        "basis": "plenary"
+      },
+      "first_meeting": 107,
+      "last_meeting": 122
+    },
+    {
+      "person": "2184884e-df90-40cd-ab0d-98f2d84253b0",
+      "name": "Erik Kline",
+      "area": "int",
+      "start": {
+        "certainty": "exact",
+        "date": "2020-03-25",
+        "time": "22:50",
+        "zone": "UTC",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2026-03-18",
+        "time": "16:30",
+        "zone": "Asia/Shanghai",
+        "basis": "plenary"
+      },
+      "first_meeting": 107,
+      "last_meeting": 125
+    },
+    {
+      "person": "ae3016ab-1da3-4f31-8234-f277461da058",
+      "name": "Robert Wilton",
+      "area": "ops",
+      "start": {
+        "certainty": "exact",
+        "date": "2020-03-25",
+        "time": "22:50",
+        "zone": "UTC",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2024-03-20",
+        "time": "17:00",
+        "zone": "Australia/Brisbane",
+        "basis": "plenary"
+      },
+      "first_meeting": 107,
+      "last_meeting": 119
+    },
+    {
+      "person": "fc25e3e9-dfac-4711-8473-c054b00547f6",
+      "name": "Martin Duke",
+      "area": "tsv",
+      "start": {
+        "certainty": "exact",
+        "date": "2020-03-25",
+        "time": "22:50",
+        "zone": "UTC",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2024-03-20",
+        "time": "17:00",
+        "zone": "Australia/Brisbane",
+        "basis": "plenary"
+      },
+      "first_meeting": 107,
+      "last_meeting": 119
+    },
+    {
+      "person": "212bbf85-c0ed-40ad-8f3e-37df986110d4",
+      "name": "Francesca Palombini",
+      "area": "art",
+      "start": {
+        "certainty": "exact",
+        "date": "2021-03-10",
+        "time": "17:00",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2024-03-20",
+        "time": "17:00",
+        "zone": "Australia/Brisbane",
+        "basis": "plenary"
+      },
+      "first_meeting": 110,
+      "last_meeting": 119
+    },
+    {
+      "person": "5f065c18-439d-4462-81b0-7647979d946c",
+      "name": "Lars Eggert",
+      "area": "gen",
+      "start": {
+        "certainty": "exact",
+        "date": "2021-03-10",
+        "time": "17:00",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2024-03-20",
+        "time": "17:00",
+        "zone": "Australia/Brisbane",
+        "basis": "plenary"
+      },
+      "first_meeting": 110,
+      "last_meeting": 119,
+      "notes": "IETF Chair."
+    },
+    {
+      "person": "97521942-bc7c-4354-8fda-c87a894b197b",
+      "name": "John Scudder",
+      "area": "rtg",
+      "start": {
+        "certainty": "exact",
+        "date": "2021-03-10",
+        "time": "17:00",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2025-03-19",
+        "time": "17:00",
+        "zone": "Asia/Bangkok",
+        "basis": "plenary"
+      },
+      "first_meeting": 110,
+      "last_meeting": 122
+    },
+    {
+      "person": "929cda21-0704-4f30-8745-38ac98873351",
+      "name": "Zaheduzzaman Sarker",
+      "area": "tsv",
+      "start": {
+        "certainty": "exact",
+        "date": "2021-03-10",
+        "time": "17:00",
+        "zone": "Europe/Prague",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2024-03-20",
+        "time": "17:00",
+        "zone": "Australia/Brisbane",
+        "basis": "plenary"
+      },
+      "first_meeting": 110,
+      "last_meeting": 119
+    },
+    {
+      "person": "b3832bdd-6765-4031-bfaf-de9ecb6745f1",
+      "name": "Andrew Alston",
+      "area": "rtg",
+      "start": {
+        "certainty": "exact",
+        "date": "2022-03-23",
+        "time": "17:00",
+        "zone": "Europe/Vienna",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2024-03-20",
+        "time": "17:00",
+        "zone": "Australia/Brisbane",
+        "basis": "plenary"
+      },
+      "first_meeting": 113,
+      "last_meeting": 119
+    },
+    {
+      "person": "361184e0-6610-44d9-a761-58fc039859e2",
+      "name": "Paul Wouters",
+      "area": "sec",
+      "start": {
+        "certainty": "exact",
+        "date": "2022-03-23",
+        "time": "17:00",
+        "zone": "Europe/Vienna",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2026-03-18",
+        "time": "16:30",
+        "zone": "Asia/Shanghai",
+        "basis": "plenary"
+      },
+      "first_meeting": 113,
+      "last_meeting": 125
+    },
+    {
+      "person": "4eec42de-aadb-4458-87ba-af35c2bc5fd2",
+      "name": "Jim Guichard",
+      "area": "rtg",
+      "start": {
+        "certainty": "exact",
+        "date": "2023-03-29",
+        "time": "17:30",
+        "zone": "Asia/Tokyo",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "ongoing"
+      },
+      "first_meeting": 116,
+      "last_meeting": null
+    },
+    {
+      "person": "c2f9a47e-20c8-43f5-85eb-1693a7e4017c",
+      "name": "Orie Steele",
+      "area": "art",
+      "start": {
+        "certainty": "exact",
+        "date": "2024-03-20",
+        "time": "17:00",
+        "zone": "Australia/Brisbane",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2026-03-18",
+        "time": "16:30",
+        "zone": "Asia/Shanghai",
+        "basis": "plenary"
+      },
+      "first_meeting": 119,
+      "last_meeting": 125
+    },
+    {
+      "person": "8e6a53dd-4ed9-4683-bb19-f524daa989de",
+      "name": "Roman Danyliw",
+      "area": "gen",
+      "start": {
+        "certainty": "exact",
+        "date": "2024-03-20",
+        "time": "17:00",
+        "zone": "Australia/Brisbane",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "ongoing"
+      },
+      "first_meeting": 119,
+      "last_meeting": null
+    },
+    {
+      "person": "0c65c207-5303-4fbe-8ff6-be0bc2217597",
+      "name": "Mahesh Jethanandani",
+      "area": "ops",
+      "start": {
+        "certainty": "exact",
+        "date": "2024-03-20",
+        "time": "17:00",
+        "zone": "Australia/Brisbane",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "ongoing"
+      },
+      "first_meeting": 119,
+      "last_meeting": null
+    },
+    {
+      "person": "257c504d-73dc-434c-9adb-508b1f28fa3b",
+      "name": "Gunter Van de Velde",
+      "area": "rtg",
+      "start": {
+        "certainty": "exact",
+        "date": "2024-03-20",
+        "time": "17:00",
+        "zone": "Australia/Brisbane",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "ongoing"
+      },
+      "first_meeting": 119,
+      "last_meeting": null
+    },
+    {
+      "person": "a539bb21-8734-4c98-a779-822008257c87",
+      "name": "Deb Cooley",
+      "area": "sec",
+      "start": {
+        "certainty": "exact",
+        "date": "2024-03-20",
+        "time": "17:00",
+        "zone": "Australia/Brisbane",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "ongoing"
+      },
+      "first_meeting": 119,
+      "last_meeting": null
+    },
+    {
+      "person": "212bbf85-c0ed-40ad-8f3e-37df986110d4",
+      "name": "Francesca Palombini",
+      "area": "wit",
+      "start": {
+        "certainty": "exact",
+        "date": "2024-03-20",
+        "time": "17:00",
+        "zone": "Australia/Brisbane",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2025-03-19",
+        "time": "17:00",
+        "zone": "Asia/Bangkok",
+        "basis": "plenary"
+      },
+      "first_meeting": 119,
+      "last_meeting": 122,
+      "notes": "WIT Area created from TSV and ART in 2024"
+    },
+    {
+      "person": "929cda21-0704-4f30-8745-38ac98873351",
+      "name": "Zaheduzzaman Sarker",
+      "area": "wit",
+      "start": {
+        "certainty": "exact",
+        "date": "2024-03-20",
+        "time": "17:00",
+        "zone": "Australia/Brisbane",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2025-03-19",
+        "time": "17:00",
+        "zone": "Asia/Bangkok",
+        "basis": "plenary"
+      },
+      "first_meeting": 119,
+      "last_meeting": 122,
+      "notes": "WIT Area created from TSV and ART in 2024"
+    },
+    {
+      "person": "190acbf4-822d-493a-b805-ed187b273737",
+      "name": "Andy Newton",
+      "area": "art",
+      "start": {
+        "certainty": "exact",
+        "date": "2025-03-19",
+        "time": "17:00",
+        "zone": "Asia/Bangkok",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "ongoing"
+      },
+      "first_meeting": 122,
+      "last_meeting": null
+    },
+    {
+      "person": "bcf01d1b-ba96-48d9-b34b-12412a95f944",
+      "name": "Mohamed Boucadair",
+      "area": "ops",
+      "start": {
+        "certainty": "exact",
+        "date": "2025-03-19",
+        "time": "17:00",
+        "zone": "Asia/Bangkok",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "ongoing"
+      },
+      "first_meeting": 122,
+      "last_meeting": null
+    },
+    {
+      "person": "c32eb059-4f47-4419-ad8d-66bc373fa18c",
+      "name": "Ketan Talaulikar",
+      "area": "rtg",
+      "start": {
+        "certainty": "exact",
+        "date": "2025-03-19",
+        "time": "17:00",
+        "zone": "Asia/Bangkok",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "ongoing"
+      },
+      "first_meeting": 122,
+      "last_meeting": null
+    },
+    {
+      "person": "0062d3d2-737c-45b9-a5f7-e56f73931f07",
+      "name": "Gorry Fairhurst",
+      "area": "wit",
+      "start": {
+        "certainty": "exact",
+        "date": "2025-03-19",
+        "time": "17:00",
+        "zone": "Asia/Bangkok",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "ongoing"
+      },
+      "first_meeting": 122,
+      "last_meeting": null
+    },
+    {
+      "person": "2a2b7654-cd3d-4872-bc56-61021cf9deac",
+      "name": "Mike Bishop",
+      "area": "wit",
+      "start": {
+        "certainty": "exact",
+        "date": "2025-03-19",
+        "time": "17:00",
+        "zone": "Asia/Bangkok",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "ongoing"
+      },
+      "first_meeting": 122,
+      "last_meeting": null
+    },
+    {
+      "person": "45977ac6-e131-4539-93ed-95fefca18ea8",
+      "name": "Charles Eckel",
+      "area": "art",
+      "start": {
+        "certainty": "exact",
+        "date": "2026-03-18",
+        "time": "16:30",
+        "zone": "Asia/Shanghai",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "ongoing"
+      },
+      "first_meeting": 125,
+      "last_meeting": null
+    },
+    {
+      "person": "c9cd086a-a33b-492b-9da5-c3dbd21656fe",
+      "name": "Tommy Jensen",
+      "area": "int",
+      "start": {
+        "certainty": "exact",
+        "date": "2026-03-18",
+        "time": "16:30",
+        "zone": "Asia/Shanghai",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "exact",
+        "date": "2026-10-01",
+        "time": "04:49",
+        "zone": "UTC",
+        "basis": "effective"
+      },
+      "first_meeting": 125,
+      "last_meeting": 126,
+      "notes": "Resigned from the IESG effective 2026-10-01"
+    },
+    {
+      "person": "6b2eb52c-2676-4717-b889-415bd92f2797",
+      "name": "Christopher Inacio",
+      "area": "sec",
+      "start": {
+        "certainty": "exact",
+        "date": "2026-03-18",
+        "time": "16:30",
+        "zone": "Asia/Shanghai",
+        "basis": "plenary"
+      },
+      "end": {
+        "certainty": "ongoing"
+      },
+      "first_meeting": 125,
+      "last_meeting": null
+    },
+    {
+      "person": "2fa19e7a-35c5-4680-9585-a6d1c495726a",
+      "name": "Jen Linkova",
+      "area": "int",
+      "start": {
+        "certainty": "exact",
+        "date": "2026-11-05",
+        "time": "16:06",
+        "zone": "UTC",
+        "basis": "announcement"
+      },
+      "end": {
+        "certainty": "ongoing"
+      },
+      "first_meeting": 127,
+      "last_meeting": null,
+      "notes": "Mid-term replacement for Tommy Jensen; term starts at time of announcement"
+    }
+  ]
+}
