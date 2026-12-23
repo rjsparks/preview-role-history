@@ -279,6 +279,38 @@ def is_contributed_person(key):
     return isinstance(key, str) and not key.startswith("name:") and not is_uuid(key)
 
 
+def bound_value(bound):
+    """What a start or end says, without its notes or contribution marks: for comparing two of them."""
+    if not isinstance(bound, dict):
+        return bound
+    out = {"certainty": bound.get("certainty")}
+    out.update({k: v for k, v in bound_fields(bound).items() if v is not None})
+    return out
+
+
+def same_bound(a, b):
+    return bound_value(a) == bound_value(b)
+
+
+def is_corrected(bound):
+    """A start or end a contributor corrected: it carries `contributed: {sources, was}`."""
+    return isinstance(bound, dict) and bound.get("contributed") is not None
+
+
+def is_rejected(period):
+    """A term the seed suggests that contributors showed was not one: kept, marked, and not shown."""
+    return isinstance(period, dict) and bool(period.get("rejected"))
+
+
+def shown_periods(entry):
+    return [p for p in entry.get("periods") or [] if not is_rejected(p)]
+
+
+def has_corrections(entry):
+    return any(is_rejected(p) or is_corrected(p.get("start")) or is_corrected(p.get("end"))
+               for p in entry.get("periods") or [] if isinstance(p, dict))
+
+
 def person_key(entry):
     return entry["person"] if entry.get("person") is not None else f"name:{entry.get('name', '')}"
 

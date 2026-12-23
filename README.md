@@ -52,8 +52,28 @@ chairs:
     `name`, `datatracker: false` and a `sources` list. Their roles in every group then share
     one page.
 - **status**: `confirmed` (from datatracker records), `unconfirmed` (suggested by indirect
-  evidence), or `contributed` (added or corrected by a contributor). An entry a pull request
-  adds or changes must be `contributed`: that is what keeps it when the data is reseeded.
+  evidence), or `contributed` (a person in this group that the records don't show at all,
+  added by a contributor, with a `sources` list).
+- **Correcting a date.** Change the start or end and mark it `contributed`, with the sources
+  and `was`, the value it replaces:
+
+  ```yaml
+  - start:
+      certainty: announced
+      date: '2004-03-01'
+      contributed:
+        sources: [https://github.com/rjsparks/preview-role-history/issues/12]
+        was: {certainty: on-or-before, date: '2011-12-09'}
+    end: {certainty: ongoing}
+  ```
+
+  Only the marked date is kept over the records: the entry keeps its status, and its other
+  dates and terms keep updating (a sitting chair whose start was corrected still gets the end
+  the datatracker records when they step down). A term the records lack is added with both
+  its start and end marked (an `ongoing` end needs no mark), without `was`.
+- **A term that wasn't one.** Don't delete it: the next reseed would bring it back. Leave it
+  as it is and add `rejected`, a list of sources. The site no longer shows it. If none of a
+  person's terms in the group were real, list them under the group's `rejected` instead.
 - **periods**: one per stretch as chair. Dates are `YYYY-MM-DD`, `YYYY-MM` or `YYYY`.
   Each start and end has a `certainty`:
 
@@ -68,8 +88,8 @@ chairs:
   | `evidence-only` | dated only by evidence (start: `not_after`; end: `not_before`) | as noted |
   | `ongoing` | current chair (ends only) | none |
 
-- **sources**: required on any entry a pull request adds or changes. Links (`https://`) or
-  citations.
+- **sources**: required on a person a pull request adds, and on any change other than a
+  corrected date or a rejected term (those carry their own). Links (`https://`) or citations.
 - **confirmations**: a list of sources for "this is right" (an issue, a link). Adding one is
   not a change to the entry: it keeps its status and keeps updating from new evidence.
 - **rejected** (group level): people who were *not* chairs of the group although the seed
@@ -127,16 +147,21 @@ python tools/render.py data _site     # then open _site/index.html
 
 ## For maintainers
 
-- **Issues to pull requests.** A correction or missing-role issue becomes a `contributed`
-  entry, with the issue linked in `sources`. A confirmation adds the issue to the entry's
-  `confirmations`. A report that someone was never a chair adds them to the group's
-  `rejected` list.
+- **Issues to pull requests.** A correction issue becomes marked dates (`contributed`, with
+  the issue in its `sources` and the replaced value in `was`; the checks print the `was` to
+  use) or a `rejected` term. A missing-role issue becomes a `contributed` entry, with the issue
+  linked in `sources`. A confirmation adds the issue to the entry's `confirmations`. A report
+  that someone was never a chair adds them to the group's `rejected` list.
 - **Review.** The checks catch malformed data and missing sources; reviewers judge whether
   the sources support the claim.
 - **Reseeding.** Run `python tools/reseed.py <seed dir> data` rather than replacing `data/`.
-  It keeps contributed entries, confirmations, rejections, overrides, and groups and people
-  the datatracker doesn't know about; it never deletes a file that carries a contribution,
-  and prints what it kept or could not match. It merges a contributed group into the
+  It keeps corrected dates, rejected terms, contributed entries, confirmations, rejections,
+  overrides, and groups and people the datatracker doesn't know about; it never deletes a file
+  that carries a contribution, and prints what it kept or could not match. A corrected date
+  replaces the seed's in the period whose date is still `was`; the rest comes from the new
+  seed. If the new seed has changed that date, the correction is kept as it is and listed for
+  you to check; so is a `contributed` entry for someone the new seed now has (turn it into
+  marked dates so it keeps updating). It merges a contributed group into the
   datatracker's once the datatracker has it. If a contributed group's acronym turns out to
   belong to a different datatracker group, it stops and says so: rename the contributed file
   and run it again. Each seed carries a manifest saying how it was made.

@@ -164,9 +164,10 @@ class Site:
     def bound_cell(bound, which):
         text = cd.describe_start(bound) if which == "start" else cd.describe_end(bound)
         c = bound.get("certainty", "")
+        fixed = ' <span class="fix" title="Corrected by a contributor: see Evidence">corrected</span>' if cd.is_corrected(bound) else ""
         if cd.is_uncertain(bound, which):
-            return f'<span class="uncertain" title="{e(CERTAINTY_HELP.get(c, c))}">{e(text)}<span class="q" aria-hidden="true">?</span></span>'
-        return f'<span title="{e(CERTAINTY_HELP.get(c, c))}">{e(text)}</span>'
+            return f'<span class="uncertain" title="{e(CERTAINTY_HELP.get(c, c))}">{e(text)}<span class="q" aria-hidden="true">?</span></span>{fixed}'
+        return f'<span title="{e(CERTAINTY_HELP.get(c, c))}">{e(text)}</span>{fixed}'
 
     @staticmethod
     def period_text(p):
@@ -263,12 +264,25 @@ class Site:
                 more = f" and {len(docs) - 12} more" if len(docs) > 12 else ""
                 items.append(f"<li>Shepherded {links}{more}</li>")
         for s in entry.get("sources") or []:
-            if s.startswith(("http://", "https://")):
-                items.append(f'<li>Source: <a href="{e(s)}">{e(s)}</a></li>')
-            else:
-                items.append(f"<li>Source: {e(s)}</li>")
-        reasons = []
+            items.append(f"<li>Source: {self.source_html(s)}</li>")
         for p in entry.get("periods") or []:
+            if cd.is_rejected(p):
+                items.append(
+                    f"<li>Not a term, though the records suggested {e(self.period_text(p))}: "
+                    + ", ".join(self.source_html(s) for s in p["rejected"]) + "</li>")
+                continue
+            for side in ("start", "end"):
+                b = p[side]
+                if not cd.is_corrected(b):
+                    continue
+                was = b["contributed"].get("was")
+                shown = None if not was else cd.describe_start(was) if side == "start" else cd.describe_end(was)
+                items.append(
+                    f"<li>{e(side.capitalize())} corrected by a contributor"
+                    + (f" (the records showed {e(shown)})" if shown else "") + ": "
+                    + ", ".join(self.source_html(s) for s in b["contributed"].get("sources") or []) + "</li>")
+        reasons = []
+        for p in cd.shown_periods(entry):
             for n in sorted(p.get("notes") or [], key=lambda n: not n.startswith("Start:")):
                 side, sep, why = n.partition(": ")
                 if sep and side in ("Start", "End"):
@@ -280,6 +294,12 @@ class Site:
         if not items:
             return ""
         return f'<details><summary>Evidence</summary><ul class="evidence">{"".join(items)}</ul></details>'
+
+    @staticmethod
+    def source_html(s):
+        if s.startswith(("http://", "https://")):
+            return f'<a href="{e(s)}">{e(s)}</a>'
+        return e(s)
 
     def actions_html(self, g, entry, period):
         name = self.person_name(cd.person_key(entry), entry)
@@ -304,6 +324,8 @@ class Site:
         label = cd.STATUSES.get(status, status)
         n = len(entry.get("confirmations") or [])
         confirmed = f' <span class="muted">· confirmed by {n} contributor{"s" if n != 1 else ""}</span>' if n else ""
+        if status != "contributed" and cd.has_corrections(entry):
+            confirmed += ' <span class="muted">· corrected by a contributor</span>'
         if status == "unconfirmed":
             return f'<span class="badge warn">{e(label)}</span>{confirmed}'
         history = (g or {}).get("history_url")
@@ -333,7 +355,7 @@ class Site:
         lines = []
         flat = []
         for g, entry in rows:
-            for p in entry.get("periods") or []:
+            for p in cd.shown_periods(entry):
                 flat.append((cd.earliest_start(p["start"]) or cd.latest_end(p["end"]), g, entry, p))
         flat.sort(key=lambda r: (r[0] is None, r[0] or 0, r[1]["acronym"]))
         for _, g, entry, p in flat:
@@ -364,7 +386,7 @@ Dates marked <span class="q">?</span> are not exact; <a href="#dates">reading th
         for entry in g.get("chairs") or []:
             key = cd.person_key(entry)
             name = self.person_name(key, entry)
-            for p in entry.get("periods") or []:
+            for p in cd.shown_periods(entry):
                 rows.append((cd.earliest_start(p["start"]) or cd.latest_end(p["end"]), name, key, entry, p))
         rows.sort(key=lambda r: (r[0] is None, r[0] or 0, surname_key(r[1])))
         lines = [f"""<tr>
@@ -449,7 +471,7 @@ Know of an older group or BOF that isn't here? <a class="act" href="{e(missing_g
         uncertain = Counter()
         for g in self.data.groups.values():
             for en in g.get("chairs") or []:
-                for p in en.get("periods") or []:
+                for p in cd.shown_periods(en):
                     uncertain[g["acronym"]] += cd.is_uncertain(p["start"], "start") + cd.is_uncertain(p["end"], "end")
         candidates = sorted(
             {(cd.person_key(en), g["acronym"]) for g in self.data.groups.values() for en in g.get("chairs") or [] if en.get("status") == "unconfirmed"},

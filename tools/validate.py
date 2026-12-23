@@ -4,8 +4,13 @@
     python tools/validate.py data                       # check everything
     python tools/validate.py data --base origin/main    # also require sources on changes
 
-With --base, every chair entry that a pull request adds or changes must carry a
-non-empty `sources` list, so that reviewers can check the claim.
+With --base, every change a pull request makes to chair entries must carry its
+sources, so that reviewers can check the claim, and must be marked so that the
+next reseed keeps it: a corrected start or end carries `contributed: {sources,
+was}` (`was` being the value it replaced), a term that wasn't one stays in the
+file marked `rejected` with its sources, an added term has its start and end
+marked `contributed`, and a person the data lacked is added with `status:
+contributed` and a `sources` list.
 
 Problems are printed as GitHub Actions annotations when GITHUB_ACTIONS is set.
 """
@@ -151,6 +156,8 @@ def check(data):
             if not isinstance(periods, list) or not periods:
                 bad(f"{where}: needs at least one period")
                 continue
+            if not cd.shown_periods(e):
+                bad(f"{where}: every period is `rejected`; list the person under the group's `rejected` instead")
             spans = []
             for j, p in enumerate(periods):
                 pw = f"{where} period {j + 1}"
@@ -162,7 +169,11 @@ def check(data):
                     for msg in check_bound(p[which], which):
                         bad(f"{pw} {which}: {msg}")
                         ok = False
-                if not ok:
+                    for msg in check_correction(p[which], which):
+                        bad(f"{pw} {which}: {msg}")
+                if "rejected" in p and not _string_list(p["rejected"]):
+                    bad(f"{pw}: `rejected` must be a list of sources saying why this was not a term")
+                if not ok or cd.is_rejected(p):
                     continue
                 if p["end"].get("certainty") == "ongoing" and closed:
                     bad(f"{pw}: end is `ongoing` but the group is {cd.state_text(g.get('state'))}")
@@ -343,6 +354,74 @@ def check_bound(b, which):
     return msgs
 
 
+def check_correction(b, which):
+    """A corrected start or end: `contributed: {sources, was}`, `was` being the seed's value it replaced."""
+    if not isinstance(b, dict) or "contributed" not in b:
+        return []
+    c = b["contributed"]
+    if not isinstance(c, dict) or not _string_list(c.get("sources")):
+        return ["`contributed` must be a mapping with a `sources` list saying where the correction comes from"]
+    if c.get("was") is not None:
+        return [f"`contributed.was`: {msg}" for msg in check_bound(c["was"], which)]
+    return []
+
+
+def period_changes(old, new):
+    """What a pull request did to one entry's periods: problems, in words."""
+    problems = []
+    unmatched = list(old)
+
+    def take(match):
+        for i, o in enumerate(unmatched):
+            if match(o):
+                return unmatched.pop(i)
+        return None
+
+    for p in new:
+        if not isinstance(p, dict) or not isinstance(p.get("start"), dict) or not isinstance(p.get("end"), dict):
+            continue
+        if take(lambda o: o == p) is not None:
+            continue
+        text = f"{cd.describe_start(p['start'])} to {cd.describe_end(p['end'])}"
+        if cd.is_rejected(p):
+            if take(lambda o: cd.same_bound(o["start"], p["start"]) and cd.same_bound(o["end"], p["end"])) is None:
+                problems.append(f"the term {text} is marked `rejected` but it isn't one the data had; "
+                                f"mark the period as it stood")
+            continue
+
+        def seed_side(o, side):
+            b = p[side]
+            if cd.is_corrected(b) and b["contributed"].get("was") is not None:
+                return cd.same_bound(b["contributed"]["was"], o[side])
+            return not cd.is_corrected(b) and cd.same_bound(b, o[side])
+
+        o = take(lambda o: seed_side(o, "start") or seed_side(o, "end"))
+        for side in ("start", "end"):
+            b = p[side]
+            if o is None:
+                if not cd.is_corrected(b) and not (side == "end" and b.get("certainty") == "ongoing"):
+                    problems.append(f"the added term {text} needs its {side} marked `contributed` with its sources")
+                elif cd.is_corrected(b) and b["contributed"].get("was") is not None:
+                    problems.append(f"the term {text}: its {side}'s `contributed.was` must be the {side} the data had")
+                continue
+            if cd.is_corrected(b):
+                was = b["contributed"].get("was")
+                if was is None and not cd.same_bound(b, o[side]):
+                    problems.append(f"the term {text}: add `was` to its {side}'s `contributed`: the {side} it replaces, "
+                                    f"{cd.bound_value(o[side])}")
+                elif was is not None and not cd.same_bound(was, o[side]) and not (
+                        cd.is_corrected(o[side]) and o[side] == b):
+                    problems.append(f"the term {text}: its {side}'s `contributed.was` is not the {side} the data had, "
+                                    f"{cd.bound_value(o[side])}")
+            elif not cd.same_bound(b, o[side]):
+                problems.append(f"the term {text} changes its {side}; mark it `contributed` with its sources and `was`, "
+                                f"the {side} it replaces ({cd.bound_value(o[side])})")
+    for o in unmatched:
+        problems.append(f"the term {cd.describe_start(o['start'])} to {cd.describe_end(o['end'])} was removed; "
+                        f"keep it and mark it `rejected` with sources, so the next reseed doesn't bring it back")
+    return problems
+
+
 def changed_without_sources(data, base, repo_root):
     """Entries a change adds or alters that carry no sources."""
     out = subprocess.run(
@@ -366,19 +445,31 @@ def changed_without_sources(data, base, repo_root):
             old = before.get(cd.person_key(e))
             if old is not None and strip_sources(old) == strip_sources(e):
                 continue
+            if old is not None and e.get("status") != "contributed" and \
+                    strip_periods(old) == strip_periods(e) and old.get("periods") != e.get("periods"):
+                # Corrected dates and rejected terms carry their own sources, and keep the entry updating.
+                problems += [(g["_path"], f"{e.get('name', '?')}: {msg}")
+                             for msg in period_changes(old.get("periods") or [], e.get("periods") or [])]
+                continue
             verb = "adds" if old is None else "changes"
             confirming = old is not None and strip_confirmations(old) == strip_confirmations(e)
             if not e.get("sources") and not confirming:
                 problems.append((g["_path"], f"this change {verb} the entry for {e.get('name', '?')}; "
                                              f"add a `sources` list saying where the information comes from"))
             if not confirming and e.get("status") != "contributed":
-                problems.append((g["_path"], f"this change {verb} the entry for {e.get('name', '?')}; set its "
-                                             f"`status` to `contributed` so the next reseed keeps it"))
+                problems.append((g["_path"], f"this change {verb} the entry for {e.get('name', '?')}; mark each "
+                                             f"corrected start or end `contributed` (or, for a person the data "
+                                             f"lacked, set `status: contributed`) so the next reseed keeps it"))
     return problems
 
 
 def strip_sources(e):
     return {k: v for k, v in e.items() if k != "sources"}
+
+
+def strip_periods(e):
+    """An entry without what a correction may change: its periods, sources and confirmations."""
+    return {k: v for k, v in e.items() if k not in ("periods", "sources", "confirmations")}
 
 
 def strip_confirmations(e):

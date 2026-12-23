@@ -92,3 +92,4 @@ code { font-size: .9em; }
 .label-bof { background: var(--bof-bg); color: var(--bof-fg); border-color: var(--bof-line); }
 .label-bof-wg { background: var(--bofwg-bg); color: var(--bofwg-fg); border-color: var(--bofwg-line); }
 .evidence .reasons { margin: .15rem 0 0; padding-left: 1.1rem; }
+.fix { color: var(--muted); border: 1px solid var(--muted); border-radius: 3px; padding: 0 .25rem; margin-left: .25rem; font-size: .75rem; }

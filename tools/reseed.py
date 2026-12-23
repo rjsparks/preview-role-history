@@ -7,8 +7,16 @@ The seed directory is the extractor's output (groups/*.yaml and
 reference/people.yaml). Contributions survive, and nothing that carries one is
 deleted:
 
-- chair entries with status `contributed` are kept, and replace the seed's
-  entry for the same person;
+- corrected dates are kept: a start or end marked `contributed: {sources,
+  was}` replaces the seed's, in the seed's period whose start or end is still
+  `was`, and the rest of that period, and the person's other periods, come
+  from the new seed (so a chair whose start a contributor corrected still
+  gets the end the datatracker records later). A period marked `rejected`
+  keeps the seed's matching period out. A correction whose `was` the new
+  seed no longer has is kept as it is, and listed for a maintainer;
+- chair entries with status `contributed` (people the seed didn't have) are
+  kept, and replace the seed's entry for the same person; if the seed now
+  has them, that is listed for a maintainer to turn into marked corrections;
 - groups with `datatracker: false` are kept. If the datatracker has since
   learned of the group (same acronym and name), its seed file is used and the
   contributed chairs and sources are merged in. A seed group with the same
@@ -31,6 +39,7 @@ deleted:
 """
 
 import argparse
+import datetime
 import sys
 import unicodedata
 from pathlib import Path
@@ -69,11 +78,55 @@ def merge_chairs(seed_chairs, kept, ids):
     return out + list(kept.values())
 
 
+def merge_periods(seed_periods, mine_periods, notes, where):
+    """The seed's periods with the corrected dates and rejected terms in mine applied."""
+    claims = [p for p in mine_periods or [] if isinstance(p, dict) and (
+        cd.is_rejected(p) or cd.is_corrected(p.get("start")) or cd.is_corrected(p.get("end")))]
+    if not claims:
+        return seed_periods
+
+    def corrects(c, s):
+        if cd.is_rejected(c):
+            return cd.same_bound(c["start"], s["start"]) and cd.same_bound(c["end"], s["end"])
+        return any(cd.is_corrected(c.get(side)) and c[side]["contributed"].get("was") is not None
+                   and cd.same_bound(c[side]["contributed"]["was"], s[side]) for side in ("start", "end"))
+
+    out, used = [], set()
+    for s in seed_periods or []:
+        c = next((c for i, c in enumerate(claims) if i not in used and corrects(c, s)), None)
+        if c is None:
+            out.append(s)
+            continue
+        used.add(claims.index(c))
+        if cd.is_rejected(c):
+            out.append(c)
+            continue
+        merged = {side: c[side] if cd.is_corrected(c.get(side)) else s[side] for side in ("start", "end")}
+        # The seed's reasons for the dates it still sets.
+        kept_notes = [n for n in s.get("notes") or []
+                      if not any(n.startswith(f"{side.capitalize()}:") and cd.is_corrected(c.get(side)) for side in ("start", "end"))]
+        if kept_notes:
+            merged["notes"] = kept_notes
+        out.append(merged)
+    for i, c in enumerate(claims):
+        if i in used:
+            continue
+        if cd.is_rejected(c):
+            notes.append(f"{where}: the new seed no longer suggests the rejected term "
+                         f"{cd.describe_start(c['start'])} to {cd.describe_end(c['end'])}; the rejection is kept")
+        elif any(cd.is_corrected(c.get(side)) and c[side]["contributed"].get("was") is not None for side in ("start", "end")):
+            notes.append(f"{where}: the new seed has changed the date a correction replaced "
+                         f"({cd.describe_start(c['start'])} to {cd.describe_end(c['end'])}); kept the correction, check it")
+        out.append(c)
+    return sorted(out, key=lambda p: cd.earliest_start(p["start"]) or datetime.date.min)
+
+
 def has_contributions(group):
     chairs = group.get("chairs") or []
     return bool(
         group.get("datatracker") is False or group.get("rejected") or group.get("overrides")
-        or any(isinstance(e, dict) and (e.get("status") == "contributed" or e.get("confirmations")) for e in chairs)
+        or any(isinstance(e, dict) and (e.get("status") == "contributed" or e.get("confirmations") or cd.has_corrections(e))
+               for e in chairs)
     )
 
 
@@ -89,6 +142,31 @@ def overlay(seed, mine, ids, notes, acronym):
     rejected = {r.get("person") for r in seed.get("rejected") or [] if isinstance(r, dict)}
     seed["chairs"] = [e for e in seed.get("chairs") or [] if e.get("person") not in rejected]
     by_key = {cd.person_key(e): e for e in seed["chairs"]}
+    for e in mine.get("chairs") or []:
+        if not isinstance(e, dict):
+            continue
+        key = ids.get(cd.person_key(e), cd.person_key(e))
+        if e.get("status") == "contributed":
+            if key in by_key:
+                notes.append(f"{acronym}: {e.get('name')}'s entry is wholly contributed, and the seed now has them; "
+                             f"mark the corrected dates and set its status back to keep later records coming in")
+            continue
+        if not cd.has_corrections(e):
+            continue
+        if key in by_key:
+            target = by_key[key]
+            target["periods"] = merge_periods(target.get("periods"), e.get("periods"), notes, f"{acronym}: {e.get('name')}")
+            if e.get("sources"):
+                target["sources"] = list(dict.fromkeys((target.get("sources") or []) + e["sources"]))
+        else:
+            sources = list(dict.fromkeys((e.get("sources") or []) + [
+                x for p in e.get("periods") or [] for side in ("start", "end") if cd.is_corrected(p.get(side))
+                for x in p[side]["contributed"].get("sources") or []] + [
+                x for p in e.get("periods") or [] if cd.is_rejected(p) for x in p["rejected"]]))
+            notes.append(f"{acronym}: {e.get('name')} has corrected dates but the new seed no longer has them; kept as contributed")
+            seed["chairs"].append({**e, "status": "contributed", "sources": sources,
+                                   **({"person": key} if isinstance(key, int) else {})})
+            by_key[key] = seed["chairs"][-1]
     for e in mine.get("chairs") or []:
         if not isinstance(e, dict) or e.get("status") == "contributed" or not e.get("confirmations"):
             continue
