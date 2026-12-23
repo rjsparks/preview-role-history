@@ -239,12 +239,12 @@ chairs:
     end:
       certainty: between
       not_before: '2012-05-11'
-      not_after: '2013-03-10'
+      not_after: '2013-01-01'
     notes:
     - 'Start: the group''s record began (2010-02-12)'
     - 'Start: posted an agenda, minutes or interim notice to the group''s list (2011-02-22)'
     - 'End: posted an agenda, minutes or interim notice to the group''s list (2012-05-11)'
-    - 'End: not listed among the chairs in meeting minutes (2013-03-10)'
+    - 'End: the datatracker''s records, trusted from then, don''t show them (2013-01-01)'
   evidence:
   - kind: chair activity
     first: '2011-02-22'
@@ -266,10 +266,6 @@ chairs:
     - date: '2012-05-11'
       subject: '[core] any Agenda for Virtual Interim - May 16?'
       url: https://mailarchive.ietf.org/arch/msg/core/yPeGwKjzp3vKORfOP-9S-4pgyzQ/
-  - kind: minutes without them
-    date: '2013-03-10'
-    subject: IETF 86 minutes in the proceedings
-    url: https://www.ietf.org/proceedings/86/minutes/minutes-86-core.txt
 - person: 113152
   name: Jaime Jimenez
   status: confirmed

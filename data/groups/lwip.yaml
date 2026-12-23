@@ -134,9 +134,13 @@ chairs:
       certainty: evidence-only
       not_after: '2010-11-07'
     end:
-      certainty: group-closed
+      certainty: between
+      not_before: '2011-03-27'
+      not_after: '2013-01-01'
     notes:
     - 'Start: the BOF met at IETF 79 (2010-11-07)'
+    - 'End: listed as chair in meeting minutes (2011-03-27)'
+    - 'End: the datatracker''s records, trusted from then, don''t show them (2013-01-01)'
   evidence:
   - kind: minutes
     listed_in: 1

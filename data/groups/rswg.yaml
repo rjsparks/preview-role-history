@@ -81,24 +81,3 @@ chairs:
     - date: '2025-03-01'
       subject: '[Rswg] Call for adoption of draft-rossi-svgsinrfcs'
       url: https://mailarchive.ietf.org/arch/msg/rswg/mPsjPSGi0huBHUTDirZo-8P-FFY/
-- person: 132846
-  name: Alexis Rossi
-  status: unconfirmed
-  periods:
-  - start:
-      certainty: evidence-only
-      not_after: '2024-07-23'
-    end:
-      certainty: evidence-only
-      not_before: '2024-07-23'
-  evidence:
-  - kind: list message
-    date: '2024-07-23'
-    says: start
-    subject: '[Rswg] New RSAB chair: Alexis Rossi'
-    url: https://mailarchive.ietf.org/arch/msg/rswg/tsjb9_B5P5f2Y7K9hF-n32GxmyE/
-    excerpt: With the start of this meeting, the RSAB selected Alexis Rossi as the new chair, who is a
-      member of the RSAB as the RFC Series Consulting Editor.
-  - kind: shepherded
-    documents:
-    - draft-rswg-rfc7997bis

@@ -786,21 +786,19 @@ chairs:
       not_before: '2008-03-09'
       not_after: '2010-03-21'
     end:
-      certainty: approximate
-      date: '2018-03-21'
+      certainty: between
+      not_before: '2011-11-13'
+      not_after: '2013-01-01'
     notes:
     - 'Start: not listed among the chairs in meeting minutes (2008-03-09)'
     - 'Start: requested the group''s session for IETF 77 (2010-03-21)'
-    - 'End: became an Area Director, per the IETF Secretariat''s records (2018-03-21)'
+    - 'End: requested the group''s session for IETF 82 (2011-11-13)'
+    - 'End: the datatracker''s records, trusted from then, don''t show them (2013-01-01)'
   evidence:
   - kind: minutes without them
     date: '2008-03-09'
     subject: IETF 71 minutes in the proceedings
     url: https://www.ietf.org/proceedings/71/minutes/mpls.txt
-  - kind: joined the IESG
-    source: secretariat
-    date: '2018-03-21'
-    meeting: '101'
   - kind: session requests
     meetings:
     - '77'

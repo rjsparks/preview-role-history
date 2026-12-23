@@ -25,11 +25,11 @@ chairs:
     end:
       certainty: between
       not_before: '2010-08-20'
-      not_after: '2018-07-13'
+      not_after: '2013-01-01'
     notes:
     - 'Start: posted an agenda, minutes or interim notice to the group''s list (1999-12-01)'
     - 'End: posted an agenda, minutes or interim notice to the group''s list (2010-08-20)'
-    - 'End: not listed among the chairs in meeting minutes (2018-07-13)'
+    - 'End: the datatracker''s records, trusted from then, don''t show them (2013-01-01)'
   evidence:
   - kind: chair activity
     first: '1999-12-01'
@@ -42,10 +42,6 @@ chairs:
     - date: '2000-09-19'
       subject: '[nmrg] minutes from the 7th NMRG meeting'
       url: https://mailarchive.ietf.org/arch/msg/nmrg/LVEW19e_ZfqLahLJ99kOqCOvxSk/
-  - kind: minutes without them
-    date: '2018-07-13'
-    subject: '[nmrg] Minutes and Jabber scribes - RE: NMRG @ IETF 102 - Agenda is online'
-    url: https://mailarchive.ietf.org/arch/msg/nmrg/iJp6-u8StuSLjwmYB_HeBcEwOnE/
   - kind: session requests
     meetings:
     - '66'

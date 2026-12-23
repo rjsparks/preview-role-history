@@ -538,12 +538,12 @@ chairs:
     end:
       certainty: between
       not_before: '2005-07-31'
-      not_after: '2015-11-01'
+      not_after: '2013-01-01'
     notes:
     - 'Start: not listed among the chairs in meeting minutes (2005-03-06)'
     - 'Start: named as chair in the WG Action announcement (2005-05-04)'
     - 'End: listed as chair in meeting minutes (2005-07-31)'
-    - 'End: not listed among the chairs in meeting minutes (2015-11-01)'
+    - 'End: the datatracker''s records, trusted from then, don''t show them (2013-01-01)'
   evidence:
   - kind: WG Action
     date: '2005-05-04'
@@ -575,10 +575,6 @@ chairs:
     date: '2005-03-06'
     subject: IETF 62 minutes in the proceedings
     url: https://www.ietf.org/proceedings/62/minutes/v6ops.html
-  - kind: minutes without them
-    date: '2015-11-01'
-    subject: IETF 94 minutes in the proceedings
-    url: https://www.ietf.org/proceedings/94/minutes/minutes-94-v6ops.txt
 - person: 107618
   name: John Brzozowski
   status: confirmed

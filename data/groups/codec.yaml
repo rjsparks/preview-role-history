@@ -114,12 +114,12 @@ chairs:
     end:
       certainty: between
       not_before: '2010-11-07'
-      not_after: '2017-03-26'
+      not_after: '2013-01-01'
     notes:
     - 'Start: the group''s record began (2009-12-10)'
     - 'Start: named as chair in the WG Action announcement (2010-01-26)'
     - 'End: listed as chair in meeting minutes (2010-11-07)'
-    - 'End: not listed among the chairs in meeting minutes (2017-03-26)'
+    - 'End: the datatracker''s records, trusted from then, don''t show them (2013-01-01)'
   evidence:
   - kind: WG Action
     date: '2010-01-26'
@@ -155,10 +155,6 @@ chairs:
     - date: '2010-04-01'
       subject: IETF 77 proceedings charter, as last modified
       url: https://www.ietf.org/proceedings/77/codec.html
-  - kind: minutes without them
-    date: '2017-03-26'
-    subject: IETF 98 minutes in the proceedings
-    url: https://www.ietf.org/proceedings/98/minutes/minutes-98-codec-00.txt
 - person: 104196
   name: Eric Burger
   status: unconfirmed
