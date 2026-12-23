@@ -311,6 +311,65 @@ def has_corrections(entry):
                for p in entry.get("periods") or [] if isinstance(p, dict))
 
 
+def records_value(bound):
+    """What the records said for a start or end: the value a correction replaced (`was`), or the bound itself.
+
+    None for a date a contributor added (marked, with no `was`): the records said nothing there.
+    """
+    if is_corrected(bound):
+        was = bound["contributed"].get("was") if isinstance(bound["contributed"], dict) else None
+        return bound_value(was) if isinstance(was, dict) else None
+    return bound_value(bound)
+
+
+def is_added(period):
+    """A term contributors added: a marked date with no `was`, so no term in the records to pair it with."""
+    return not is_rejected(period) and any(
+        is_corrected(period.get(side)) and records_value(period.get(side)) is None for side in ("start", "end"))
+
+
+def _records_span(period):
+    start, end = (records_value(period.get(side)) or bound_value(period.get(side)) for side in ("start", "end"))
+    return earliest_start(start) or datetime.date.min, latest_end(end) or datetime.date.max
+
+
+def pair_periods(claims, targets, values=False):
+    """claim index -> target index: which term in targets each term in claims stands for.
+
+    Terms pair by what the records said: a corrected date's `was`, or a date nobody marked. The pair with the
+    most such dates in common wins; an ongoing end alone is too common to pair on. A term that pairs that way
+    with nothing pairs with the one term whose dates overlap its own, if there is just one. Added terms pair
+    with nothing, unless values is set (comparing two versions of the data): then marked dates count too.
+    """
+    def score(c, t):
+        n = 0.0
+        for side in ("start", "end"):
+            a, b = records_value(c.get(side)), records_value(t.get(side))
+            if values and a is None:
+                a, b = bound_value(c.get(side)), bound_value(t.get(side))
+            if a is not None and a == b:
+                n += 0.5 if a.get("certainty") == "ongoing" else 1
+        return n
+
+    pairs, taken = {}, set()
+    candidates = sorted(((score(c, t), i, j) for i, c in enumerate(claims) if values or not is_added(c)
+                         for j, t in enumerate(targets)), key=lambda x: (-x[0], x[1], x[2]))
+    for n, i, j in candidates:
+        if n >= 1 and i not in pairs and j not in taken:
+            pairs[i] = j
+            taken.add(j)
+    for i, c in enumerate(claims):
+        if i in pairs or (is_added(c) and not values):
+            continue
+        a0, a1 = _records_span(c)
+        overlapping = [j for j, t in enumerate(targets) if j not in taken
+                       and _records_span(t)[0] <= a1 and a0 <= _records_span(t)[1]]
+        if len(overlapping) == 1:
+            pairs[i] = overlapping[0]
+            taken.add(overlapping[0])
+    return pairs
+
+
 def person_key(entry):
     return entry["person"] if entry.get("person") is not None else f"name:{entry.get('name', '')}"
 

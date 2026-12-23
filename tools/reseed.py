@@ -8,12 +8,14 @@ reference/people.yaml). Contributions survive, and nothing that carries one is
 deleted:
 
 - corrected dates are kept: a start or end marked `contributed: {sources,
-  was}` replaces the seed's, in the seed's period whose start or end is still
-  `was`, and the rest of that period, and the person's other periods, come
-  from the new seed (so a chair whose start a contributor corrected still
-  gets the end the datatracker records later). A period marked `rejected`
-  keeps the seed's matching period out. A correction whose `was` the new
-  seed no longer has is kept as it is, and listed for a maintainer;
+  was}` replaces the seed's in the seed's term it pairs with (by `was`, by a
+  date nobody marked, or as the one term it overlaps), and the rest of that
+  term, and the person's other terms, come from the new seed (so a chair
+  whose start a contributor corrected still gets the end the datatracker
+  records later). A term marked `rejected` keeps the seed's term it pairs
+  with out, and takes that term's present dates. Where the records now give
+  something else for a corrected date, or nothing pairs, the correction is
+  kept and listed for a maintainer;
 - chair entries with status `contributed` (people the seed didn't have) are
   kept, and replace the seed's entry for the same person; if the seed now
   has them, that is listed for a maintainer to turn into marked corrections;
@@ -79,44 +81,56 @@ def merge_chairs(seed_chairs, kept, ids):
 
 
 def merge_periods(seed_periods, mine_periods, notes, where):
-    """The seed's periods with the corrected dates and rejected terms in mine applied."""
+    """The seed's periods with the corrected dates, added terms and rejected terms in mine applied.
+
+    Each corrected or rejected term is paired with the seed's term it stands for (cd.pair_periods): by what
+    the records said (`was`, or a date nobody marked), else by being the one seed term its dates overlap.
+    """
     claims = [p for p in mine_periods or [] if isinstance(p, dict) and (
         cd.is_rejected(p) or cd.is_corrected(p.get("start")) or cd.is_corrected(p.get("end")))]
     if not claims:
         return seed_periods
+    seed_periods = list(seed_periods or [])
+    pairs = cd.pair_periods(claims, seed_periods)
+    paired = {j: i for i, j in pairs.items()}
 
-    def corrects(c, s):
-        if cd.is_rejected(c):
-            return cd.same_bound(c["start"], s["start"]) and cd.same_bound(c["end"], s["end"])
-        return any(cd.is_corrected(c.get(side)) and c[side]["contributed"].get("was") is not None
-                   and cd.same_bound(c[side]["contributed"]["was"], s[side]) for side in ("start", "end"))
+    def text(p):
+        return f"{cd.describe_start(p['start'])} to {cd.describe_end(p['end'])}"
 
-    out, used = [], set()
-    for s in seed_periods or []:
-        c = next((c for i, c in enumerate(claims) if i not in used and corrects(c, s)), None)
-        if c is None:
+    out = []
+    for j, s in enumerate(seed_periods):
+        if j not in paired:
             out.append(s)
             continue
-        used.add(claims.index(c))
+        c = claims[paired[j]]
         if cd.is_rejected(c):
-            out.append(c)
+            # Kept with the seed's present dates, so the next seed still finds it.
+            out.append({"start": s["start"], "end": s["end"], "rejected": c["rejected"]})
             continue
-        merged = {side: c[side] if cd.is_corrected(c.get(side)) else s[side] for side in ("start", "end")}
-        # The seed's reasons for the dates it still sets.
+        merged = {}
+        for side in ("start", "end"):
+            if not cd.is_corrected(c.get(side)):
+                merged[side] = s[side]
+                continue
+            merged[side] = c[side]
+            if cd.records_value(c[side]) != cd.bound_value(s[side]):
+                notes.append(f"{where}: the records now give {cd.bound_value(s[side])} for the {side} a contributor "
+                             f"corrected ({text(c)}); kept the correction, check it")
         kept_notes = [n for n in s.get("notes") or []
                       if not any(n.startswith(f"{side.capitalize()}:") and cd.is_corrected(c.get(side)) for side in ("start", "end"))]
         if kept_notes:
             merged["notes"] = kept_notes
         out.append(merged)
     for i, c in enumerate(claims):
-        if i in used:
+        if i in pairs:
             continue
         if cd.is_rejected(c):
-            notes.append(f"{where}: the new seed no longer suggests the rejected term "
-                         f"{cd.describe_start(c['start'])} to {cd.describe_end(c['end'])}; the rejection is kept")
-        elif any(cd.is_corrected(c.get(side)) and c[side]["contributed"].get("was") is not None for side in ("start", "end")):
-            notes.append(f"{where}: the new seed has changed the date a correction replaced "
-                         f"({cd.describe_start(c['start'])} to {cd.describe_end(c['end'])}); kept the correction, check it")
+            notes.append(f"{where}: the new seed no longer suggests the rejected term {text(c)}; the rejection is kept")
+        elif cd.is_added(c):
+            if any(cd.pair_periods([c], [s], values=True) for s in seed_periods):
+                notes.append(f"{where}: the records now show a term like the added {text(c)}; check whether it is the same")
+        else:
+            notes.append(f"{where}: no term in the new seed matches the corrected {text(c)}; kept the correction, check it")
         out.append(c)
     return sorted(out, key=lambda p: cd.earliest_start(p["start"]) or datetime.date.min)
 

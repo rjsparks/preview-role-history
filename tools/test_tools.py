@@ -447,6 +447,47 @@ class CorrectionTests(DataDirMixin, unittest.TestCase):
         self.assertIn("Start corrected by a contributor (the records showed", html)
         self.assertIn("corrected by a contributor</span>", html)
 
+    def test_a_recorded_end_replaces_nothing_a_contributor_set_but_the_term_stays_one(self):
+        # The end a contributor gave (was: ongoing); the seed later records one too.
+        end = {"certainty": "announced", "date": "2020-05-01", "contributed": {"sources": ["issue #8"], "was": {"certainty": "ongoing"}}}
+        start = {"certainty": "exact", "date": "2010-01-01"}
+        self.write_group(group(chairs=[self.ada({"start": start, "end": end})]))
+        chairs, notes = self.reseeded([self.ada({"start": start, "end": {"certainty": "exact", "date": "2026-12-01"}})])
+        self.assertEqual(chairs[0]["periods"], [{"start": start, "end": end}])
+        self.assertTrue(any("the records now give" in n for n in notes))
+
+    def test_a_corrected_start_follows_the_seeds_term_when_both_its_dates_move(self):
+        self.write_group(group(chairs=[self.ada({"start": self.corrected_start(), "end": {"certainty": "ongoing"}})]))
+        ended = {"certainty": "exact", "date": "2026-12-01"}
+        chairs, _ = self.reseeded([self.ada({"start": {"certainty": "exact", "date": "2011-11-01"}, "end": ended})])
+        self.assertEqual(chairs[0]["periods"], [{"start": self.corrected_start(), "end": ended}])
+
+    def test_a_rejected_term_stays_out_when_the_seed_moves_it(self):
+        def term(end):
+            return {"start": {"certainty": "evidence-only", "not_after": "2001-03-01"},
+                    "end": {"certainty": "evidence-only", "not_before": end}}
+        self.write_group(group(chairs=[self.ada({**term("2001-08-01"), "rejected": ["issue #6"]},
+                                                {"start": self.WAS, "end": {"certainty": "ongoing"}})]))
+        chairs, _ = self.reseeded([self.ada(term("2001-12-01"), {"start": self.WAS, "end": {"certainty": "ongoing"}})])
+        self.assertEqual(chairs[0]["periods"][0], {**term("2001-12-01"), "rejected": ["issue #6"]})
+        self.assertEqual(len(chairs[0]["periods"]), 2)
+
+    def test_a_rejected_term_with_a_corrected_date_pairs_by_what_the_records_said(self):
+        self.write_group(group(chairs=[self.ada({"start": self.corrected_start(), "end": {"certainty": "exact", "date": "2015-01-01"},
+                                                 "rejected": ["issue #9"]})]))
+        chairs, _ = self.reseeded([self.ada({"start": self.WAS, "end": {"certainty": "exact", "date": "2015-01-01"}})])
+        self.assertTrue(all(cd.is_rejected(p) for p in chairs[0]["periods"]))
+
+    def test_a_correction_the_records_now_contradict_is_listed(self):
+        end = {"certainty": "announced", "date": "2020-05-01", "contributed": {"sources": ["issue #8"], "was": {"certainty": "ongoing"}}}
+        start = {"certainty": "announced", "date": "2009-06-01",
+                 "contributed": {"sources": ["issue #8"], "was": {"certainty": "exact", "date": "2010-01-01"}}}
+        self.write_group(group(chairs=[self.ada({"start": start, "end": end})]))
+        chairs, notes = self.reseeded([self.ada({"start": {"certainty": "exact", "date": "2010-01-01"},
+                                                 "end": {"certainty": "exact", "date": "2026-12-01"}})])
+        self.assertEqual(chairs[0]["periods"], [{"start": start, "end": end}])
+        self.assertTrue(any("for the end a contributor corrected" in n for n in notes))
+
     def render_group(self):
         out = self.root / "site"
         render.Site(cd.load(self.data), out, "example/chairs").build(Path(__file__).parent.parent / "site")
@@ -482,11 +523,61 @@ class SourcesRequiredTests(DataDirMixin, unittest.TestCase):
         g["chairs"][0]["periods"][0]["start"]["contributed"] = {"sources": ["issue #5"]}
         self.write_group(g)
         self.commit()
-        self.assertTrue(any("add `was`" in m for _, m in self.sources_problems()))
+        self.assertTrue(any("`contributed.was` must be what the records said" in m for _, m in self.sources_problems()))
         g["chairs"][0]["periods"][0]["start"]["contributed"]["was"] = was
         self.write_group(g)
         self.commit()
         self.assertEqual(self.sources_problems(), [])
+
+    def corrected_base(self):
+        """Base data whose start a contributor already corrected."""
+        g = group()
+        g["chairs"][0]["periods"][0]["start"] = {
+            "certainty": "announced", "date": "2004-03-01",
+            "contributed": {"sources": ["issue #5"], "was": {"certainty": "exact", "date": "2012-03-04"}}}
+        self.write_group(g)
+        self.commit()
+        self.git("checkout", "-q", "main")
+        self.git("merge", "-q", "change")
+        self.git("checkout", "-q", "-b", "again")
+        return g
+
+    def again_problems(self):
+        return [m for _, m in validate.changed_without_sources(cd.load(self.data), "change", self.root)]
+
+    def test_a_corrected_date_can_be_corrected_again(self):
+        g = self.corrected_base()
+        start = g["chairs"][0]["periods"][0]["start"]
+        start["date"] = "2004-02-01"
+        start["contributed"]["sources"].append("issue #10")
+        self.write_group(g)
+        self.commit()
+        self.assertEqual(self.again_problems(), [])
+
+    def test_taking_a_mark_off_needs_a_reason(self):
+        g = self.corrected_base()
+        del g["chairs"][0]["periods"][0]["start"]["contributed"]
+        self.write_group(g)
+        self.commit()
+        self.assertTrue(any("no longer marked as a contributor's correction" in m for m in self.again_problems()))
+        g["chairs"][0]["sources"] = ["issue #11: the 2004 date was a different group"]
+        self.write_group(g)
+        self.commit()
+        self.assertEqual(self.again_problems(), [])
+
+    def test_a_mark_on_an_unchanged_date_or_edited_notes_are_refused(self):
+        g = group()
+        g["chairs"][0]["periods"][0]["start"]["contributed"] = {"sources": ["issue #12"]}
+        g["chairs"][0]["periods"][0]["notes"] = ["Start: my own reasoning"]
+        self.write_group(g)
+        self.commit()
+        problems = [m for _, m in self.sources_problems()]
+        self.assertTrue(any("`contributed.was` must be what the records said" in m for m in problems), problems)
+        self.assertTrue(any("`notes` are written by the seed" in m for m in problems), problems)
+        g["chairs"][0]["periods"][0]["start"]["contributed"]["was"] = {"certainty": "exact", "date": "2012-03-04"}
+        self.write_group(g)
+        self.commit()
+        self.assertTrue(any("marked `contributed` but not changed" in m for _, m in self.sources_problems()))
 
     def test_a_term_that_was_not_one_is_marked_not_removed(self):
         g = group()
@@ -508,6 +599,15 @@ class SourcesRequiredTests(DataDirMixin, unittest.TestCase):
         self.write_group(g)
         self.commit()
         self.assertEqual(validate.changed_without_sources(cd.load(self.data), "change", self.root), [])
+        # Taking the rejection back needs a reason.
+        self.git("checkout", "-q", "change")
+        self.git("merge", "-q", "fix")
+        self.git("checkout", "-q", "-b", "unreject")
+        del g["chairs"][0]["periods"][0]["rejected"]
+        self.write_group(g)
+        self.commit()
+        problems = [m for _, m in validate.changed_without_sources(cd.load(self.data), "fix", self.root)]
+        self.assertTrue(any("no longer marked `rejected`" in m for m in problems), problems)
 
     def test_an_added_term_is_marked(self):
         g = group()

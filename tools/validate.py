@@ -366,59 +366,77 @@ def check_correction(b, which):
     return []
 
 
-def period_changes(old, new):
-    """What a pull request did to one entry's periods: problems, in words."""
-    problems = []
-    unmatched = list(old)
+def period_changes(old, new, new_sources=False):
+    """What a pull request did to one entry's periods: problems, in words.
 
-    def take(match):
-        for i, o in enumerate(unmatched):
-            if match(o):
-                return unmatched.pop(i)
-        return None
+    old and new pair as the reseed pairs a correction with the seed (cd.pair_periods, here also by marked
+    dates). Every change must be one the next reseed keeps, and carry its sources: a corrected date marked
+    `contributed` with `was`, what the records said, an added term marked, a term that wasn't one marked
+    `rejected`. Taking a mark off or a rejection back needs a reason in the entry's `sources` (new_sources).
+    """
+    def text(p):
+        return f"{cd.describe_start(p['start'])} to {cd.describe_end(p['end'])}"
 
+    def shaped(p):
+        return isinstance(p, dict) and isinstance(p.get("start"), dict) and isinstance(p.get("end"), dict)
+
+    old = [p for p in old if shaped(p)]
+    new = [p for p in new if shaped(p)]
+    rest_old, rest_new = list(old), []
     for p in new:
-        if not isinstance(p, dict) or not isinstance(p.get("start"), dict) or not isinstance(p.get("end"), dict):
-            continue
-        if take(lambda o: o == p) is not None:
-            continue
-        text = f"{cd.describe_start(p['start'])} to {cd.describe_end(p['end'])}"
-        if cd.is_rejected(p):
-            if take(lambda o: cd.same_bound(o["start"], p["start"]) and cd.same_bound(o["end"], p["end"])) is None:
-                problems.append(f"the term {text} is marked `rejected` but it isn't one the data had; "
-                                f"mark the period as it stood")
-            continue
-
-        def seed_side(o, side):
-            b = p[side]
-            if cd.is_corrected(b) and b["contributed"].get("was") is not None:
-                return cd.same_bound(b["contributed"]["was"], o[side])
-            return not cd.is_corrected(b) and cd.same_bound(b, o[side])
-
-        o = take(lambda o: seed_side(o, "start") or seed_side(o, "end"))
-        for side in ("start", "end"):
-            b = p[side]
-            if o is None:
+        if p in rest_old:
+            rest_old.remove(p)  # unchanged
+        else:
+            rest_new.append(p)
+    pairs = cd.pair_periods(rest_new, rest_old, values=True)
+    problems = []
+    for i, p in enumerate(rest_new):
+        if i not in pairs:
+            for side in ("start", "end"):
+                b = p[side]
+                if cd.is_rejected(p):
+                    problems.append(f"the term {text(p)} is marked `rejected` but it isn't one the data had; "
+                                    f"mark the period as it stood")
+                    break
                 if not cd.is_corrected(b) and not (side == "end" and b.get("certainty") == "ongoing"):
-                    problems.append(f"the added term {text} needs its {side} marked `contributed` with its sources")
-                elif cd.is_corrected(b) and b["contributed"].get("was") is not None:
-                    problems.append(f"the term {text}: its {side}'s `contributed.was` must be the {side} the data had")
-                continue
+                    problems.append(f"the added term {text(p)} needs its {side} marked `contributed` with its sources")
+                elif cd.is_corrected(b) and cd.records_value(b) is not None:
+                    problems.append(f"the added term {text(p)}: drop `was` from its {side}'s `contributed`; "
+                                    f"the records had no such term")
+            continue
+        o = rest_old[pairs[i]]
+        if (p.get("notes") or []) != (o.get("notes") or []):
+            problems.append(f"the term {text(p)}: its `notes` are written by the seed; leave them as they are")
+        if cd.is_rejected(o) and not cd.is_rejected(p) and not new_sources:
+            problems.append(f"the term {text(p)} is no longer marked `rejected`; add the reason to the entry's `sources`")
+        if cd.is_rejected(p):
+            if not (p["start"] == o["start"] and p["end"] == o["end"]):
+                problems.append(f"the term {text(p)} is marked `rejected`; leave its dates as they were")
+            continue
+        for side in ("start", "end"):
+            b, ob = p[side], o[side]
             if cd.is_corrected(b):
-                was = b["contributed"].get("was")
-                if was is None and not cd.same_bound(b, o[side]):
-                    problems.append(f"the term {text}: add `was` to its {side}'s `contributed`: the {side} it replaces, "
-                                    f"{cd.bound_value(o[side])}")
-                elif was is not None and not cd.same_bound(was, o[side]) and not (
-                        cd.is_corrected(o[side]) and o[side] == b):
-                    problems.append(f"the term {text}: its {side}'s `contributed.was` is not the {side} the data had, "
-                                    f"{cd.bound_value(o[side])}")
-            elif not cd.same_bound(b, o[side]):
-                problems.append(f"the term {text} changes its {side}; mark it `contributed` with its sources and `was`, "
-                                f"the {side} it replaces ({cd.bound_value(o[side])})")
-    for o in unmatched:
-        problems.append(f"the term {cd.describe_start(o['start'])} to {cd.describe_end(o['end'])} was removed; "
-                        f"keep it and mark it `rejected` with sources, so the next reseed doesn't bring it back")
+                expected = cd.records_value(ob)
+                was = cd.records_value(b)
+                if expected is None and was is not None:
+                    problems.append(f"the term {text(p)}: its {side} was added by a contributor; drop `was`")
+                elif expected is not None and was != expected:
+                    problems.append(f"the term {text(p)}: its {side}'s `contributed.was` must be what the records "
+                                    f"said, {expected}")
+                elif not cd.is_corrected(ob) and cd.same_bound(b, ob):
+                    problems.append(f"the term {text(p)}: its {side} is marked `contributed` but not changed")
+            elif cd.is_corrected(ob):
+                if not new_sources:
+                    problems.append(f"the term {text(p)}: its {side} is no longer marked as a contributor's correction "
+                                    f"(the next reseed would put back {cd.records_value(ob)}); add the reason to the "
+                                    f"entry's `sources`")
+            elif not cd.same_bound(b, ob):
+                problems.append(f"the term {text(p)} changes its {side}; mark it `contributed` with its sources and "
+                                f"`was`, what it replaces ({cd.bound_value(ob)})")
+    for j, o in enumerate(rest_old):
+        if j not in pairs.values():
+            problems.append(f"the term {text(o)} was removed; keep it and mark it `rejected` with sources, so the "
+                            f"next reseed doesn't bring it back")
     return problems
 
 
@@ -448,8 +466,9 @@ def changed_without_sources(data, base, repo_root):
             if old is not None and e.get("status") != "contributed" and \
                     strip_periods(old) == strip_periods(e) and old.get("periods") != e.get("periods"):
                 # Corrected dates and rejected terms carry their own sources, and keep the entry updating.
+                added_sources = bool(set(e.get("sources") or []) - set(old.get("sources") or []))
                 problems += [(g["_path"], f"{e.get('name', '?')}: {msg}")
-                             for msg in period_changes(old.get("periods") or [], e.get("periods") or [])]
+                             for msg in period_changes(old.get("periods") or [], e.get("periods") or [], added_sources)]
                 continue
             verb = "adds" if old is None else "changes"
             confirming = old is not None and strip_confirmations(old) == strip_confirmations(e)
