@@ -327,9 +327,12 @@ def records_value(bound):
     return bound_value(bound)
 
 
-def is_added(period):
-    """A term contributors added: a marked date with no `was`, so no term in the records to pair it with."""
-    return not is_rejected(period) and any(
+def is_added(period, even_rejected=False):
+    """A term contributors added: a marked date with no `was`, so no term in the records to pair it with.
+
+    A rejected one counts only with even_rejected (earlier rules let contributors reject an added term).
+    """
+    return (even_rejected or not is_rejected(period)) and any(
         is_corrected(period.get(side)) and records_value(period.get(side)) is None for side in ("start", "end"))
 
 
@@ -355,15 +358,24 @@ def spans_overlap(a, b):
     return a is not None and b is not None and a[0] < b[1] and b[0] < a[1]
 
 
-def pair_periods(claims, targets, values=False):
+def weak_bound(value):
+    """An end too common to pair terms on by itself: ongoing, or group-closed with no date."""
+    return value.get("certainty") == "ongoing" or (value.get("certainty") == "group-closed" and not value.get("date"))
+
+
+def pair_periods(claims, targets, values=False, others=()):
     """claim index -> target index: which term in targets each term in claims stands for.
 
     Terms pair by what the records said: a corrected date's `was`, or a date nobody marked. The pair with the
-    most such dates in common wins; an ongoing end alone is too common to pair on. A term that pairs that way
-    with nothing pairs with the one term whose dates overlap its own, if there is just one: both must have a
-    latest day (records_span), and sharing only a boundary day is not overlapping. A rejected term pairs only
+    most such dates in common wins; an ongoing end, or an undated group-closed one, alone is too common to pair
+    on (weak_bound). A term that pairs that way with nothing pairs by overlap: with the one unpaired target its
+    dates overlap, if that target overlaps no other unpaired term of the entry (so a target the seed made by
+    merging two terms takes neither). Both must have a latest day (records_span), and sharing only a boundary
+    day is not overlapping. A rejected term pairs only
     by its dates: overlap would hide a real term next to it. Added terms pair with nothing, unless values is
-    set (comparing two versions of the data): then marked dates count too.
+    set (comparing two versions of the data): then marked dates count too. Others are the entry's unmarked
+    terms: they pair by their dates too, so a claim can't take a target that plainly is one of them, but
+    their pairs are not returned.
     """
     def score(c, t):
         n = 0.0
@@ -372,26 +384,31 @@ def pair_periods(claims, targets, values=False):
             if values and a is None:
                 a, b = bound_value(c.get(side)), bound_value(t.get(side))
             if a is not None and a == b:
-                n += 0.5 if a.get("certainty") == "ongoing" else 1
+                n += 0.5 if weak_bound(a) else 1
         return n
 
     pairs, taken = {}, set()
-    candidates = sorted(((score(c, t), i, j) for i, c in enumerate(claims) if values or not is_added(c)
+    every = list(claims) + list(others)
+    candidates = sorted(((score(c, t), i, j) for i, c in enumerate(every) if i >= len(claims) or values or not is_added(c)
                          for j, t in enumerate(targets)), key=lambda x: (-x[0], x[1], x[2]))
     for n, i, j in candidates:
         if n >= 1 and i not in pairs and j not in taken:
             pairs[i] = j
             taken.add(j)
+    unpaired = [k for k in range(len(every)) if k not in pairs]
     for i, c in enumerate(claims):
         if i in pairs or is_rejected(c) or (is_added(c) and not values):
             continue
         span = records_span(c)
         overlapping = [j for j, t in enumerate(targets) if j not in taken and not is_rejected(t)
                        and spans_overlap(span, records_span(t))]
-        if len(overlapping) == 1:
+        if len(overlapping) != 1:
+            continue
+        target_span = records_span(targets[overlapping[0]])
+        if [k for k in unpaired if spans_overlap(target_span, records_span(every[k]))] == [i]:
             pairs[i] = overlapping[0]
             taken.add(overlapping[0])
-    return pairs
+    return {i: j for i, j in pairs.items() if i < len(claims)}
 
 
 def person_key(entry):

@@ -1,6 +1,8 @@
 """Tests for validate.py and render.py: python -m unittest discover tools"""
 
+import contextlib
 import datetime
+import io
 import json
 import subprocess
 import sys
@@ -520,6 +522,11 @@ class PairingTests(unittest.TestCase):
         self.assertTrue(any("add the reason" in m for m in validate.period_changes([added, real], [real])))
         self.assertEqual(validate.period_changes([added, real], [real], True), [])
 
+    def test_an_added_term_rejected_under_the_earlier_rules_can_be_deleted(self):
+        legacy = {"start": marked(exact("2001-01-01")), "end": marked(exact("2003-05-01")), "rejected": ["issue #21"]}
+        real = {"start": exact("2003-05-01"), "end": exact("2010-01-01")}
+        self.assertEqual(validate.period_changes([legacy, real], [real], True), [])
+
     def test_a_rejected_added_term_does_not_hide_the_term_it_touches(self):
         added = {"start": marked(exact("2001-01-01")), "end": marked(exact("2003-05-01")), "rejected": ["issue #21"]}
         real = {"start": exact("2003-05-01"), "end": exact("2010-01-01")}
@@ -551,6 +558,31 @@ class PairingTests(unittest.TestCase):
         out, notes = self.merged(seed, mine)
         self.assertEqual(out, [mine[0], seed[1]])
         self.assertTrue(any("the corrected terms now overlap" in n for n in notes))
+
+    def test_a_rejection_does_not_take_a_real_term_on_an_undated_closing(self):
+        real = {"start": {"certainty": "approximate", "date": "1990-06-01"}, "end": {"certainty": "group-closed"}}
+        rejected = {"start": {"certainty": "evidence-only", "not_after": "2001-10-09"}, "end": {"certainty": "group-closed"},
+                    "rejected": ["issue #25"]}
+        seed = [{"start": {"certainty": "approximate", "date": "1990-02-17"}, "end": {"certainty": "group-closed"}}]
+        out, notes = self.merged(seed, [real, rejected])
+        self.assertIn(seed[0], out)
+        self.assertTrue(any("no longer suggests the rejected term" in n for n in notes))
+
+    def test_a_correction_does_not_land_on_a_term_the_seed_merged(self):
+        early = {"start": {"certainty": "evidence-only", "not_after": "1998-03-23"}, "end": {"certainty": "announced", "date": "2002-01-25"}}
+        later = {"start": exact("2004-01-03"), "end": marked(exact("2009-07-16"), was={"certainty": "ongoing"})}
+        merged = {"start": exact("1998-04-22"), "end": exact("2026-12-10")}
+        out, notes = self.merged([merged], [early, later])
+        self.assertEqual(out, [merged, later])
+        self.assertTrue(any("no term in the new seed matches" in n for n in notes))
+
+    def test_unmarked_terms_keep_the_seed_terms_they_share_dates_with(self):
+        first = {"start": exact("1998-04-19"), "end": exact("2001-03-03")}
+        corrected = {"start": marked({"certainty": "announced", "date": "1993-11-08"}, was=exact("2003-08-09")), "end": exact("2005-03-03")}
+        seed = [{"start": exact("1998-04-19"), "end": {"certainty": "approximate", "date": "2005-07"}}]
+        out, notes = self.merged(seed, [first, corrected])
+        self.assertEqual(out, [corrected, seed[0]])
+        self.assertTrue(any("no term in the new seed matches" in n for n in notes))
 
     def test_terms_that_only_share_a_day_do_not_overlap(self):
         corrected = {"start": marked(exact("2004-01-01"), was=exact("2005-01-01")), "end": exact("2010-01-01")}
@@ -663,6 +695,24 @@ class SourcesRequiredTests(DataDirMixin, unittest.TestCase):
         self.write_group(g)
         self.commit()
         self.assertEqual(self.again_problems(), [])
+
+    def quiet_main(self):
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            return validate.main([str(self.data), "--base", "change"])
+
+    def test_malformed_sources_or_person_are_reported_not_a_crash(self):
+        g = self.corrected_base()
+        g["chairs"][0]["sources"] = [{"See RFC 1234": "section 2"}]
+        self.write_group(g)
+        self.commit()
+        self.assertEqual(self.quiet_main(), 1)
+        g["chairs"][0]["sources"] = ["issue #11"]
+        g["chairs"][0]["person"] = [1]
+        g["rejected"] = [{"person": [1], "sources": ["issue #12"]}]
+        self.write_group(g)
+        self.commit()
+        self.assertTrue(any("`person` must be" in m for m in self.problems()))
+        self.assertEqual(self.quiet_main(), 1)
 
     def test_taking_a_mark_off_needs_a_reason(self):
         g = self.corrected_base()

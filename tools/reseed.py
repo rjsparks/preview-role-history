@@ -9,8 +9,8 @@ deleted:
 
 - corrected dates are kept: a start or end marked `contributed: {sources,
   was}` replaces the seed's in the seed's term it pairs with (by `was`, by a
-  date nobody marked, or as the one term whose dates overlap it, both having
-  a latest day), and the rest of that term, and the person's other terms,
+  date nobody marked, or by overlap when neither term overlaps any other,
+  both having a latest day), and the rest of that term, and the person's other terms,
   come from the new seed (so a chair whose start a contributor corrected
   still gets the end the datatracker records later). A term marked
   `rejected` keeps the seed's term it pairs with by its dates out, and takes
@@ -85,15 +85,18 @@ def merge_periods(seed_periods, mine_periods, notes, where):
     """The seed's periods with the corrected dates, added terms and rejected terms in mine applied.
 
     Each corrected or rejected term is paired with the seed's term it stands for (cd.pair_periods): by what
-    the records said (`was`, or a date nobody marked), else, for a corrected term, by being the one seed term
-    its dates overlap.
+    the records said (`was`, or a date nobody marked), else, for a corrected term, by overlap, when the seed
+    term overlaps no other of the person's terms. The person's unmarked terms take part in the pairing by
+    dates, so a correction can't take the seed term one of them plainly is.
     """
     claims = [p for p in mine_periods or [] if isinstance(p, dict) and (
         cd.is_rejected(p) or cd.is_corrected(p.get("start")) or cd.is_corrected(p.get("end")))]
     if not claims:
         return seed_periods
     seed_periods = list(seed_periods or [])
-    pairs = cd.pair_periods(claims, seed_periods)
+    others = [p for p in mine_periods or [] if isinstance(p, dict) and isinstance(p.get("start"), dict)
+              and isinstance(p.get("end"), dict) and not any(p is c for c in claims)]
+    pairs = cd.pair_periods(claims, seed_periods, others=others)
     paired = {j: i for i, j in pairs.items()}
 
     def text(p):

@@ -118,7 +118,7 @@ def check(data):
         rejected = g.get("rejected") or []
         rejected_people = set()
         for r in rejected if isinstance(rejected, list) else [None]:
-            if not (isinstance(r, dict) and r.get("person") is not None and _string_list(r.get("sources"))):
+            if not (isinstance(r, dict) and isinstance(r.get("person"), (int, str)) and _string_list(r.get("sources"))):
                 bad("each `rejected` item needs `person` and a `sources` list saying why they were not a chair")
                 continue
             rejected_people.add(r["person"])
@@ -138,6 +138,7 @@ def check(data):
                     bad(f"{where}: needs `person` (datatracker id) or, for someone with no datatracker record, `name`")
             elif not isinstance(pid, (int, str)):
                 bad(f"{where}: `person` must be a datatracker person id, or the key of someone added to people.yaml")
+                continue
             elif pid not in data.people:
                 bad(f"{where}: person {pid!r} is not in data/people.yaml; add them there too")
             if e.get("person") in rejected_people:
@@ -455,7 +456,7 @@ def period_changes(old, new, new_sources=False):
     for j, o in enumerate(rest_old):
         if j in pairs.values():
             continue
-        if cd.is_added(o):
+        if cd.is_added(o, even_rejected=True):
             if not new_sources:
                 problems.append(f"the added term {text(o)} was deleted; add the reason to the entry's `sources`")
         else:
@@ -490,7 +491,8 @@ def changed_without_sources(data, base, repo_root):
             if old is not None and e.get("status") != "contributed" and \
                     strip_periods(old) == strip_periods(e) and old.get("periods") != e.get("periods"):
                 # Corrected dates and rejected terms carry their own sources, and keep the entry updating.
-                added_sources = bool(set(e.get("sources") or []) - set(old.get("sources") or []))
+                added_sources = bool({s for s in e.get("sources") or [] if isinstance(s, str)}
+                                     - {s for s in old.get("sources") or [] if isinstance(s, str)})
                 problems += [(g["_path"], f"{e.get('name', '?')}: {msg}")
                              for msg in period_changes(old.get("periods") or [], e.get("periods") or [], added_sources)]
                 continue
@@ -536,7 +538,9 @@ def main(argv=None):
     repo_root = data_dir.parent
     data = cd.load(data_dir)
     problems = check(data)
-    if args.base:
+    if args.base and problems:
+        print("The sources check runs once these problems are fixed.")
+    elif args.base:
         problems += changed_without_sources(data, args.base, repo_root)
     report(problems, repo_root)
     if problems:
