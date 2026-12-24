@@ -214,6 +214,8 @@ def bof_phase(group, period):
     if not chartered or not valid_date(norm_date(chartered)):
         return None
     chartered = earliest(norm_date(chartered))
+    if not datetime.date(1900, 1, 1) <= chartered <= datetime.date(2999, 12, 31):
+        return None  # no IETF group; validate reports it
     # Ended before chartering, or could only have run a few days past it: a charter page or announcement
     # dated just after chartering is what bounds the end (oauth, Mark Nottingham: chartered 2009-05-12,
     # gone from the charter page last modified 2009-05-15).
@@ -308,7 +310,8 @@ def shown_periods(entry):
 
 def shown_chairs(group):
     """A group's chair entries with a term to show: one whose every term is rejected is not a chair here."""
-    return [e for e in group.get("chairs") or [] if isinstance(e, dict) and shown_periods(e)]
+    chairs = group.get("chairs")
+    return [e for e in chairs if isinstance(e, dict) and shown_periods(e)] if isinstance(chairs, list) else []
 
 
 def has_corrections(entry):
@@ -347,6 +350,41 @@ def records_span(period):
     return None if first is None or last is None else (first, last)
 
 
+def could_cover(period):
+    """Every day a term could cover, by what the records said: unknown limits run to date.min and date.max.
+
+    A start known only as "by" a date, or by evidence, could be any time before; an end with no latest day
+    could be any time after.
+    """
+    start, end = (records_value(period.get(side)) or bound_value(period.get(side)) for side in ("start", "end"))
+    fs, fe = bound_fields(start), bound_fields(end)
+
+    def day(value, pick):
+        return pick(value) if value and valid_date(value) else None
+    if fs["not_before"]:
+        first = day(fs["not_before"], earliest)
+    elif start.get("certainty") in ("exact", "approximate", "announced"):
+        first = day(fs["date"], earliest)
+    else:
+        first = None
+    if end.get("certainty") == "ongoing":
+        last = None
+    elif end.get("certainty") in ("between", "evidence-only"):
+        last = day(fe["not_after"], latest)
+    else:
+        last = day(fe["date"], latest)
+    return first or datetime.date.min, last or datetime.date.max
+
+
+def certain_span(period):
+    """The days a term surely covers, by what the records said: from its latest possible start to its earliest
+    possible end (the other way round for a short term whose dates are vaguer than it is long)."""
+    start, end = (records_value(period.get(side)) or bound_value(period.get(side)) for side in ("start", "end"))
+    first, last = could_cover(period)
+    a, b = latest_start(start) or first, earliest_end(end) or last
+    return (a, b) if a <= b else (b, a)
+
+
 def shown_span(period):
     """The first and last day a term could cover, as it is shown; None if either is unbounded."""
     first, last = earliest_start(period.get("start") or {}), latest_end(period.get("end") or {})
@@ -363,22 +401,22 @@ def weak_bound(value):
     return value.get("certainty") == "ongoing" or (value.get("certainty") == "group-closed" and not value.get("date"))
 
 
-def pair_periods(claims, targets, values=False, others=()):
+def pair_periods(claims, targets, values=False, others=(), with_others=False):
     """claim index -> target index: which term in targets each term in claims stands for.
 
     Terms pair by what the records said: a corrected date's `was`, or a date nobody marked. The pair with the
     most such dates in common wins, and on a tie an unmarked term (in others) goes first. An ongoing end alone
     is too common to pair on, and so is an undated group-closed one (weak_bound), unless it is the only one on
     each side. A pair made on a single date (a start and an ongoing end together are not one) also needs the
-    target to overlap no other unpaired term of the entry: a target the seed made by merging two terms has the
-    first one's start and the second one's end. A
-    term that pairs that way with nothing pairs by overlap: with the one unpaired target its dates overlap, if
-    that target overlaps no other unpaired term of the entry. Both must have a latest day (records_span), and
-    sharing only a boundary day is not overlapping. A rejected term pairs only
+    target to reach into no other unpaired term of the entry where the claim couldn't (alone_on below): a
+    target the seed made by merging two terms has the first one's start and the second one's end. Scoring
+    repeats until nothing new pairs, so the order of the terms doesn't matter. A term that pairs that way with
+    nothing pairs by overlap: with the one unpaired target its dates overlap, if that target passes the same
+    test. Both must have a latest day (records_span), and sharing only a boundary day is not overlapping. A rejected term pairs only
     by its dates: overlap would hide a real term next to it. Added terms pair with nothing, unless values is
     set (comparing two versions of the data): then marked dates count too. Others are the entry's unmarked
     terms: they pair by their dates too, so a claim can't take a target that plainly is one of them, but
-    their pairs are not returned.
+    their pairs are returned only with_others, under their index in others plus len(claims).
     """
     every = list(claims) + list(others)
 
@@ -401,20 +439,46 @@ def pair_periods(claims, targets, values=False, others=()):
                 n += 0.5 if weak_bound(a) and not lone else 1
         return n
 
+    def reach(t, claim):
+        """Where target t could run, beside a claim that could run over claim: a limit the records left open
+        runs on, but not past the claim's own when the target's known limit falls inside the claim's time
+        (a term "by" a date the claim began before is the claim's own start, not a reach into an earlier term)."""
+        first, last = could_cover(t)
+        sure = certain_span(t)
+        if first == datetime.date.min and sure[0] > claim[0]:
+            first = claim[0]
+        if last == datetime.date.max and sure[1] < claim[1]:
+            last = claim[1]
+        return first, last
+
     def alone_on(j, i, paired):
-        """Target j overlaps no term of the entry but every[i] that is unpaired and could be the records' own
-        (an added term never is)."""
-        span = records_span(targets[j])
-        return all(k == i or k in paired or (is_added(every[k]) and not values)
-                   or not spans_overlap(span, records_span(every[k])) for k in range(len(every)))
+        """Target j reaches into the certain time of no other unpaired term of the entry that could be the
+        records' own (an added term never is), unless every[i] could reach there too: a target the seed made by
+        merging two terms reaches back into the first one's time, and the second term doesn't. The target's and
+        the claim's unknown limits run on (could_cover); the other term counts only where it surely ran
+        (certain_span), so a vague boundary between two terms is not a merge."""
+        target, claim = reach(targets[j], could_cover(every[i])), could_cover(every[i])
+        for k in range(len(every)):
+            if k == i or k in paired or (is_added(every[k]) and not values):
+                continue
+            other = certain_span(every[k])
+            if spans_overlap(target, other) and not spans_overlap(claim, other):
+                return False
+        return True
 
     pairs, taken = {}, set()
     candidates = sorted(((score(c, t), i, j) for i, c in enumerate(every) if i >= len(claims) or values or not is_added(c)
                          for j, t in enumerate(targets)), key=lambda x: (-x[0], x[1] < len(claims), x[1], x[2]))
-    for n, i, j in candidates:
-        if n >= 1 and i not in pairs and j not in taken and (n >= 1.5 or alone_on(j, i, pairs)):
-            pairs[i] = j
-            taken.add(j)
+    # Again until nothing new pairs: a term refused for another that pairs later in the pass pairs next time.
+    # Two versions of one file (values) don't merge terms, so a single date is enough there.
+    added = True
+    while added:
+        added = False
+        for n, i, j in candidates:
+            if n >= 1 and i not in pairs and j not in taken and (n >= 1.5 or values or alone_on(j, i, pairs)):
+                pairs[i] = j
+                taken.add(j)
+                added = True
     scored = dict(pairs)
     for i, c in enumerate(claims):
         if i in pairs or is_rejected(c) or (is_added(c) and not values):
@@ -427,7 +491,7 @@ def pair_periods(claims, targets, values=False, others=()):
         if alone_on(overlapping[0], i, scored):
             pairs[i] = overlapping[0]
             taken.add(overlapping[0])
-    return {i: j for i, j in pairs.items() if i < len(claims)}
+    return dict(pairs) if with_others else {i: j for i, j in pairs.items() if i < len(claims)}
 
 
 def person_key(entry):
@@ -460,7 +524,7 @@ def load(data_dir):
     # by id; once it does, both are the same person.
     by_uuid = {str(p["uuid"]): pid for pid, p in people.items() if isinstance(pid, int) and p.get("uuid")}
     for g in groups.values():
-        for e in g.get("chairs") or []:
+        for e in g.get("chairs") if isinstance(g.get("chairs"), list) else []:
             if isinstance(e, dict) and isinstance(e.get("person"), str) and e["person"] in by_uuid:
                 e["person"] = by_uuid[e["person"]]
     area_directors = None

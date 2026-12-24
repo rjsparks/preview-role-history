@@ -96,8 +96,9 @@ def merge_periods(seed_periods, mine_periods, notes, where):
     seed_periods = list(seed_periods or [])
     others = [p for p in mine_periods or [] if isinstance(p, dict) and isinstance(p.get("start"), dict)
               and isinstance(p.get("end"), dict) and not any(p is c for c in claims)]
-    pairs = cd.pair_periods(claims, seed_periods, others=others)
-    paired = {j: i for i, j in pairs.items()}
+    pairs = cd.pair_periods(claims, seed_periods, others=others, with_others=True)
+    paired = {j: i for i, j in pairs.items() if i < len(claims)}
+    unmatched = [k for k in range(len(seed_periods)) if k not in pairs.values()]
 
     def text(p):
         return f"{cd.describe_start(p['start'])} to {cd.describe_end(p['end'])}"
@@ -111,6 +112,14 @@ def merge_periods(seed_periods, mine_periods, notes, where):
         if cd.is_rejected(c):
             # Kept with the seed's present dates, so the next seed still finds it.
             out.append({"start": s["start"], "end": s["end"], "rejected": c["rejected"]})
+            if cd.records_value(c["start"]) != cd.bound_value(s["start"]):
+                notes.append(f"{where}: the new seed moves the start of the rejected term {text(c)} to "
+                             f"{cd.describe_start(s['start'])}; it stays rejected, check it")
+            for k in unmatched:  # a seed term no term of the entry stands for, inside the rejected one's time
+                other = seed_periods[k]
+                if cd.spans_overlap(cd.certain_span(c), cd.certain_span(other)):
+                    notes.append(f"{where}: the new seed's term {text(other)} falls within the rejected term {text(c)} "
+                                 f"(now paired with {text(s)}); check whether it is part of it")
             continue
         merged = {}
         for side in ("start", "end"):
@@ -158,6 +167,28 @@ def has_contributions(group):
     )
 
 
+def settle(periods, group, notes, where):
+    """Square a merged entry's corrections with the new seed's group and dates, as the update tool does.
+
+    A contributor's "still chair" in a group the seed has since closed ends at the closing (the mark stays,
+    so later seeds keep it over the records' end); a corrected term that now ends before it starts is noted.
+    """
+    for p in periods:
+        if cd.is_rejected(p):
+            continue
+        end = p.get("end")
+        if group.get("state") in cd.CLOSED_STATES and cd.is_corrected(end) and end.get("certainty") == "ongoing":
+            closed = cd.norm_date(group.get("closed"))
+            p["end"] = {"certainty": "group-closed", **({"date": closed} if closed else {}), "contributed": end["contributed"]}
+            notes.append(f"{where}: a contributor said they chair on, but the group has closed; their term now ends "
+                         f"at the closing")
+        if cd.has_corrections({"periods": [p]}):
+            first, last = cd.earliest_start(p["start"]), cd.latest_end(p["end"])
+            if first and last and last < first:
+                notes.append(f"{where}: the corrected term {cd.describe_start(p['start'])} to {cd.describe_end(p['end'])} "
+                             f"now ends before it starts; check it")
+
+
 def overlay(seed, mine, ids, notes, acronym):
     """The seed's group with the contributions in mine applied."""
     if mine.get("overrides"):
@@ -183,7 +214,9 @@ def overlay(seed, mine, ids, notes, acronym):
             continue
         if key in by_key:
             target = by_key[key]
-            target["periods"] = merge_periods(target.get("periods"), e.get("periods"), notes, f"{acronym}: {e.get('name')}")
+            where = f"{acronym}: {e.get('name')}"
+            target["periods"] = merge_periods(target.get("periods"), e.get("periods"), notes, where)
+            settle(target["periods"], seed, notes, where)
             if e.get("sources"):
                 target["sources"] = list(dict.fromkeys((target.get("sources") or []) + e["sources"]))
         else:

@@ -111,6 +111,9 @@ def check(data):
             bad("`iesg_actions` must be a list of {date, decision, url}")
         if g.get("began_as") is not None and not (isinstance(g["began_as"], list) and all(isinstance(a, str) for a in g["began_as"])):
             bad("`began_as` must be a list of acronyms")
+        if g.get("chartered") is not None and cd.valid_date(cd.norm_date(g["chartered"])) \
+                and not 1900 <= int(cd.norm_date(g["chartered"])[:4]) <= 2999:
+            bad("`chartered` must be a date in an IETF group's lifetime")
         if g.get("chartered") is not None and not cd.valid_date(cd.norm_date(g["chartered"])):
             bad("`chartered` must be a date written YYYY-MM-DD, YYYY-MM or YYYY")
         overrides = g.get("overrides")
@@ -129,6 +132,9 @@ def check(data):
         closed = g.get("state") in cd.CLOSED_STATES
         closed_on = cd.norm_date(g.get("closed"))
         seen = set()
+        if not isinstance(g.get("chairs") or [], list):
+            bad("`chairs` must be a list of chair entries")
+            continue
         for i, e in enumerate(g.get("chairs") or []):
             where = f"chairs[{i}] ({e.get('name', '?')})" if isinstance(e, dict) else f"chairs[{i}]"
             if not isinstance(e, dict):

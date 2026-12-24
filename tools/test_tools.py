@@ -592,7 +592,7 @@ class PairingTests(unittest.TestCase):
         seed = {"start": {"certainty": "between", "not_before": "2013-03-13", "not_after": "2013-07-28"}, "end": dict(closing)}
         out, notes = self.merged([dict(seed)], [{**mine, "rejected": ["issue #9"]}])
         self.assertEqual(out, [{**seed, "rejected": ["issue #9"]}])
-        self.assertEqual(notes, [])
+        self.assertTrue(len(notes) == 1 and "moves the start of the rejected term" in notes[0])
         corrected = {"start": mine["start"], "end": marked(exact("2014-01-01"), was=dict(closing))}
         out, notes = self.merged([dict(seed)], [corrected])
         self.assertEqual(out, [{"start": seed["start"], "end": corrected["end"]}])
@@ -614,6 +614,81 @@ class PairingTests(unittest.TestCase):
         corrected = {"start": exact("1998-04-22"), "end": marked(exact("2001-06-01"), was=exact("2002-01-25"))}
         target = {"start": exact("1998-04-22"), "end": exact("2003-01-01")}
         self.assertEqual(cd.pair_periods([corrected], [target], others=[unmarked]), {})
+
+    def between(self, a, b):
+        return {"certainty": "between", "not_before": a, "not_after": b}
+
+    def test_a_merged_seed_term_ending_at_an_undated_closing_is_not_taken(self):
+        first = {"start": {"certainty": "announced", "date": "2008-11-21"}, "end": self.between("2011-12-09", "2011-12-09")}
+        second = {"start": marked(exact("2012-01-15"), was=self.between("2011-12-09", "2012-03-25")), "end": {"certainty": "group-closed"}}
+        merged = {"start": {"certainty": "announced", "date": "2008-11-16"}, "end": {"certainty": "group-closed"}}
+        for claim in (second, {**second, "start": second["start"]["contributed"]["was"], "rejected": ["issue #26"]}):
+            with self.subTest(rejected=cd.is_rejected(claim)):
+                out, notes = self.merged([dict(merged)], [first, claim])
+                self.assertIn(merged, out)
+                self.assertTrue(notes)
+
+    def test_a_merged_seed_term_starting_by_a_date_is_not_taken(self):
+        first = {"start": {"certainty": "on-or-before", "date": "2010-11-07"}, "end": self.between("2011-12-09", "2011-12-09")}
+        second = {"start": marked(exact("2012-01-15"), was=self.between("2011-12-09", "2012-03-13")), "end": exact("2015-07-23")}
+        merged = {"start": {"certainty": "on-or-before", "date": "2011-12-09"}, "end": exact("2015-07-23")}
+        out, notes = self.merged([dict(merged)], [first, second])
+        self.assertIn(merged, out)
+        self.assertIn(second, out)
+
+    def test_a_term_that_also_starts_by_the_import_date_still_pairs(self):
+        earlier = {"start": exact("2001-01-01"), "end": exact("2005-01-01")}
+        later = {"start": marked(exact("2008-01-01"), was={"certainty": "on-or-before", "date": "2011-12-09"}),
+                 "end": {"certainty": "ongoing"}}
+        seed = [dict(earlier), {"start": {"certainty": "on-or-before", "date": "2011-12-09"}, "end": exact("2026-11-15")}]
+        out, notes = self.merged(seed, [earlier, later])
+        self.assertEqual(out, [earlier, {"start": later["start"], "end": exact("2026-11-15")}])
+
+    def test_a_term_by_a_date_inside_the_claims_time_does_not_reach_an_earlier_term(self):
+        early = {"start": {"certainty": "announced", "date": "1998-03"}, "end": {"certainty": "evidence-only", "not_before": "1998-06"}}
+        later = {"start": {"certainty": "announced", "date": "2009-07-16"}, "end": marked(exact("2027-01-01"), was=exact("2026-11-15"))}
+        seed = [dict(early), {"start": {"certainty": "on-or-before", "date": "2012-02-02"}, "end": exact("2026-11-15")}]
+        self.assertEqual(cd.pair_periods([later], seed, others=[early]), {0: 1})
+
+    def test_a_vague_boundary_between_two_terms_is_not_a_merge(self):
+        # idr, person 10535: the seed's single term ends a few weeks into the window the next term starts in.
+        first = {"start": marked(exact("1990-01-01"), was={"certainty": "evidence-only", "not_after": "1994-12-05"}),
+                 "end": self.between("2009-03-24", "2009-06-01")}
+        second = {"start": self.between("2009-06-01", "2009-07-26"), "end": {"certainty": "evidence-only", "not_before": "2009-07-26"}}
+        seed = [{"start": {"certainty": "evidence-only", "not_after": "1994-12-05"}, "end": {"certainty": "announced", "date": "2009-06-30"}}]
+        self.assertEqual(cd.pair_periods([first], seed, others=[second]), {0: 0})
+
+    def test_pairing_does_not_depend_on_the_order_of_the_terms(self):
+        p1 = {"start": exact("2000-01-01"), "end": self.between("2005-01-01", "2005-02-01"), "rejected": ["issue #2"]}
+        p2 = {"start": marked(exact("2005-08-01"), was=self.between("2005-06-01", "2005-09-01")), "end": exact("2010-01-01")}
+        t1 = {"start": exact("2000-01-01"), "end": self.between("2005-01-01", "2005-07-01")}
+        t2 = {"start": self.between("2005-07-01", "2005-09-01"), "end": exact("2010-01-01")}
+        self.assertEqual(cd.pair_periods([p1, p2], [t1, t2]), {0: 0, 1: 1})
+        self.assertEqual(cd.pair_periods([p2, p1], [t1, t2]), {0: 1, 1: 0})
+
+    def test_an_out_of_range_chartering_date_does_not_crash_the_bof_check(self):
+        term = {"start": exact("2001-01-01"), "end": exact("2002-01-01")}
+        for day in ("0001-01-10", "9999-12-25"):
+            self.assertIsNone(cd.bof_phase({"bof": True, "state": "active", "chartered": day}, term))
+
+    def test_splitting_an_added_term_is_not_deleting_it(self):
+        whole = {"start": marked(exact("2000-01-01")), "end": marked(exact("2010-01-01"))}
+        parts = [{"start": marked(exact("2000-01-01")), "end": marked(exact("2005-01-01"))},
+                 {"start": marked(exact("2006-01-01")), "end": marked(exact("2010-01-01"))}]
+        self.assertEqual(validate.period_changes([whole], parts), [])
+
+    def test_a_rejected_term_the_seed_splits_is_noted(self):
+        rejected = {"start": exact("2008-11-16"), "end": exact("2013-04-09"), "rejected": ["issue #3"]}
+        seed = [{"start": exact("2008-11-16"), "end": self.between("2011-12-09", "2011-12-09")},
+                {"start": self.between("2011-12-09", "2012-03-25"), "end": exact("2013-04-09")}]
+        out, notes = self.merged(seed, [rejected])
+        self.assertTrue(any("falls within the rejected term" in n for n in notes))
+
+    def test_a_seed_term_the_entry_already_has_is_not_noted_inside_a_rejected_one(self):
+        first = {"start": {"certainty": "on-or-before", "date": "1999-01-01"}, "end": {"certainty": "announced", "date": "2000-06-15"}}
+        second = {"start": {"certainty": "evidence-only", "not_after": "2005-03-03"}, "end": {"certainty": "ongoing"}}
+        out, notes = self.merged([first, second], [dict(first), {**second, "rejected": ["issue #2"]}])
+        self.assertEqual(notes, [])
 
     def test_terms_that_only_share_a_day_do_not_overlap(self):
         corrected = {"start": marked(exact("2004-01-01"), was=exact("2005-01-01")), "end": exact("2010-01-01")}
@@ -644,6 +719,37 @@ class PairingTests(unittest.TestCase):
 
 
 class OnlyRejectedTests(DataDirMixin, unittest.TestCase):
+    def seed_with(self, g):
+        seed = self.root / "seed"
+        (seed / "groups").mkdir(parents=True, exist_ok=True)
+        (seed / "reference").mkdir(exist_ok=True)
+        (seed / "groups" / "abc.yaml").write_text(yaml.safe_dump(g, sort_keys=False))
+        (seed / "reference" / "people.yaml").write_text(yaml.safe_dump(PEOPLE))
+        return seed
+
+    def test_still_chair_in_a_group_the_seed_has_closed_ends_at_the_closing(self):
+        end = marked({"certainty": "ongoing"}, was=exact("2020-01-01"))
+        self.write_group(group(chairs=[{"person": 1, "name": "Ada Chair", "status": "confirmed",
+                                        "periods": [{"start": exact("2012-03-04"), "end": end}]}]))
+        closed = group(state="conclude", closed="2026-12-01", chairs=[{"person": 1, "name": "Ada Chair", "status": "confirmed",
+                       "periods": [{"start": exact("2012-03-04"), "end": exact("2020-01-01")}]}])
+        notes = []
+        self.assertEqual(reseed.reseed(self.seed_with(closed), self.data, notes), [])
+        period = yaml.safe_load((self.data / "groups" / "abc.yaml").read_text())["chairs"][0]["periods"][0]
+        self.assertEqual(period["end"], {"certainty": "group-closed", "date": "2026-12-01", "contributed": end["contributed"]})
+        self.assertTrue(any("the group has closed" in n for n in notes))
+        self.assertEqual(self.problems(), [])
+
+    def test_a_corrected_end_the_seed_moves_the_start_past_is_noted(self):
+        end = marked(exact("2013-01-01"), was=exact("2015-01-01"))
+        self.write_group(group(chairs=[{"person": 1, "name": "Ada Chair", "status": "confirmed",
+                                        "periods": [{"start": exact("2012-03-04"), "end": end}]}]))
+        moved = group(chairs=[{"person": 1, "name": "Ada Chair", "status": "confirmed",
+                               "periods": [{"start": exact("2014-02-01"), "end": exact("2015-01-01")}]}])
+        notes = []
+        self.assertEqual(reseed.reseed(self.seed_with(moved), self.data, notes), [])
+        self.assertTrue(any("now ends before it starts" in n for n in notes))
+
     def test_an_entry_left_with_only_rejected_terms_is_noted_and_not_shown(self):
         early = {"start": exact("1995-03-01"), "end": exact("1997-04-01")}
         mine = group(chairs=[{"person": 1, "name": "Ada Chair", "status": "unconfirmed",
@@ -748,11 +854,12 @@ class SourcesRequiredTests(DataDirMixin, unittest.TestCase):
     def test_other_malformed_values_are_reported_not_a_crash(self):
         g = self.corrected_base()
         for field, value in (("state", ["active"]), ("status", ["confirmed"]), ("certainty", ["exact"]),
-                             ("person", True), ("end", {"certainty": "exact", "date": "9999-12"})):
+                             ("person", True), ("end", {"certainty": "exact", "date": "9999-12"}), ("chairs", 1),
+                             ("chartered", "0001-01-10")):
             with self.subTest(field=field):
                 bad = copy.deepcopy(g)
-                if field == "state":
-                    bad["state"] = value
+                if field in ("state", "chairs", "chartered"):
+                    bad[field] = value
                 elif field in ("status", "person"):
                     bad["chairs"][0][field] = value
                 elif field == "certainty":
