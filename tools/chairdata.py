@@ -248,7 +248,7 @@ class Data:
         """person key -> list of (group, entry). Key is the id, or "name:<name>" for people without one."""
         result = {}
         for g in self.groups.values():
-            for e in g.get("chairs") or []:
+            for e in shown_chairs(g):
                 result.setdefault(person_key(e), []).append((g, e))
         return result
 
@@ -306,6 +306,11 @@ def shown_periods(entry):
     return [p for p in entry.get("periods") or [] if not is_rejected(p)]
 
 
+def shown_chairs(group):
+    """A group's chair entries with a term to show: one whose every term is rejected is not a chair here."""
+    return [e for e in group.get("chairs") or [] if isinstance(e, dict) and shown_periods(e)]
+
+
 def has_corrections(entry):
     return any(is_rejected(p) or is_corrected(p.get("start")) or is_corrected(p.get("end"))
                for p in entry.get("periods") or [] if isinstance(p, dict))
@@ -328,9 +333,26 @@ def is_added(period):
         is_corrected(period.get(side)) and records_value(period.get(side)) is None for side in ("start", "end"))
 
 
-def _records_span(period):
+def records_span(period):
+    """The first and last day a term could cover, by what the records said; None if either is unbounded.
+
+    An ongoing end runs to date.max. An end with no latest day (evidence-only, between with no `not_after`,
+    an undated group-closed) leaves the term unbounded, and so does a start with no date at all.
+    """
     start, end = (records_value(period.get(side)) or bound_value(period.get(side)) for side in ("start", "end"))
-    return earliest_start(start) or datetime.date.min, latest_end(end) or datetime.date.max
+    first, last = earliest_start(start), latest_end(end)
+    return None if first is None or last is None else (first, last)
+
+
+def shown_span(period):
+    """The first and last day a term could cover, as it is shown; None if either is unbounded."""
+    first, last = earliest_start(period.get("start") or {}), latest_end(period.get("end") or {})
+    return None if first is None or last is None else (first, last)
+
+
+def spans_overlap(a, b):
+    """Two records spans share more than a boundary day."""
+    return a is not None and b is not None and a[0] < b[1] and b[0] < a[1]
 
 
 def pair_periods(claims, targets, values=False):
@@ -338,8 +360,10 @@ def pair_periods(claims, targets, values=False):
 
     Terms pair by what the records said: a corrected date's `was`, or a date nobody marked. The pair with the
     most such dates in common wins; an ongoing end alone is too common to pair on. A term that pairs that way
-    with nothing pairs with the one term whose dates overlap its own, if there is just one. Added terms pair
-    with nothing, unless values is set (comparing two versions of the data): then marked dates count too.
+    with nothing pairs with the one term whose dates overlap its own, if there is just one: both must have a
+    latest day (records_span), and sharing only a boundary day is not overlapping. A rejected term pairs only
+    by its dates: overlap would hide a real term next to it. Added terms pair with nothing, unless values is
+    set (comparing two versions of the data): then marked dates count too.
     """
     def score(c, t):
         n = 0.0
@@ -359,11 +383,11 @@ def pair_periods(claims, targets, values=False):
             pairs[i] = j
             taken.add(j)
     for i, c in enumerate(claims):
-        if i in pairs or (is_added(c) and not values):
+        if i in pairs or is_rejected(c) or (is_added(c) and not values):
             continue
-        a0, a1 = _records_span(c)
-        overlapping = [j for j, t in enumerate(targets) if j not in taken
-                       and _records_span(t)[0] <= a1 and a0 <= _records_span(t)[1]]
+        span = records_span(c)
+        overlapping = [j for j, t in enumerate(targets) if j not in taken and not is_rejected(t)
+                       and spans_overlap(span, records_span(t))]
         if len(overlapping) == 1:
             pairs[i] = overlapping[0]
             taken.add(overlapping[0])

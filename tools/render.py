@@ -383,7 +383,7 @@ Dates marked <span class="q">?</span> are not exact; <a href="#dates">reading th
         acronym = g["acronym"]
         missing = self.issue_url("missing.yml", f"Missing chair: {acronym}", group=acronym)
         rows = []
-        for entry in g.get("chairs") or []:
+        for entry in cd.shown_chairs(g):
             key = cd.person_key(entry)
             name = self.person_name(key, entry)
             for p in cd.shown_periods(entry):
@@ -467,14 +467,14 @@ Know of an older group or BOF that isn't here? <a class="act" href="{e(missing_g
 
     def overview(self):
         n_people = len(self.by_person)
-        status = Counter(en.get("status") for g in self.data.groups.values() for en in g.get("chairs") or [])
+        status = Counter(en.get("status") for g in self.data.groups.values() for en in cd.shown_chairs(g))
         uncertain = Counter()
         for g in self.data.groups.values():
-            for en in g.get("chairs") or []:
+            for en in cd.shown_chairs(g):
                 for p in cd.shown_periods(en):
                     uncertain[g["acronym"]] += cd.is_uncertain(p["start"], "start") + cd.is_uncertain(p["end"], "end")
         candidates = sorted(
-            {(cd.person_key(en), g["acronym"]) for g in self.data.groups.values() for en in g.get("chairs") or [] if en.get("status") == "unconfirmed"},
+            {(cd.person_key(en), g["acronym"]) for g in self.data.groups.values() for en in cd.shown_chairs(g) if en.get("status") == "unconfirmed"},
             key=lambda kg: (surname_key(self.person_name(kg[0])), kg[1]),
         )
         cand_items = "".join(

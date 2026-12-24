@@ -9,8 +9,9 @@ sources, so that reviewers can check the claim, and must be marked so that the
 next reseed keeps it: a corrected start or end carries `contributed: {sources,
 was}` (`was` being the value it replaced), a term that wasn't one stays in the
 file marked `rejected` with its sources, an added term has its start and end
-marked `contributed`, and a person the data lacked is added with `status:
-contributed` and a `sources` list.
+marked `contributed` (and is deleted, not rejected, if it turns out wrong), and
+a person the data lacked is added with `status: contributed` and a `sources`
+list.
 
 Problems are printed as GitHub Actions annotations when GITHUB_ACTIONS is set.
 """
@@ -191,8 +192,8 @@ def check(data):
             # Only certain overlaps: the later period's latest possible start
             # falls before the earlier period's earliest possible end.
             firm = sorted(
-                (cd.firm_start(p["start"]), cd.firm_end(p["end"])) for p, _, _ in spans
-                if cd.firm_start(p["start"])
+                ((cd.firm_start(p["start"]), cd.firm_end(p["end"])) for p, _, _ in spans
+                 if cd.firm_start(p["start"])), key=lambda se: se[0]
             )
             for (a1, b1), (a2, _) in zip(firm, firm[1:]):
                 if b1 is not None and a2 < b1:
@@ -372,10 +373,17 @@ def period_changes(old, new, new_sources=False):
     old and new pair as the reseed pairs a correction with the seed (cd.pair_periods, here also by marked
     dates). Every change must be one the next reseed keeps, and carry its sources: a corrected date marked
     `contributed` with `was`, what the records said, an added term marked, a term that wasn't one marked
-    `rejected`. Taking a mark off or a rejection back needs a reason in the entry's `sources` (new_sources).
+    `rejected`. An added term that wasn't one is deleted: no seed has it to bring back. Taking a mark off puts
+    back what the records said; that, taking a rejection back and deleting an added term need a reason in the
+    entry's `sources` (new_sources).
     """
     def text(p):
         return f"{cd.describe_start(p['start'])} to {cd.describe_end(p['end'])}"
+
+    def same_marked(a, b):
+        """The same bound, the same records value and the same mark, whatever form YAML gave the dates."""
+        return cd.same_bound(a, b) and cd.records_value(a) == cd.records_value(b) \
+            and cd.is_corrected(a) == cd.is_corrected(b)
 
     def shaped(p):
         return isinstance(p, dict) and isinstance(p.get("start"), dict) and isinstance(p.get("end"), dict)
@@ -410,7 +418,10 @@ def period_changes(old, new, new_sources=False):
         if cd.is_rejected(o) and not cd.is_rejected(p) and not new_sources:
             problems.append(f"the term {text(p)} is no longer marked `rejected`; add the reason to the entry's `sources`")
         if cd.is_rejected(p):
-            if not (p["start"] == o["start"] and p["end"] == o["end"]):
+            if cd.is_added(o):
+                problems.append(f"the term {text(p)} was added by a contributor, so no seed will bring it back; "
+                                f"delete it instead of marking it `rejected`, with the reason in the entry's `sources`")
+            elif not (same_marked(p["start"], o["start"]) and same_marked(p["end"], o["end"])):
                 problems.append(f"the term {text(p)} is marked `rejected`; leave its dates as they were")
             continue
         for side in ("start", "end"):
@@ -426,7 +437,15 @@ def period_changes(old, new, new_sources=False):
                 elif not cd.is_corrected(ob) and cd.same_bound(b, ob):
                     problems.append(f"the term {text(p)}: its {side} is marked `contributed` but not changed")
             elif cd.is_corrected(ob):
-                if not new_sources:
+                said = cd.records_value(ob)
+                if said is None:
+                    problems.append(f"the term {text(p)}: its {side} was added by a contributor; keep it marked "
+                                    f"`contributed`, or delete the term with the reason in the entry's `sources`")
+                elif cd.bound_value(b) != said:
+                    problems.append(f"the term {text(p)}: its {side} is no longer marked as a contributor's correction, "
+                                    f"but isn't what the records said ({said}), which the next reseed would put back; "
+                                    f"to change the correction, keep the mark")
+                elif not new_sources:
                     problems.append(f"the term {text(p)}: its {side} is no longer marked as a contributor's correction "
                                     f"(the next reseed would put back {cd.records_value(ob)}); add the reason to the "
                                     f"entry's `sources`")
@@ -434,7 +453,12 @@ def period_changes(old, new, new_sources=False):
                 problems.append(f"the term {text(p)} changes its {side}; mark it `contributed` with its sources and "
                                 f"`was`, what it replaces ({cd.bound_value(ob)})")
     for j, o in enumerate(rest_old):
-        if j not in pairs.values():
+        if j in pairs.values():
+            continue
+        if cd.is_added(o):
+            if not new_sources:
+                problems.append(f"the added term {text(o)} was deleted; add the reason to the entry's `sources`")
+        else:
             problems.append(f"the term {text(o)} was removed; keep it and mark it `rejected` with sources, so the "
                             f"next reseed doesn't bring it back")
     return problems

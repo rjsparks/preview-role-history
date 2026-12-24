@@ -1,5 +1,6 @@
 """Tests for validate.py and render.py: python -m unittest discover tools"""
 
+import datetime
 import json
 import subprocess
 import sys
@@ -370,6 +371,7 @@ class ReseedTests(DataDirMixin, unittest.TestCase):
 class CorrectionTests(DataDirMixin, unittest.TestCase):
     """Corrected dates and rejected terms: kept per period, so the rest of an entry keeps updating."""
     WAS = {"certainty": "on-or-before", "date": "2012-03-04"}
+    LATER_TERM = {"start": {"certainty": "exact", "date": "2010-01-01"}, "end": {"certainty": "exact", "date": "2015-01-01"}}
 
     def seed(self, chairs):
         seed = self.root / "seed"
@@ -494,6 +496,114 @@ class CorrectionTests(DataDirMixin, unittest.TestCase):
         return (out / "groups" / "abc.html").read_text()
 
 
+def exact(day):
+    return {"certainty": "exact", "date": day}
+
+
+def marked(bound, was=None, source="issue #20"):
+    return {**bound, "contributed": {"sources": [source], **({"was": was} if was is not None else {})}}
+
+
+class PairingTests(unittest.TestCase):
+    """Which seed term a correction or rejection stands for, and which edits the checks accept."""
+    LATER = {"start": exact("2010-01-01"), "end": exact("2015-01-01")}
+
+    def merged(self, seed, mine):
+        notes = []
+        return reseed.merge_periods(seed, mine, notes, "abc: Ada Chair"), notes
+
+    def test_rejecting_an_added_term_is_refused_and_deleting_it_needs_a_reason(self):
+        added = {"start": marked(exact("2001-01-01")), "end": marked(exact("2003-05-01"))}
+        real = {"start": exact("2003-05-01"), "end": exact("2010-01-01")}
+        refused = validate.period_changes([added, real], [{**added, "rejected": ["issue #21"]}, real], True)
+        self.assertTrue(any("delete it instead" in m for m in refused))
+        self.assertTrue(any("add the reason" in m for m in validate.period_changes([added, real], [real])))
+        self.assertEqual(validate.period_changes([added, real], [real], True), [])
+
+    def test_a_rejected_added_term_does_not_hide_the_term_it_touches(self):
+        added = {"start": marked(exact("2001-01-01")), "end": marked(exact("2003-05-01")), "rejected": ["issue #21"]}
+        real = {"start": exact("2003-05-01"), "end": exact("2010-01-01")}
+        out, notes = self.merged([real], [added, real])
+        self.assertIn(real, out)
+        self.assertTrue(any("no longer suggests the rejected term" in n for n in notes))
+
+    def test_a_rejected_term_the_seed_drops_does_not_hide_a_later_one(self):
+        for end in ({"certainty": "evidence-only", "not_before": "1997-04-01"},
+                    {"certainty": "between", "not_before": "1997-04-01"}, {"certainty": "group-closed"},
+                    exact("1997-04-01")):
+            with self.subTest(end=end):
+                gone = {"start": exact("1995-03-01"), "end": end, "rejected": ["issue #22"]}
+                out, notes = self.merged([dict(self.LATER)], [gone, self.LATER])
+                self.assertIn(self.LATER, out)
+                self.assertTrue(any("no longer suggests the rejected term" in n for n in notes))
+
+    def test_a_correction_on_an_unbounded_term_the_seed_drops_stays_on_it(self):
+        gone = {"start": marked(exact("1994-01-01"), was=exact("1995-03-01")),
+                "end": {"certainty": "evidence-only", "not_before": "1997-04-01"}}
+        out, notes = self.merged([dict(self.LATER)], [gone, self.LATER])
+        self.assertEqual(out, [gone, self.LATER])
+        self.assertTrue(any("no term in the new seed matches" in n for n in notes))
+
+    def test_a_still_chair_correction_against_a_recorded_reappointment_is_noted(self):
+        start = {"certainty": "on-or-before", "date": "2011-12-09"}
+        mine = [{"start": start, "end": marked({"certainty": "ongoing"}, was=exact("2026-10-01"))}]
+        seed = [{"start": start, "end": exact("2026-10-01")}, {"start": exact("2026-12-01"), "end": {"certainty": "ongoing"}}]
+        out, notes = self.merged(seed, mine)
+        self.assertEqual(out, [mine[0], seed[1]])
+        self.assertTrue(any("the corrected terms now overlap" in n for n in notes))
+
+    def test_terms_that_only_share_a_day_do_not_overlap(self):
+        corrected = {"start": marked(exact("2004-01-01"), was=exact("2005-01-01")), "end": exact("2010-01-01")}
+        self.assertEqual(cd.pair_periods([corrected], [{"start": exact("2010-01-01"), "end": exact("2012-01-01")}]), {})
+        self.assertEqual(cd.pair_periods([corrected], [{"start": exact("2006-01-01"), "end": exact("2011-01-01")}]), {0: 0})
+
+    def test_taking_a_mark_off_must_put_back_what_the_records_said(self):
+        was = {"certainty": "on-or-before", "date": "2011-12-09"}
+        old = [{"start": marked(exact("2004-03-01"), was=was), "end": {"certainty": "ongoing"}}]
+        wrong = validate.period_changes(old, [{"start": exact("1999-09-09"), "end": {"certainty": "ongoing"}}], True)
+        self.assertTrue(any("isn't what the records said" in m for m in wrong))
+        self.assertEqual(validate.period_changes(old, [{"start": dict(was), "end": {"certainty": "ongoing"}}], True), [])
+        added = [{"start": marked(exact("2004-03-01")), "end": {"certainty": "ongoing"}}]
+        unmarked = validate.period_changes(added, [{"start": exact("2004-03-01"), "end": {"certainty": "ongoing"}}], True)
+        self.assertTrue(any("was added by a contributor; keep it marked" in m for m in unmarked))
+
+    def test_a_rejected_term_may_be_written_with_unquoted_dates(self):
+        old = {"start": exact("2003-05-01"), "end": exact("2005-01-01")}
+        new = {"start": {"certainty": "exact", "date": datetime.date(2003, 5, 1)}, "end": exact("2005-01-01"),
+               "rejected": ["issue #23"]}
+        self.assertEqual(validate.period_changes([old], [new]), [])
+
+    def test_two_terms_with_the_same_firm_start_are_reported_not_a_crash(self):
+        g = group(chairs=[{"person": 1, "name": "Ada Chair", "status": "confirmed", "periods": [
+            {"start": exact("2010-01-01"), "end": {"certainty": "between", "not_before": "2011-01-01"}},
+            {"start": exact("2010-01-01"), "end": exact("2012-01-01")}]}], _path="abc.yaml")
+        validate.check(cd.Data({"abc": g}, {1: PEOPLE[0]}, []))
+
+
+class OnlyRejectedTests(DataDirMixin, unittest.TestCase):
+    def test_an_entry_left_with_only_rejected_terms_is_noted_and_not_shown(self):
+        early = {"start": exact("1995-03-01"), "end": exact("1997-04-01")}
+        mine = group(chairs=[{"person": 1, "name": "Ada Chair", "status": "unconfirmed",
+                              "periods": [{**early, "rejected": ["issue #24"]}, CorrectionTests.LATER_TERM]}])
+        self.write_group(mine)
+        seed = self.root / "seed"
+        (seed / "groups").mkdir(parents=True)
+        (seed / "reference").mkdir()
+        (seed / "groups" / "abc.yaml").write_text(yaml.safe_dump(group(chairs=[
+            {"person": 1, "name": "Ada Chair", "status": "unconfirmed", "periods": [early]}]), sort_keys=False))
+        (seed / "reference" / "people.yaml").write_text(yaml.safe_dump(PEOPLE))
+        notes = []
+        self.assertEqual(reseed.reseed(seed, self.data, notes), [])
+        self.assertTrue(any("every term the new seed gives Ada Chair is one contributors rejected" in n for n in notes))
+        out = self.root / "site"
+        render.Site(cd.load(self.data), out, "example/chairs").build(Path(__file__).parent.parent / "site")
+        index = (out / "index.html").read_text()
+        self.assertIn("0 people", index)
+        self.assertIn("0 suggested roles", index)
+        self.assertNotIn("Ada Chair", (out / "people.html").read_text())
+        self.assertIn("No chairs recorded yet", (out / "groups" / "abc.html").read_text())
+
+
 class SourcesRequiredTests(DataDirMixin, unittest.TestCase):
     def git(self, *args):
         subprocess.run(["git", *args], cwd=self.root, check=True, capture_output=True)
@@ -556,7 +666,8 @@ class SourcesRequiredTests(DataDirMixin, unittest.TestCase):
 
     def test_taking_a_mark_off_needs_a_reason(self):
         g = self.corrected_base()
-        del g["chairs"][0]["periods"][0]["start"]["contributed"]
+        periods = g["chairs"][0]["periods"]
+        periods[0]["start"] = dict(periods[0]["start"]["contributed"]["was"])  # what the records said
         self.write_group(g)
         self.commit()
         self.assertTrue(any("no longer marked as a contributor's correction" in m for m in self.again_problems()))

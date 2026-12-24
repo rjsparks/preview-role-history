@@ -70,10 +70,13 @@ chairs:
   Only the marked date is kept over the records: the entry keeps its status, and its other
   dates and terms keep updating (a sitting chair whose start was corrected still gets the end
   the datatracker records when they step down). A term the records lack is added with both
-  its start and end marked (an `ongoing` end needs no mark), without `was`.
+  its start and end marked (an `ongoing` end needs no mark), without `was`. To take a
+  correction back, put back what `was` says and give the reason in the entry's `sources`.
 - **A term that wasn't one.** Don't delete it: the next reseed would bring it back. Leave it
   as it is and add `rejected`, a list of sources. The site no longer shows it. If none of a
-  person's terms in the group were real, list them under the group's `rejected` instead.
+  person's terms in the group were real, list them under the group's `rejected` instead. A
+  term a contributor added is different: no seed has it, so delete it, with the reason in the
+  entry's `sources`.
 - **periods**: one per stretch as chair. Dates are `YYYY-MM-DD`, `YYYY-MM` or `YYYY`.
   Each start and end has a `certainty`:
 
@@ -160,7 +163,8 @@ python tools/render.py data _site     # then open _site/index.html
   that carries a contribution, and prints what it kept or could not match. A corrected date
   replaces the seed's in the period whose date is still `was`; the rest comes from the new
   seed. If the new seed has changed that date, the correction is kept as it is and listed for
-  you to check; so is a `contributed` entry for someone the new seed now has (turn it into
+  you to check; so are a rejected term the new seed no longer has, corrected terms that now
+  overlap another term, an entry left with only rejected terms, and a `contributed` entry for someone the new seed now has (turn it into
   marked dates so it keeps updating). It merges a contributed group into the
   datatracker's once the datatracker has it. If a contributed group's acronym turns out to
   belong to a different datatracker group, it stops and says so: rename the contributed file

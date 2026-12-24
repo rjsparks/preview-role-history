@@ -9,13 +9,14 @@ deleted:
 
 - corrected dates are kept: a start or end marked `contributed: {sources,
   was}` replaces the seed's in the seed's term it pairs with (by `was`, by a
-  date nobody marked, or as the one term it overlaps), and the rest of that
-  term, and the person's other terms, come from the new seed (so a chair
-  whose start a contributor corrected still gets the end the datatracker
-  records later). A term marked `rejected` keeps the seed's term it pairs
-  with out, and takes that term's present dates. Where the records now give
-  something else for a corrected date, or nothing pairs, the correction is
-  kept and listed for a maintainer;
+  date nobody marked, or as the one term whose dates overlap it, both having
+  a latest day), and the rest of that term, and the person's other terms,
+  come from the new seed (so a chair whose start a contributor corrected
+  still gets the end the datatracker records later). A term marked
+  `rejected` keeps the seed's term it pairs with by its dates out, and takes
+  that term's present dates. Where the records now give something else for a
+  corrected date, or nothing pairs, the correction or rejection is kept and
+  listed for a maintainer, as is an entry left with only rejected terms;
 - chair entries with status `contributed` (people the seed didn't have) are
   kept, and replace the seed's entry for the same person; if the seed now
   has them, that is listed for a maintainer to turn into marked corrections;
@@ -84,7 +85,8 @@ def merge_periods(seed_periods, mine_periods, notes, where):
     """The seed's periods with the corrected dates, added terms and rejected terms in mine applied.
 
     Each corrected or rejected term is paired with the seed's term it stands for (cd.pair_periods): by what
-    the records said (`was`, or a date nobody marked), else by being the one seed term its dates overlap.
+    the records said (`was`, or a date nobody marked), else, for a corrected term, by being the one seed term
+    its dates overlap.
     """
     claims = [p for p in mine_periods or [] if isinstance(p, dict) and (
         cd.is_rejected(p) or cd.is_corrected(p.get("start")) or cd.is_corrected(p.get("end")))]
@@ -132,7 +134,16 @@ def merge_periods(seed_periods, mine_periods, notes, where):
         else:
             notes.append(f"{where}: no term in the new seed matches the corrected {text(c)}; kept the correction, check it")
         out.append(c)
-    return sorted(out, key=lambda p: cd.earliest_start(p["start"]) or datetime.date.min)
+    out.sort(key=lambda p: cd.earliest_start(p["start"]) or datetime.date.min)
+    # A correction can contradict a term the records give now (a contributor's "still chair" against a
+    # recorded reappointment after a gap): both would be shown.
+    shown = [p for p in out if not cd.is_rejected(p)]
+    for i, a in enumerate(shown):
+        for b in shown[i + 1:]:
+            if (cd.has_corrections({"periods": [a]}) or cd.has_corrections({"periods": [b]})) \
+                    and cd.spans_overlap(cd.shown_span(a), cd.shown_span(b)):
+                notes.append(f"{where}: the corrected terms now overlap: {text(a)} and {text(b)}; check them")
+    return out
 
 
 def has_contributions(group):
@@ -227,6 +238,10 @@ def reseed(seed_dir, data_dir, notes=None):
             seed["sources"] = list(dict.fromkeys((seed.get("sources") or []) + (mine.get("sources") or [])))
         seed = overlay(seed, mine, ids, notes, acronym)
         seed["chairs"] = merge_chairs(seed.get("chairs"), kept, ids)
+        for e in seed["chairs"]:
+            if isinstance(e, dict) and e.get("periods") and not cd.shown_periods(e):
+                notes.append(f"{acronym}: every term the new seed gives {e.get('name')} is one contributors rejected; "
+                             f"list them under the group's `rejected` instead")
         result[acronym] = seed
     for acronym, mine in current.items():
         if acronym in result or not mine:
