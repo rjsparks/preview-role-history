@@ -77,8 +77,9 @@ def check(data):
                 bad(f"`type` must be one of {', '.join(GROUP_TYPES)}")
         elif "datatracker" in g and g["datatracker"] is not True:
             bad("`datatracker` must be true or false")
-        if g.get("state") not in cd.STATE_NAMES:
+        if not isinstance(g.get("state"), str) or g["state"] not in cd.STATE_NAMES:
             bad(f"`state` must be one of {', '.join(cd.STATE_NAMES)}")
+            continue
         if g.get("acronym") != acronym:
             bad(f"`acronym` is {g.get('acronym')!r} but the file is named {acronym}.yaml")
         for flag in ("bof", "never_chartered"):
@@ -118,7 +119,8 @@ def check(data):
         rejected = g.get("rejected") or []
         rejected_people = set()
         for r in rejected if isinstance(rejected, list) else [None]:
-            if not (isinstance(r, dict) and isinstance(r.get("person"), (int, str)) and _string_list(r.get("sources"))):
+            if not (isinstance(r, dict) and isinstance(r.get("person"), (int, str)) and not isinstance(r["person"], bool)
+                    and _string_list(r.get("sources"))):
                 bad("each `rejected` item needs `person` and a `sources` list saying why they were not a chair")
                 continue
             rejected_people.add(r["person"])
@@ -136,7 +138,7 @@ def check(data):
             if pid is None:
                 if not e.get("name"):
                     bad(f"{where}: needs `person` (datatracker id) or, for someone with no datatracker record, `name`")
-            elif not isinstance(pid, (int, str)):
+            elif isinstance(pid, bool) or not isinstance(pid, (int, str)):
                 bad(f"{where}: `person` must be a datatracker person id, or the key of someone added to people.yaml")
                 continue
             elif pid not in data.people:
@@ -149,8 +151,9 @@ def check(data):
             if key in seen:
                 bad(f"{where}: this person appears twice; put all their periods in one entry")
             seen.add(key)
-            if e.get("status") not in cd.STATUSES:
+            if not isinstance(e.get("status"), str) or e["status"] not in cd.STATUSES:
                 bad(f"{where}: `status` must be one of {', '.join(cd.STATUSES)}")
+                continue
             sources = e.get("sources")
             if sources is not None and not (isinstance(sources, list) and all(isinstance(s, str) and s.strip() for s in sources)):
                 bad(f"{where}: `sources` must be a list of non-empty strings (links or citations)")
@@ -338,7 +341,7 @@ def check_bound(b, which):
     if not isinstance(b, dict):
         return ["must be a mapping with `certainty`"]
     c = b.get("certainty")
-    if c not in cd.CERTAINTIES:
+    if not isinstance(c, str) or c not in cd.CERTAINTIES:
         return [f"`certainty` must be one of {', '.join(cd.CERTAINTIES)}"]
     msgs = []
     if which == "start" and c in ("ongoing", "group-closed"):

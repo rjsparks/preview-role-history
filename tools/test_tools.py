@@ -1,6 +1,7 @@
 """Tests for validate.py and render.py: python -m unittest discover tools"""
 
 import contextlib
+import copy
 import datetime
 import io
 import json
@@ -584,6 +585,36 @@ class PairingTests(unittest.TestCase):
         self.assertEqual(out, [corrected, seed[0]])
         self.assertTrue(any("no term in the new seed matches" in n for n in notes))
 
+    def test_a_lone_undated_closing_still_pairs_when_the_seed_reestimates_the_start(self):
+        # dnssdext, person 2348, seeds v57 and v65.
+        closing = {"certainty": "group-closed"}
+        mine = {"start": {"certainty": "on-or-before", "date": "2013-07-28"}, "end": dict(closing)}
+        seed = {"start": {"certainty": "between", "not_before": "2013-03-13", "not_after": "2013-07-28"}, "end": dict(closing)}
+        out, notes = self.merged([dict(seed)], [{**mine, "rejected": ["issue #9"]}])
+        self.assertEqual(out, [{**seed, "rejected": ["issue #9"]}])
+        self.assertEqual(notes, [])
+        corrected = {"start": mine["start"], "end": marked(exact("2014-01-01"), was=dict(closing))}
+        out, notes = self.merged([dict(seed)], [corrected])
+        self.assertEqual(out, [{"start": seed["start"], "end": corrected["end"]}])
+
+    def test_a_correction_sharing_one_date_with_a_merged_seed_term_does_not_take_it(self):
+        # geopriv, person 108049: v22's two terms are one term in v65.
+        first = {"start": exact("2008-11-21"), "end": exact("2011-12-09")}
+        second = {"start": marked(exact("2012-01-15"), was={"certainty": "between", "not_before": "2011-12-09",
+                                                           "not_after": "2012-03-25"}),
+                  "end": exact("2013-04-09")}
+        merged = {"start": {"certainty": "announced", "date": "2008-11-16"}, "end": exact("2013-04-09")}
+        out, notes = self.merged([dict(merged)], [first, second])
+        self.assertIn(merged, out)
+        self.assertIn(second, out)
+        self.assertTrue(any("no term in the new seed matches" in n for n in notes))
+
+    def test_on_a_tie_the_unmarked_term_pairs_first(self):
+        unmarked = {"start": exact("1998-04-22"), "end": exact("2002-01-25")}
+        corrected = {"start": exact("1998-04-22"), "end": marked(exact("2001-06-01"), was=exact("2002-01-25"))}
+        target = {"start": exact("1998-04-22"), "end": exact("2003-01-01")}
+        self.assertEqual(cd.pair_periods([corrected], [target], others=[unmarked]), {})
+
     def test_terms_that_only_share_a_day_do_not_overlap(self):
         corrected = {"start": marked(exact("2004-01-01"), was=exact("2005-01-01")), "end": exact("2010-01-01")}
         self.assertEqual(cd.pair_periods([corrected], [{"start": exact("2010-01-01"), "end": exact("2012-01-01")}]), {})
@@ -713,6 +744,27 @@ class SourcesRequiredTests(DataDirMixin, unittest.TestCase):
         self.commit()
         self.assertTrue(any("`person` must be" in m for m in self.problems()))
         self.assertEqual(self.quiet_main(), 1)
+
+    def test_other_malformed_values_are_reported_not_a_crash(self):
+        g = self.corrected_base()
+        for field, value in (("state", ["active"]), ("status", ["confirmed"]), ("certainty", ["exact"]),
+                             ("person", True), ("end", {"certainty": "exact", "date": "9999-12"})):
+            with self.subTest(field=field):
+                bad = copy.deepcopy(g)
+                if field == "state":
+                    bad["state"] = value
+                elif field in ("status", "person"):
+                    bad["chairs"][0][field] = value
+                elif field == "certainty":
+                    bad["chairs"][0]["periods"][0]["start"]["contributed"]["was"]["certainty"] = value
+                else:
+                    bad["chairs"][0]["periods"][0]["end"] = value
+                self.write_group(bad)
+                self.commit()
+                if field == "end":
+                    self.assertIn(self.quiet_main(), (0, 1))  # a real date, however far off: no crash
+                else:
+                    self.assertEqual(self.quiet_main(), 1)
 
     def test_taking_a_mark_off_needs_a_reason(self):
         g = self.corrected_base()
